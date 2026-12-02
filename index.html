@@ -25128,7 +25128,25 @@ var w=document.getElementById('eqTableWrap');if(w&&w.parentNode)w.parentNode.ins
 })();
 </script>
 
-<script>window.__CF$cv$params={r:'a62835a55af24d5b',t:'MTc5NjAyNDQ4NA==',u:'01a22b66c4cb7067864efd186935feb5',ut:'NyhYTUVd9jehSfwYx7eo34to3Uybtzvb5_wnvQ8Kt9A-1796024485-1.2.1.1-6PsTUQwCMrd9KMbNUohuT3WzQ_DHUSeO8U0dRgMrX..Z9PSVTUq5EyfNAZqUYPKe3SBPXWgb2w8VkvoyRHSAfizNGmSvGLiL0ynS1iP50aA',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a62835a55af24d5b',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script><script>window.__CF$cv$params={r:'a62846cededad204',t:'MTc5NjAyNTE4Nw==',u:'01a22b717f3474a2acbf047a0f3a9202',ut:'RIGRCj84N4IbLve389Gpq_vSW3ZTsAd.WaNYLW7ZoW4-1796025188-1.2.1.1-dkwBnNoc3ZizAC4jpbKo_FEkTMPHmXx9qkGhIR1xVQ7QGWACtBUTwmjjpERmOW1JNMGhPnUytjv9Lt3LW5e2OH6ph.2A0t9pveijfYMk8XU',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a62846cededad204',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+<script>window.__CF$cv$params={r:'a62835a55af24d5b',t:'MTc5NjAyNDQ4NA==',u:'01a22b66c4cb7067864efd186935feb5',ut:'NyhYTUVd9jehSfwYx7eo34to3Uybtzvb5_wnvQ8Kt9A-1796024485-1.2.1.1-6PsTUQwCMrd9KMbNUohuT3WzQ_DHUSeO8U0dRgMrX..Z9PSVTUq5EyfNAZqUYPKe3SBPXWgb2w8VkvoyRHSAfizNGmSvGLiL0ynS1iP50aA',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a62835a55af24d5b',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script><script>window.__CF$cv$params={r:'a62846cededad204',t:'MTc5NjAyNTE4Nw==',u:'01a22b717f3474a2acbf047a0f3a9202',ut:'RIGRCj84N4IbLve389Gpq_vSW3ZTsAd.WaNYLW7ZoW4-1796025188-1.2.1.1-dkwBnNoc3ZizAC4jpbKo_FEkTMPHmXx9qkGhIR1xVQ7QGWACtBUTwmjjpERmOW1JNMGhPnUytjv9Lt3LW5e2OH6ph.2A0t9pveijfYMk8XU',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a62846cededad204',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script>
+<script src="./inventory-loader.js" defer></script>
+<script id="asa-sw-register-v1">
+(function(){
+  if(!('serviceWorker' in navigator)) return;
+  var regOnce = function(){
+    navigator.serviceWorker.register('./sw.js').then(function(reg){
+      console.log('[ASA SW] registered', reg.scope);
+      try{
+        if(reg.waiting) reg.waiting.postMessage({type:'SKIP_WAITING'});
+      }catch(e){}
+    }).catch(function(e){ console.warn('[ASA SW]', e); });
+  };
+  if(document.readyState==='complete') regOnce();
+  else window.addEventListener('load', regOnce);
+})();
+</script>
+
+</body>
 
 
 <style id="asa-mobile-header-date">
