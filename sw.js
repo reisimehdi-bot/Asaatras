@@ -1,5 +1,5 @@
-/* ASA PWA Service Worker — offline + auto-update (minimal user action) */
-const CACHE_NAME = 'asa-atras-v2026.12.02.2';
+/* ASA PWA Service Worker — offline + auto-update + inject fix */
+const CACHE_NAME = 'asa-atras-v2026.12.02.5';
 const CORE = [
   './',
   './index.html',
@@ -7,9 +7,20 @@ const CORE = [
   './version.json',
   './inventory.json',
   './inventory-loader.js',
+  './asa-fix.js',
   './icon-192.svg',
   './icon-512.svg'
 ];
+
+const FIX_TAG = '<script src="./asa-fix.js" defer></script>';
+
+function injectFix(html) {
+  if (!html || html.indexOf('asa-fix.js') !== -1) return html;
+  if (html.indexOf('</body>') !== -1) {
+    return html.replace('</body>', FIX_TAG + '\n</body>');
+  }
+  return html + FIX_TAG;
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -31,16 +42,52 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
-  // version.json و inventory.json همیشه از شبکه (تا به‌روزرسانی موجودی فوری باشد)
-  if (req.url.includes('version.json') || req.url.includes('inventory.json')) {
+  const url = req.url;
+
+  if (url.includes('version.json') || url.includes('inventory.json') || url.includes('asa-fix.js') || url.includes('inventory-loader.js')) {
     event.respondWith(
       fetch(req)
         .then((res) => {
           const clone = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, clone));
+          caches.open(CACHE_NAME).then((c) => c.put(req, clone)).catch(() => {});
           return res;
         })
         .catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  // index.html: از شبکه بگیر و اسکریپت تعمیر را تزریق کن
+  if (url.endsWith('/') || url.endsWith('/index.html') || (url.includes('/Asaatras') && !url.split('/').pop().includes('.'))) {
+    event.respondWith(
+      fetch(req)
+        .then(function(res) {
+          if (!res || !res.ok) return caches.match(req).then(function(c){ return c || res; });
+          const ct = res.headers.get('content-type') || '';
+          if (ct.indexOf('text/html') === -1) return res;
+          return res.text().then(function(html) {
+            const fixed = injectFix(html);
+            return new Response(fixed, {
+              status: res.status,
+              statusText: res.statusText,
+              headers: {
+                'Content-Type': 'text/html; charset=utf-8',
+                'Cache-Control': 'no-cache'
+              }
+            });
+          });
+        })
+        .catch(function() {
+          return caches.match(req).then(function(cached) {
+            if (!cached) return new Response('آفلاین', { status: 503 });
+            return cached.text().then(function(html) {
+              return new Response(injectFix(html), {
+                status: 200,
+                headers: { 'Content-Type': 'text/html; charset=utf-8' }
+              });
+            });
+          });
+        })
     );
     return;
   }
@@ -51,7 +98,7 @@ self.addEventListener('fetch', (event) => {
         .then((res) => {
           if (res && res.ok && res.type === 'basic') {
             const clone = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(req, clone));
+            caches.open(CACHE_NAME).then((c) => c.put(req, clone)).catch(() => {});
           }
           return res;
         })
