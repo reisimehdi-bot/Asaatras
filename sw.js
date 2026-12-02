@@ -1,10 +1,12 @@
 /* ASA PWA Service Worker — offline + auto-update (minimal user action) */
-const CACHE_NAME = 'asa-atras-v2026.12.02.1';
+const CACHE_NAME = 'asa-atras-v2026.12.02.2';
 const CORE = [
   './',
   './index.html',
   './manifest.webmanifest',
   './version.json',
+  './inventory.json',
+  './inventory-loader.js',
   './icon-192.svg',
   './icon-512.svg'
 ];
@@ -29,7 +31,8 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
-  if (req.url.includes('version.json')) {
+  // version.json و inventory.json همیشه از شبکه (تا به‌روزرسانی موجودی فوری باشد)
+  if (req.url.includes('version.json') || req.url.includes('inventory.json')) {
     event.respondWith(
       fetch(req)
         .then((res) => {
