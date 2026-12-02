@@ -1,8 +1,9 @@
-/* ASA Fix v2 — تعمیر جستجو (باگ md) + گروه کالا + موجودی */
+/* ASA Fix v3 — جستجو + گروه کالا (نمایش اجباری) + موجودی */
 (function(){
   'use strict';
-  if (window.__ASA_FIX_V2__) return;
-  window.__ASA_FIX_V2__ = 1;
+  if (window.__ASA_FIX_V3__) return;
+  window.__ASA_FIX_V3__ = 1;
+  console.log('[ASA Fix v3] starting');
 
   function $(id){ return document.getElementById(id); }
 
@@ -14,43 +15,37 @@
     window.runSearch = function(){
       var input = $('searchInput');
       var raw = input ? input.value : '';
-      if (!raw || !raw.trim()) {
+      if (!raw || !raw.trim()) return originalRunSearch.apply(this, arguments);
+      if (typeof searchVariants !== 'function' || typeof haystackForItem !== 'function' || typeof renderTable !== 'function')
         return originalRunSearch.apply(this, arguments);
-      }
-
-      if (typeof searchVariants !== 'function' || typeof haystackForItem !== 'function' || typeof renderTable !== 'function') {
-        return originalRunSearch.apply(this, arguments);
-      }
 
       try {
         if (typeof closeAllDetails === 'function') closeAllDetails();
-        var base = (typeof getCatalogFilteredItems === 'function') ? getCatalogFilteredItems() : (SORTED_ITEMS || []);
+        var base = (typeof getCatalogFilteredItems === 'function') ? getCatalogFilteredItems() : (window.SORTED_ITEMS || []);
         var variants = searchVariants(raw);
+        var originalNorm = (typeof normalize === 'function') ? normalize(raw) : String(raw).trim().toLowerCase();
 
-        var originalNorm = (typeof normalize === 'function') ? normalize(raw) : raw.trim().toLowerCase();
         var filteredVariants = variants.filter(function(v){
           if (!v) return false;
           if (v.length <= 2 && originalNorm.length > 2) return false;
-          if (v.length <= 3 && /^[a-z0-9]+$/i.test(v) && /[\u0600-\u06FF]/.test(raw) && originalNorm.length > 3)
-            return false;
+          if (v.length <= 3 && /^[a-z0-9]+$/i.test(v) && /[\u0600-\u06FF]/.test(raw) && originalNorm.length > 3) return false;
           return true;
         });
         if (!filteredVariants.length) filteredVariants = [originalNorm];
 
-        var termSets = filteredVariants.map(function(v){ return v.split(' ').filter(Boolean); });
+        var termSets = filteredVariants.map(function(v){ return v.split(/\s+/).filter(Boolean); });
         var filtered = base.filter(function(it){
           var h = haystackForItem(it);
           return termSets.some(function(terms){
             return terms.every(function(t){
-              return (typeof termMatchesHaystack === 'function')
-                ? termMatchesHaystack(t, h)
-                : h.indexOf(t) >= 0;
+              return (typeof termMatchesHaystack === 'function') ? termMatchesHaystack(t, h) : (h.indexOf(t) >= 0);
             });
           });
         });
         renderTable(filtered, true);
+        console.log('[ASA Fix] search', raw, '→', filtered.length, 'results');
       } catch (e) {
-        console.warn('[ASA Fix] search fallback', e);
+        console.warn('[ASA Fix] search error', e);
         originalRunSearch.apply(this, arguments);
       }
     };
@@ -60,37 +55,77 @@
     if (input && !input.__asaFixBound) {
       input.__asaFixBound = 1;
       input.addEventListener('input', function(){ window.runSearch(); });
-      input.addEventListener('keydown', function(e){
-        if (e.key === 'Enter') window.runSearch();
-      });
+      input.addEventListener('keydown', function(e){ if (e.key === 'Enter') window.runSearch(); });
     }
   }
 
   function fixGroupBox(){
     var box = $('groupBox');
     var header = $('groupHeader');
+    var tree = $('groupTree');
     if (!box || !header) return;
 
     if (!document.body.classList.contains('catalog-mode') &&
-        !document.body.classList.contains('tab-customer')) {
-      box.style.setProperty('display', '', 'important');
+        !document.body.classList.contains('tab-customer') &&
+        !document.body.classList.contains('tab-equip')) {
+      box.style.setProperty('display', 'block', 'important');
       box.style.visibility = 'visible';
       box.style.pointerEvents = 'auto';
+      box.style.position = 'relative';
+      box.style.zIndex = '200';
+      box.style.overflow = 'visible';
+    }
+
+    var p = box.parentElement;
+    var depth = 0;
+    while (p && depth < 6) {
+      var st = window.getComputedStyle(p);
+      if (st.overflow === 'hidden' || st.overflowX === 'auto' || st.overflowY === 'hidden') {
+        p.style.overflow = 'visible';
+      }
+      p = p.parentElement;
+      depth++;
+    }
+
+    if (tree) {
+      tree.style.zIndex = '9999';
+      tree.style.position = 'absolute';
+      tree.style.top = 'calc(100% + 8px)';
+      tree.style.right = '0';
+      tree.style.left = 'auto';
+      tree.style.minWidth = '280px';
+      tree.style.maxHeight = '70vh';
+      tree.style.overflowY = 'auto';
     }
 
     header.style.cursor = 'pointer';
     header.onclick = function(e){
       e.preventDefault();
       e.stopPropagation();
-      box.classList.toggle('open');
-      console.log('[ASA Fix] group box toggled, open=', box.classList.contains('open'));
+      var willOpen = !box.classList.contains('open');
+      box.classList.toggle('open', willOpen);
+      if (tree) {
+        tree.style.display = willOpen ? 'block' : 'none';
+        if (willOpen) {
+          var rect = tree.getBoundingClientRect();
+          if (rect.bottom > window.innerHeight - 8) {
+            tree.style.top = 'auto';
+            tree.style.bottom = 'calc(100% + 8px)';
+          }
+        }
+      }
+      console.log('[ASA Fix] group toggled open=', willOpen);
     };
+
+    if (tree) {
+      tree.addEventListener('click', function(e){ e.stopPropagation(); });
+    }
   }
 
   function loadInventory(){
     if (!navigator.onLine) return;
     if (typeof ITEMS === 'undefined' || !ITEMS || !ITEMS.length) {
-      setTimeout(loadInventory, 1200);
+      setTimeout(loadInventory, 1000);
       return;
     }
     fetch('./inventory.json?t=' + Date.now(), { cache: 'no-store' })
@@ -137,8 +172,8 @@
   function boot(){
     fixSearchLogic();
     fixGroupBox();
-    setTimeout(loadInventory, 2800);
-    [400, 1200, 2500, 5000].forEach(function(ms){
+    setTimeout(loadInventory, 2500);
+    [300, 800, 1500, 3000, 6000].forEach(function(ms){
       setTimeout(function(){ fixSearchLogic(); fixGroupBox(); }, ms);
     });
   }
@@ -147,5 +182,5 @@
   else boot();
 
   window.ASA_fix = function(){ fixSearchLogic(); fixGroupBox(); loadInventory(); };
-  console.log('[ASA Fix v2] loaded');
+  console.log('[ASA Fix v3] loaded');
 })();
