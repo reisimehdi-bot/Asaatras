@@ -27,15 +27,13 @@ border-radius:50%;animation:s .75s linear infinite;margin:0 auto 14px}
 <script>
 (async function(){
   var msg = document.getElementById('msg');
-  function fail(t){ msg.textContent = t || 'خطا در بارگذاری'; }
+  var urls = ["chunk-00.txt", "chunk-01.txt", "chunk-02.txt", "chunk-03.txt", "chunk-04.txt", "chunk-05.txt", "chunk-06.txt", "chunk-07.txt", "chunk-08.txt", "chunk-09.txt", "chunk-10.txt", "chunk-11.txt", "chunk-12.txt", "chunk-13.txt", "chunk-14.txt", "chunk-15.txt", "chunk-16.txt", "chunk-17.txt", "chunk-18.txt", "chunk-19.txt"];
   try {
-    var urls = ['app-part1.txt','app-part2.txt','app-part3.txt'];
     var chunks = [];
     for (var i=0;i<urls.length;i++){
-      msg.textContent = 'بارگذاری بخش ' + (i+1) + ' از ' + urls.length + '…';
-      var r = await fetch(urls[i], {cache:'force-cache'});
-      if(!r.ok) r = await fetch(urls[i], {cache:'no-store'});
-      if(!r.ok) throw new Error('part '+ (i+1));
+      msg.textContent = 'بارگذاری ' + (i+1) + ' / ' + urls.length + '…';
+      var r = await fetch(urls[i]);
+      if(!r.ok) throw new Error(urls[i]);
       chunks.push(await r.text());
     }
     var html = chunks.join('');
@@ -44,7 +42,7 @@ border-radius:50%;animation:s .75s linear infinite;margin:0 auto 14px}
     document.close();
   } catch(e) {
     console.error(e);
-    fail('خطا در بارگذاری. یک‌بار آنلاین شوید و صفحه را رفرش کنید.');
+    msg.textContent = 'خطا در بارگذاری. آنلاین شوید و رفرش کنید.';
   }
 })();
 </script>

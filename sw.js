@@ -1,17 +1,6 @@
 /* ASA PWA Service Worker — offline + auto-update */
 const CACHE_NAME = 'asa-atras-v2026.12.02.1';
-const CORE = [
-  './',
-  './index.html',
-  './app-part1.txt',
-  './app-part2.txt',
-  './app-part3.txt',
-  './manifest.webmanifest',
-  './version.json',
-  './icon-192.svg',
-  './icon-512.svg',
-  './sw.js'
-];
+const CORE = ['./', './index.html', './chunk-00.txt', './chunk-01.txt', './chunk-02.txt', './chunk-03.txt', './chunk-04.txt', './chunk-05.txt', './chunk-06.txt', './chunk-07.txt', './chunk-08.txt', './chunk-09.txt', './chunk-10.txt', './chunk-11.txt', './chunk-12.txt', './chunk-13.txt', './chunk-14.txt', './chunk-15.txt', './chunk-16.txt', './chunk-17.txt', './chunk-18.txt', './chunk-19.txt', './manifest.webmanifest', './version.json', './icon-192.svg', './icon-512.svg', './sw.js'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
