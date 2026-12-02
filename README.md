@@ -29,6 +29,6 @@ https://reisimehdi-bot.github.io/Asaatras/
 | sw.js | کار آفلاین + تشخیص نسخه جدید |
 | version.json | اعلام نسخه به کلاینت‌ها |
 | manifest.webmanifest | نصب به‌صورت اپ |
-| icon-192/512.svg | آیکون |
+| icon-192/512.png | آیکون |
 
 داده‌ها همیشه در مرورگر کاربر می‌مانند؛ ریلود صفحه آن‌ها را پاک نمی‌کند.
