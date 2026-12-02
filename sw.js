@@ -1,12 +1,16 @@
-/* ASA PWA Service Worker — offline + auto-update (minimal user action) */
+/* ASA PWA Service Worker — offline + auto-update */
 const CACHE_NAME = 'asa-atras-v2026.12.02.1';
 const CORE = [
   './',
   './index.html',
+  './app-part1.txt',
+  './app-part2.txt',
+  './app-part3.txt',
   './manifest.webmanifest',
   './version.json',
   './icon-192.svg',
-  './icon-512.svg'
+  './icon-512.svg',
+  './sw.js'
 ];
 
 self.addEventListener('install', (event) => {

@@ -3,21 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>آسا اترس — در حال آماده‌سازی</title>
+<title>آسا اترس — بارگذاری…</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c47820">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="asa-app-version" content="2026.12.02.1">
+<script>window.ASA_APP_VERSION="2026.12.02.1";window.ASA_BUILD="pwa-1";</script>
 <style>
-body{font-family:Tahoma,Arial,sans-serif;background:#fffcf7;color:#3d2b1f;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:20px;text-align:center}
-.box{max-width:480px;background:#fff;border:1px solid #e8d9c4;border-radius:16px;padding:28px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
-h1{font-size:20px;margin:0 0 12px;color:#c47820}
-p{line-height:1.7;font-size:14px;margin:0 0 10px}
-code{background:#f5efe6;padding:2px 6px;border-radius:6px;font-size:13px}
+html,body{margin:0;height:100%;font-family:Tahoma,Arial,sans-serif;background:#fffcf7;color:#3d2b1f}
+body{display:flex;align-items:center;justify-content:center}
+.box{text-align:center;padding:24px}
+.spin{width:42px;height:42px;border:3px solid #e8d9c4;border-top-color:#c47820;
+border-radius:50%;animation:s .75s linear infinite;margin:0 auto 14px}
+@keyframes s{to{transform:rotate(360deg)}}
+#msg{font-size:14px;font-weight:700}
 </style>
 </head>
 <body>
 <div class="box">
-  <h1>آسا اترس</h1>
-  <p>فایل اصلی اپ هنوز آپلود نشده است.</p>
-  <p>لطفاً فایل <code>index.html</code> را از بسته PWA روی همین مخزن آپلود کنید (از طریق GitHub → Add file → Upload files).</p>
-  <p>بعد از آپلود، GitHub Pages را روی شاخه <code>main</code> فعال کنید.</p>
+  <div class="spin"></div>
+  <div id="msg">در حال بارگذاری اپ…</div>
 </div>
+<script>
+(async function(){
+  var msg = document.getElementById('msg');
+  function fail(t){ msg.textContent = t || 'خطا در بارگذاری'; }
+  try {
+    var urls = ['app-part1.txt','app-part2.txt','app-part3.txt'];
+    var chunks = [];
+    for (var i=0;i<urls.length;i++){
+      msg.textContent = 'بارگذاری بخش ' + (i+1) + ' از ' + urls.length + '…';
+      var r = await fetch(urls[i], {cache:'force-cache'});
+      if(!r.ok) r = await fetch(urls[i], {cache:'no-store'});
+      if(!r.ok) throw new Error('part '+ (i+1));
+      chunks.push(await r.text());
+    }
+    var html = chunks.join('');
+    document.open();
+    document.write(html);
+    document.close();
+  } catch(e) {
+    console.error(e);
+    fail('خطا در بارگذاری. یک‌بار آنلاین شوید و صفحه را رفرش کنید.');
+  }
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(function(){});
+}
+</script>
 </body>
 </html>
