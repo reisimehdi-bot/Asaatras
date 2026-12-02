@@ -20,29 +20,32 @@ border-radius:50%;animation:s .75s linear infinite;margin:0 auto 14px}
 </style>
 </head>
 <body>
-<div class="box">
-  <div class="spin"></div>
-  <div id="msg">در حال بارگذاری اپ…</div>
-</div>
+<div class="box"><div class="spin"></div><div id="msg">در حال بارگذاری اپ…</div></div>
 <script>
 (async function(){
   var msg = document.getElementById('msg');
-  var urls = ["chunk-00.txt", "chunk-01.txt", "chunk-02.txt", "chunk-03.txt", "chunk-04.txt", "chunk-05.txt", "chunk-06.txt", "chunk-07.txt", "chunk-08.txt", "chunk-09.txt", "chunk-10.txt", "chunk-11.txt", "chunk-12.txt", "chunk-13.txt", "chunk-14.txt", "chunk-15.txt", "chunk-16.txt", "chunk-17.txt", "chunk-18.txt", "chunk-19.txt"];
+  var urls = ["gz-00.b64", "gz-01.b64", "gz-02.b64", "gz-03.b64", "gz-04.b64", "gz-05.b64", "gz-06.b64", "gz-07.b64", "gz-08.b64", "gz-09.b64", "gz-10.b64", "gz-11.b64", "gz-12.b64", "gz-13.b64", "gz-14.b64", "gz-15.b64", "gz-16.b64"];
   try {
-    var chunks = [];
+    var b64 = '';
     for (var i=0;i<urls.length;i++){
-      msg.textContent = 'بارگذاری ' + (i+1) + ' / ' + urls.length + '…';
+      msg.textContent = 'دانلود بخش فشرده ' + (i+1) + '/' + urls.length + '…';
       var r = await fetch(urls[i]);
       if(!r.ok) throw new Error(urls[i]);
-      chunks.push(await r.text());
+      b64 += await r.text();
     }
-    var html = chunks.join('');
+    msg.textContent = 'در حال باز کردن فایل…';
+    var bin = atob(b64.replace(/\s+/g,''));
+    var bytes = new Uint8Array(bin.length);
+    for (var j=0;j<bin.length;j++) bytes[j] = bin.charCodeAt(j);
+    var ds = new DecompressionStream('gzip');
+    var stream = new Blob([bytes]).stream().pipeThrough(ds);
+    var html = await new Response(stream).text();
     document.open();
     document.write(html);
     document.close();
   } catch(e) {
     console.error(e);
-    msg.textContent = 'خطا در بارگذاری. آنلاین شوید و رفرش کنید.';
+    msg.textContent = 'خطا در بارگذاری. آنلاین شوید و رفرش کنید. (' + (e && e.message ? e.message : e) + ')';
   }
 })();
 </script>

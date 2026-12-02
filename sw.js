@@ -1,58 +1,22 @@
-/* ASA PWA Service Worker — offline + auto-update */
+/* ASA PWA Service Worker */
 const CACHE_NAME = 'asa-atras-v2026.12.02.1';
-const CORE = ['./', './index.html', './chunk-00.txt', './chunk-01.txt', './chunk-02.txt', './chunk-03.txt', './chunk-04.txt', './chunk-05.txt', './chunk-06.txt', './chunk-07.txt', './chunk-08.txt', './chunk-09.txt', './chunk-10.txt', './chunk-11.txt', './chunk-12.txt', './chunk-13.txt', './chunk-14.txt', './chunk-15.txt', './chunk-16.txt', './chunk-17.txt', './chunk-18.txt', './chunk-19.txt', './manifest.webmanifest', './version.json', './icon-192.svg', './icon-512.svg', './sw.js'];
-
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(CORE).catch(() => {}))
-      .then(() => self.skipWaiting())
-  );
+const CORE = ['./', './index.html', 'gz-00.b64', 'gz-01.b64', 'gz-02.b64', 'gz-03.b64', 'gz-04.b64', 'gz-05.b64', 'gz-06.b64', 'gz-07.b64', 'gz-08.b64', 'gz-09.b64', 'gz-10.b64', 'gz-11.b64', 'gz-12.b64', 'gz-13.b64', 'gz-14.b64', 'gz-15.b64', 'gz-16.b64', './manifest.webmanifest', './version.json', './icon-192.svg', './icon-512.svg', './sw.js'];
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(CORE).catch(()=>{})).then(() => self.skipWaiting()));
 });
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
-  );
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
-
-self.addEventListener('fetch', (event) => {
-  const req = event.request;
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
   if (req.method !== 'GET') return;
-
   if (req.url.includes('version.json')) {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, clone));
-          return res;
-        })
-        .catch(() => caches.match(req))
-    );
+    e.respondWith(fetch(req).then(res => { const c=res.clone(); caches.open(CACHE_NAME).then(cache => cache.put(req,c)); return res; }).catch(() => caches.match(req)));
     return;
   }
-
-  event.respondWith(
-    caches.match(req).then((cached) => {
-      const network = fetch(req)
-        .then((res) => {
-          if (res && res.ok && res.type === 'basic') {
-            const clone = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(req, clone));
-          }
-          return res;
-        })
-        .catch(() => cached);
-      return cached || network;
-    })
-  );
+  e.respondWith(caches.match(req).then(cached => {
+    const net = fetch(req).then(res => { if(res && res.ok && res.type==='basic'){ const c=res.clone(); caches.open(CACHE_NAME).then(cache => cache.put(req,c)); } return res; }).catch(() => cached);
+    return cached || net;
+  }));
 });
-
-self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
-  }
-});
+self.addEventListener('message', (e) => { if(e.data && e.data.type==='SKIP_WAITING') self.skipWaiting(); });
