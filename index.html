@@ -10318,7 +10318,7 @@ const ASA_WH_SYNONYM_GROUPS = [
   /* سیم / کابل */
   ['wire','wires','cable','cables','سیم','سیمها','کابل','کابلها'],
   /* پیچ / مهره / واشر */
-  ['screw','screws','پیچ','پیچها','پیچ‌ها','bolt','bolts'],
+  ['screw','screws','پیچ','پیچها','پیچ‌ها','پیچی','پیچ ها','bolt','bolts','boltscrew'],
   ['nut','nuts','مهره','مهره‌ها','مهره ها'],
   ['washer','washers','واشر','واشرها'],
   /* بلبرینگ */
@@ -10868,6 +10868,8 @@ function getBlock(c){
 }
 let CATALOG_INDEX=new Map();
 function sortItems(){
+  try{ window.__ASA_SEARCH_CACHE=null; window.__ASA_SEARCH_CACHE_LEN=0; }catch(_e){}
+
   SORTED_ITEMS=ITEMS.slice().sort((a,b)=>{
     const rA=getCodeSortRank(a.code), rB=getCodeSortRank(b.code);
     if(rA!==rB) return rA-rB;
@@ -11753,7 +11755,7 @@ async function copyAndOpenMizito(){
 })();
 
 const searchInput=document.getElementById('searchInput');let st=null;
-searchInput.addEventListener('input',()=>{clearTimeout(st);st=setTimeout(runSearch,200);});
+searchInput.addEventListener('input',()=>{clearTimeout(st);st=setTimeout(runSearch,100);});
 /* کد تجاری: برخی شرکت‌ها یک «C» اضافه در ابتدای کد می‌گذارند.
    اگر حرف اول یک‌بار درج شد (با یا بدون C اضافی) در جستجو پیدا شود. */
 function commercialMatchForms(commercial){
@@ -11843,48 +11845,81 @@ function termMatchesHaystack(term, h){
 }
 function runSearch(){
   const raw = searchInput.value;
-  closeAllDetails();
-  const base = getCatalogFilteredItems();
-  if(!raw || !raw.trim()){renderTable(base,false);return;}
+  try{ if(typeof closeAllDetails==='function') closeAllDetails(); }catch(e){}
+  const qRaw = String(raw||'').trim();
+  if(!qRaw){
+    try{ renderTable(getCatalogFilteredItems(), false); }catch(e){}
+    return;
+  }
+  /* منبع داده: کل فهرست (نه فیلتر گروه) تا چیزی مثل «پیچ» گم نشود */
+  var base;
+  try{
+    if(typeof SORTED_ITEMS!=='undefined' && SORTED_ITEMS && SORTED_ITEMS.length) base = SORTED_ITEMS;
+    else if(typeof ITEMS!=='undefined' && ITEMS && ITEMS.length) base = ITEMS;
+    else base = getCatalogFilteredItems();
+  }catch(e){ base = []; }
+
   const STOP = {'و':1,'از':1,'در':1,'با':1,'به':1,'برای':1,'یا':1,'the':1,'of':1,'and':1,'a':1,'an':1,'for':1,'to':1,'in':1};
-  const nq = (typeof normalize==='function') ? normalize(raw) : String(raw).toLowerCase().trim();
+  const nq = (typeof normalize==='function') ? normalize(qRaw) : qRaw.toLowerCase();
   const nqC = nq.replace(/\s+/g,'');
-  /* مسیر سریع: زیررشته مستقیم روی عنوان/گروه/کد */
-  function quickHit(it){
-    try{
-      const parts = [it.title, it.faName, it.group, it.code, it.family, it.spec, it.keywords, it.desc, it.material, it.maker];
-      try{
-        if(typeof getSubGroup==='function'){
-          const sg = getSubGroup(it);
-          if(sg){ parts.push(sg.main||''); parts.push(sg.sub||''); }
-        }
-      }catch(e0){}
-      const blob = (typeof normalize==='function') ? normalize(parts.join(' ')) : parts.join(' ').toLowerCase();
-      if(nq && blob.indexOf(nq)>=0) return true;
-      if(nqC && blob.replace(/\s+/g,'').indexOf(nqC)>=0) return true;
-      const toks = nq.split(/\s+/).filter(function(t){ return t && !STOP[t]; });
-      if(toks.length && toks.every(function(t){ return blob.indexOf(t)>=0; })) return true;
-    }catch(e1){}
+  const toks = nq.split(/\s+/).filter(function(t){ return t && !STOP[t]; });
+
+  /* کش نرمال‌شده — یک‌بار ساخته می‌شود */
+  if(!window.__ASA_SEARCH_CACHE || window.__ASA_SEARCH_CACHE_LEN !== base.length){
+    var cache = new Array(base.length);
+    for(var i=0;i<base.length;i++){
+      var it = base[i];
+      if(!it){ cache[i]=''; continue; }
+      var parts = [it.title, it.faName, it.group, it.code, it.family, it.spec, it.keywords, it.desc, it.material, it.maker, it.commercial];
+      var blob = (typeof normalize==='function') ? normalize(parts.join(' ')) : parts.join(' ').toLowerCase();
+      cache[i] = blob;
+    }
+    window.__ASA_SEARCH_CACHE = cache;
+    window.__ASA_SEARCH_CACHE_LEN = base.length;
+    window.__ASA_SEARCH_CACHE_BASE = base;
+  }
+  var cache = window.__ASA_SEARCH_CACHE;
+  var cacheBase = window.__ASA_SEARCH_CACHE_BASE || base;
+
+  function fastHit(idx){
+    var blob = cache[idx] || '';
+    if(nq && blob.indexOf(nq)>=0) return true;
+    if(nqC && blob.replace(/\s+/g,'').indexOf(nqC)>=0) return true;
+    if(toks.length>1){
+      for(var t=0;t<toks.length;t++){ if(blob.indexOf(toks[t])<0) return false; }
+      return true;
+    }
     return false;
   }
-  const variants = (typeof searchVariants==='function') ? searchVariants(raw) : [nq];
-  const termSets = variants.map(function(v){
-    return String(v||'').split(' ').filter(function(t){ return t && !STOP[t]; });
-  }).filter(function(ts){ return ts.length>0; });
-  if(!termSets.length && nq) termSets.push(nq.split(' ').filter(Boolean));
-  const filtered = base.filter(function(it){
-    if(quickHit(it)) return true;
-    const h = (typeof haystackForItem==='function') ? haystackForItem(it) : '';
-    if(nq && h && h.indexOf(nq)>=0) return true;
-    if(nqC && h && h.replace(/\s+/g,'').indexOf(nqC)>=0) return true;
-    return termSets.some(function(terms){
-      return terms.every(function(t){
-        return (typeof termMatchesHaystack==='function') ? termMatchesHaystack(t, h) : (h.indexOf(t)>=0);
-      });
-    });
-  });
-  renderTable(filtered, true);
+
+  var filtered = [];
+  for(var i=0;i<cacheBase.length;i++){
+    if(fastHit(i)) filtered.push(cacheBase[i]);
+  }
+
+  /* فقط اگر هیچ نتیجه‌ای نبود، مسیر مترادف */
+  if(!filtered.length && typeof searchVariants==='function' && typeof haystackForItem==='function'){
+    var variants = searchVariants(qRaw);
+    var termSets = variants.map(function(v){
+      return String(v||'').split(' ').filter(function(t){ return t && !STOP[t]; });
+    }).filter(function(ts){ return ts.length>0; });
+    for(var j=0;j<cacheBase.length;j++){
+      var it2 = cacheBase[j];
+      var h = haystackForItem(it2);
+      var ok = false;
+      if(nq && h && h.indexOf(nq)>=0) ok = true;
+      if(!ok && termSets.some(function(terms){
+        return terms.every(function(t){
+          return (typeof termMatchesHaystack==='function') ? termMatchesHaystack(t,h) : (h.indexOf(t)>=0);
+        });
+      })) ok = true;
+      if(ok) filtered.push(it2);
+    }
+  }
+
+  try{ renderTable(filtered, true); }catch(e){ console.warn('runSearch render', e); }
 }
+
 document.getElementById('btnAll').addEventListener('click',()=>{
   searchInput.value='';
   closeAllDetails();
@@ -25190,7 +25225,7 @@ var w=document.getElementById('eqTableWrap');if(w&&w.parentNode)w.parentNode.ins
         source: 'github-raw'
       };
     } catch (e) {}
-    if (updated > 0 || added > 0) refreshUI();
+    if (updated > 0 || added > 0) { try{ window.__ASA_SEARCH_CACHE=null; window.__ASA_SEARCH_CACHE_LEN=0; }catch(e){} refreshUI(); }
     return { updated: updated, added: added };
   }
 
@@ -25302,8 +25337,8 @@ var w=document.getElementById('eqTableWrap');if(w&&w.parentNode)w.parentNode.ins
 
   function start() {
     /* اولین اتصال / بارگذاری */
-    setTimeout(function () { load(true, false); }, 1800);
-    setTimeout(checkVersion, 4000);
+    setTimeout(function () { load(true, false); }, 5000);
+    setTimeout(checkVersion, 15000);
     setInterval(function () { load(false, false); }, POLL_MS);
 
     window.addEventListener('online', function () {
