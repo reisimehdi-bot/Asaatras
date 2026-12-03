@@ -1,21 +1,18 @@
-/* ASA Inventory Loader v4 — منبع حقیقت: inventory.json
-   همه فیلدها (عنوان، نام فارسی، خانواده، موجودی، قیمت، کد تجاری،
-   تولیدکننده، مشخصات، گروه، واحد) از JSON روی آرایه‌های داخلی اعمال می‌شوند.
-   کالای جدید اضافه می‌شود. آفلاین از کش کار می‌کند. */
+/* ASA Inventory Loader v5 — قوی‌تر: retry، نسخه، online فوری، کش‌ناپذیر
+   منبع حقیقت: inventory.json روی GitHub
+   کاربر فقط آنلاین شود → موجودی و قیمت‌ها خودکار به‌روز می‌شوند */
 (function () {
   'use strict';
-  if (window.__ASA_INV_LOADER_V4__) return;
-  window.__ASA_INV_LOADER_V4__ = 1;
+  if (window.__ASA_INV_LOADER_V5__) return;
+  window.__ASA_INV_LOADER_V5__ = 1;
 
   var INV_URL = './inventory.json';
-  var POLL_MS = 3 * 60 * 1000;
+  var VER_URL = './version.json';
+  var POLL_MS = 2 * 60 * 1000;
   var lastHash = '';
   var tries = 0;
-  var FIELDS = [
-    'title', 'faName', 'group', 'family', 'unit',
-    'stock', 'price', 'maker', 'commercial', 'spec',
-    'keywords', 'desc', 'material'
-  ];
+  var consecutiveFails = 0;
+  var lastSuccessAt = 0;
 
   function toast(msg, icon, ms) {
     try {
@@ -62,7 +59,6 @@
   function applyOne(item, src) {
     if (!item || !src) return false;
     var ch = false;
-    // stock / price همیشه عددی در صورت امکان
     var st = numOrNull(src.stock);
     if (st != null && Number(item.stock) !== st) {
       item.stock = st;
@@ -76,7 +72,6 @@
         ch = true;
       }
     }
-    // فیلدهای متنی
     var textFields = ['title', 'faName', 'group', 'family', 'unit', 'maker', 'commercial', 'spec', 'keywords', 'desc', 'material'];
     for (var i = 0; i < textFields.length; i++) {
       var k = textFields[i];
@@ -87,13 +82,9 @@
         ch = true;
       }
     }
-    // همگام‌سازی نام‌های جایگزین رایج در UI
     if (src.faName && item.name !== src.faName) { item.name = src.faName; ch = true; }
     if (src.title && !item.title) { item.title = src.title; ch = true; }
-    if (src.commercial && item.partNo !== src.commercial) {
-      // فقط اگر partNo خالی است پر کن تا سریال محصولات خراب نشود
-      if (!item.partNo) { item.partNo = src.commercial; ch = true; }
-    }
+    if (src.commercial && !item.partNo) { item.partNo = src.commercial; ch = true; }
     return ch;
   }
 
@@ -118,9 +109,7 @@
   }
 
   function refreshUI() {
-    try {
-      if (typeof sortItems === 'function') sortItems();
-    } catch (e) {}
+    try { if (typeof sortItems === 'function') sortItems(); } catch (e) {}
     try {
       if (typeof renderTable === 'function') {
         if (document.body.classList.contains('catalog-mode') && typeof getCatalogFilteredItems === 'function') {
@@ -134,9 +123,7 @@
     } catch (e) {
       console.warn('[ASA Inv] render', e);
     }
-    try {
-      if (typeof updateSelectionInfo === 'function') updateSelectionInfo();
-    } catch (e) {}
+    try { if (typeof updateSelectionInfo === 'function') updateSelectionInfo(); } catch (e) {}
     try {
       if (typeof runSearch === 'function') {
         var si = document.getElementById('searchInput');
@@ -190,7 +177,6 @@
       }
     });
 
-    // کالای جدید — فقط به ITEMS (منبع اصلی) اضافه شود
     var newItems = [];
     Object.keys(map).forEach(function (code) {
       if (!existing[code]) newItems.push(makeItem(code, map[code]));
@@ -211,7 +197,6 @@
       }
     }
 
-    // همگام‌سازی override محلی موجودی (اگر سیستم قدیمی دارد)
     try {
       if (typeof loadStockOverrides === 'function' && typeof saveStockOverrides === 'function') {
         var ov = loadStockOverrides() || {};
@@ -222,7 +207,6 @@
       }
     } catch (e) {}
 
-    // نسخه را در حافظه نگه دار
     try {
       window.__ASA_INV_META = {
         version: data.version || '',
@@ -243,17 +227,24 @@
     var arrays = getArrays();
     if (!arrays.length) {
       tries++;
-      if (tries < 20) setTimeout(function () { load(true); }, 700);
+      if (tries < 30) setTimeout(function () { load(true); }, 600);
       return;
     }
 
-    fetch(INV_URL + '?t=' + Date.now(), { cache: 'no-store' })
+    var url = INV_URL + '?t=' + Date.now() + '&r=' + Math.random().toString(36).slice(2, 8);
+    fetch(url, {
+      cache: 'no-store',
+      headers: { 'Cache-Control': 'no-cache', 'Pragma': 'no-cache' }
+    })
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
       })
       .then(function (data) {
         if (!data || !data.items) return;
+        consecutiveFails = 0;
+        lastSuccessAt = Date.now();
+
         var sample = '';
         try {
           sample =
@@ -263,6 +254,9 @@
           if (data.items[3])
             sample +=
               '|' + data.items[3].stock + '/' + data.items[3].price;
+          if (data.items[7])
+            sample +=
+              '|' + data.items[7].stock;
         } catch (e) {}
         var hash =
           (data.version || '') +
@@ -275,7 +269,7 @@
 
         var res = applyInventory(data);
         if (res.notReady) {
-          setTimeout(function () { load(true); }, 900);
+          setTimeout(function () { load(true); }, 800);
           return;
         }
         if (res.updated || res.added) {
@@ -283,24 +277,60 @@
           if (res.updated) parts.push(res.updated + ' مورد به‌روز');
           if (res.added) parts.push(res.added + ' کالای جدید');
           toast('📦 ' + parts.join(' + '), '📦', 3200);
-          console.log('[ASA Inventory v4]', res, data.version || '');
+          console.log('[ASA Inventory v5]', res, data.version || '');
         } else {
-          console.log('[ASA Inventory v4] بارگذاری شد — بدون تغییر', data.version || '');
+          console.log('[ASA Inventory v5] بارگذاری شد — بدون تغییر', data.version || '');
         }
       })
       .catch(function (e) {
-        console.warn('[ASA Inventory]', e && e.message ? e.message : e);
+        consecutiveFails++;
+        console.warn('[ASA Inventory]', e && e.message ? e.message : e, 'fails=', consecutiveFails);
+        if (navigator.onLine && consecutiveFails < 8) {
+          var delay = Math.min(15000, 1000 * Math.pow(1.6, consecutiveFails));
+          setTimeout(function () { load(true); }, delay);
+        }
       });
   }
 
+  function checkVersion() {
+    if (!navigator.onLine) return;
+    fetch(VER_URL + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (v) {
+        if (!v || !v.version) return;
+        try {
+          var prev = localStorage.getItem('asa_app_version') || '';
+          if (prev && prev !== v.version) {
+            toast('نسخه جدید اپ آماده است — صفحه را یک‌بار رفرش کنید', '🔄', 5000);
+          }
+          localStorage.setItem('asa_app_version', v.version);
+        } catch (e) {}
+      })
+      .catch(function () {});
+  }
+
   function start() {
-    setTimeout(function () { load(true); }, 1800);
+    setTimeout(function () { load(true); }, 1200);
+    setTimeout(checkVersion, 2500);
     setInterval(function () { load(false); }, POLL_MS);
+    setInterval(checkVersion, 10 * 60 * 1000);
+
     window.addEventListener('online', function () {
-      setTimeout(function () { load(true); }, 1200);
+      consecutiveFails = 0;
+      setTimeout(function () { load(true); }, 600);
+      setTimeout(checkVersion, 1500);
     });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && navigator.onLine) {
+        var since = Date.now() - lastSuccessAt;
+        if (since > 90 * 1000) setTimeout(function () { load(true); }, 400);
+      }
+    });
+
     window.ASA_reloadInventory = function () {
       lastHash = '';
+      consecutiveFails = 0;
       load(true);
     };
   }
