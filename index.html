@@ -6045,7 +6045,7 @@ body:not(.trk-show-adv) .trk-fbox-adv{display:none !important;}
       </div>
     </div>
 
-    <button type="button" class="hdr-refresh-btn" id="hdrFullRefreshBtn" title="رفرش کامل: پاک‌سازی کش تنظیمات + بارگذاری دوباره فایل (بدون نسخهٔ قدیمی)" aria-label="بازنشانی کامل">↺</button>
+    <button type="button" class="hdr-refresh-btn" id="hdrFullRefreshBtn" title="به‌روزرسانی موجودی از سرور (نیاز به اینترنت)" aria-label="به‌روزرسانی موجودی">↺</button>
     <div class="mini-calc-wrap" id="miniCalcWrap" title="ماشین‌حساب">
       <div class="mini-calc" id="miniCalc" role="application" aria-label="ماشین‌حساب">
         <div class="mini-calc-toolbar">
@@ -24417,45 +24417,40 @@ body.tab-bom .trk-main-list .trk-table td.col-svc .trk-svc{
 </style>
 
 <script id="asa-hdr-refresh-js">
-/* دکمه ↺ کنار ماشین‌حساب: رفرش کامل صفحه */
+/* دکمه ↺ کنار ماشین‌حساب: به‌روزرسانی موجودی (بدون پاک کردن داده‌های کاربر) */
 (function(){
-  function fullResetAndReload(){
+  function doInventoryRefresh(){
     try{
-      /* ۱) پاک‌سازی localStorage مرتبط با اپ و نرخ ارز */
-      const keys = [];
-      for(let i=0;i<localStorage.length;i++){
-        const k = localStorage.key(i);
-        if(!k) continue;
-        if(/^asa/i.test(k) || /theme|filter|trk|equip|catalog|color-tune|voice|rsfl_usd|rsfl_fx|fx_/i.test(k)) keys.push(k);
+      if (typeof window.ASA_reloadInventory === 'function') {
+        window.ASA_reloadInventory();
+        return;
       }
-      keys.forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} });
-      try{ sessionStorage.clear(); }catch(e){}
     }catch(e){}
+    /* اگر لودر هنوز آماده نیست، یک بار صفحه را نرم رفرش کن */
     try{
-      /* ۲) بارگذاری دوباره با پارامتر زمانی تا کش HTML دور زده شود */
-      const url = location.href.split('#')[0].split('?')[0];
-      location.replace(url + '?r=' + Date.now());
+      var url = location.href.split('#')[0].split('?')[0];
+      location.replace(url + (url.indexOf('?')>=0?'&':'?') + 'r=' + Date.now());
     }catch(e){
-      location.reload(true);
+      try{ location.reload(); }catch(e2){}
     }
   }
   function bind(){
-    const fullBtn = document.getElementById('hdrFullRefreshBtn');
-    if(fullBtn && !fullBtn.dataset.bound){
-      fullBtn.dataset.bound = '1';
+    var fullBtn = document.getElementById('hdrFullRefreshBtn');
+    if(fullBtn && !fullBtn.dataset.asaInvBound){
+      fullBtn.dataset.asaInvBound = '1';
       fullBtn.addEventListener('click', function(e){
         e.preventDefault();
-        fullResetAndReload();
+        e.stopPropagation();
+        doInventoryRefresh();
       });
     }
-    const catBtn = document.getElementById('btnCatalogHeader');
+    var catBtn = document.getElementById('btnCatalogHeader');
     if(catBtn && !catBtn.dataset.bound){
       catBtn.dataset.bound = '1';
       catBtn.addEventListener('click', function(e){
         e.preventDefault();
         e.stopPropagation();
-        /* همه کالاها — بدون ریست تنظیمات */
-        const main = document.getElementById('btnAll');
+        var main = document.getElementById('btnAll');
         if(main){ main.click(); return; }
         if(typeof showAllItems === 'function') try{ showAllItems(); }catch(err){}
       });
@@ -24463,6 +24458,8 @@ body.tab-bom .trk-main-list .trk-table td.col-svc .trk-svc{
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bind);
   else bind();
+  setTimeout(bind, 500);
+  setTimeout(bind, 2000);
 })();
 </script>
 
@@ -24996,9 +24993,8 @@ var w=document.getElementById('eqTableWrap');if(w&&w.parentNode)w.parentNode.ins
 
 </body>
 <script id="asa-cross-browser-updater-v6">
-/* به‌روزرسانی موجودی — سازگار با Chrome / Edge / Firefox / Safari
-   کار با باز کردن مستقیم فایل (file://) + آنلاین
-   منبع: raw.githubusercontent.com/reisimehdi-bot/Asaatras */
+/* به‌روزرسانی خودکار موجودی — بدون دکمه شناور
+   بعد از اولین اتصال به اینترنت + هر ۲ دقیقه + دکمه ↺ هدر */
 (function () {
   'use strict';
   if (window.__ASA_CROSS_UPD_V6__) return;
@@ -25011,12 +25007,10 @@ var w=document.getElementById('eqTableWrap');if(w&&w.parentNode)w.parentNode.ins
   var tries = 0;
   var fails = 0;
   var lastOk = 0;
-  var isFile = (function () {
-    try { return location.protocol === 'file:'; } catch (e) { return false; }
-  })();
+  var firstOnlineDone = false;
 
   function toast(msg, icon, ms) {
-    ms = ms || 4000;
+    ms = ms || 3500;
     try {
       if (typeof window.showToast === 'function') {
         window.showToast(msg, icon || '📦', ms);
@@ -25035,27 +25029,6 @@ var w=document.getElementById('eqTableWrap');if(w&&w.parentNode)w.parentNode.ins
         t.style.display = 'none';
         if (t.classList) t.classList.remove('show');
       }, ms);
-      return;
-    }
-    // fallback visible banner
-    try {
-      var b = document.getElementById('asa-cross-banner');
-      if (!b) {
-        b = document.createElement('div');
-        b.id = 'asa-cross-banner';
-        b.setAttribute('style',
-          'position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:99999;' +
-          'background:#1f2937;color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;' +
-          'font-family:Tahoma,sans-serif;box-shadow:0 4px 20px rgba(0,0,0,.25);max-width:90%;text-align:center;direction:rtl;'
-        );
-        document.body.appendChild(b);
-      }
-      b.textContent = (icon ? icon + ' ' : '') + msg;
-      b.style.display = 'block';
-      clearTimeout(window._asaBannerT);
-      window._asaBannerT = setTimeout(function () { b.style.display = 'none'; }, ms);
-    } catch (e) {
-      try { console.log('[ASA]', msg); } catch (e2) {}
     }
   }
 
@@ -25147,7 +25120,6 @@ var w=document.getElementById('eqTableWrap');if(w&&w.parentNode)w.parentNode.ins
 
   function applyInventory(data) {
     if (!data || !data.items || !data.items.length) return { updated: 0, added: 0 };
-
     var map = {};
     for (var i = 0; i < data.items.length; i++) {
       var it = data.items[i];
@@ -25170,10 +25142,8 @@ var w=document.getElementById('eqTableWrap');if(w&&w.parentNode)w.parentNode.ins
         material: it.material || ''
       };
     }
-
     var arrays = getArrays();
     if (!arrays.length) return { updated: 0, added: 0, notReady: true };
-
     var existing = {};
     var updated = 0;
     for (var a = 0; a < arrays.length; a++) {
@@ -25186,7 +25156,6 @@ var w=document.getElementById('eqTableWrap');if(w&&w.parentNode)w.parentNode.ins
         if (map[c] && applyOne(item, map[c])) updated++;
       }
     }
-
     var newItems = [];
     for (var code in map) {
       if (map.hasOwnProperty(code) && !existing[code]) newItems.push(makeItem(code, map[code]));
@@ -25203,7 +25172,6 @@ var w=document.getElementById('eqTableWrap');if(w&&w.parentNode)w.parentNode.ins
         }
       } catch (e) {}
     }
-
     try {
       if (typeof loadStockOverrides === 'function' && typeof saveStockOverrides === 'function') {
         var ov = loadStockOverrides() || {};
@@ -25213,7 +25181,6 @@ var w=document.getElementById('eqTableWrap');if(w&&w.parentNode)w.parentNode.ins
         saveStockOverrides(ov);
       }
     } catch (e) {}
-
     try {
       window.__ASA_INV_META = {
         version: data.version || '',
@@ -25223,18 +25190,14 @@ var w=document.getElementById('eqTableWrap');if(w&&w.parentNode)w.parentNode.ins
         source: 'github-raw'
       };
     } catch (e) {}
-
     if (updated > 0 || added > 0) refreshUI();
     return { updated: updated, added: added };
   }
 
-  // fetch با چند روش برای سازگاری بیشتر مرورگرها
   function doFetch(url, cbOk, cbErr) {
     var done = false;
     function ok(data) { if (done) return; done = true; cbOk(data); }
     function err(e) { if (done) return; done = true; cbErr(e); }
-
-    // روش ۱: fetch استاندارد
     if (typeof fetch === 'function') {
       try {
         fetch(url, { cache: 'no-store', mode: 'cors', credentials: 'omit' })
@@ -25243,8 +25206,7 @@ var w=document.getElementById('eqTableWrap');if(w&&w.parentNode)w.parentNode.ins
             return r.json();
           })
           .then(ok)
-          .catch(function (e1) {
-            // روش ۲: بدون mode (بعضی مرورگرها)
+          .catch(function () {
             try {
               fetch(url, { cache: 'no-store' })
                 .then(function (r2) {
@@ -25252,10 +25214,7 @@ var w=document.getElementById('eqTableWrap');if(w&&w.parentNode)w.parentNode.ins
                   return r2.json();
                 })
                 .then(ok)
-                .catch(function (e2) {
-                  // روش ۳: XHR (قدیمی‌تر ولی پایدار)
-                  xhrGet(url, ok, err);
-                });
+                .catch(function () { xhrGet(url, ok, err); });
             } catch (e3) {
               xhrGet(url, ok, err);
             }
@@ -25263,7 +25222,6 @@ var w=document.getElementById('eqTableWrap');if(w&&w.parentNode)w.parentNode.ins
         return;
       } catch (e) {}
     }
-    // فقط XHR
     xhrGet(url, ok, err);
   }
 
@@ -25271,7 +25229,7 @@ var w=document.getElementById('eqTableWrap');if(w&&w.parentNode)w.parentNode.ins
     try {
       var x = new XMLHttpRequest();
       x.open('GET', url, true);
-      x.setRequestHeader('Cache-Control', 'no-cache');
+      try { x.setRequestHeader('Cache-Control', 'no-cache'); } catch (e) {}
       try { x.responseType = 'json'; } catch (e) {}
       x.onload = function () {
         if (x.status >= 200 && x.status < 300) {
@@ -25280,9 +25238,7 @@ var w=document.getElementById('eqTableWrap');if(w&&w.parentNode)w.parentNode.ins
             try { data = JSON.parse(data); } catch (e) { cbErr(e); return; }
           }
           cbOk(data);
-        } else {
-          cbErr(new Error('HTTP ' + x.status));
-        }
+        } else cbErr(new Error('HTTP ' + x.status));
       };
       x.onerror = function () { cbErr(new Error('network')); };
       x.send();
@@ -25292,31 +25248,20 @@ var w=document.getElementById('eqTableWrap');if(w&&w.parentNode)w.parentNode.ins
   }
 
   function load(force, fromBtn) {
-    if (!navigator.onLine && !force) {
-      if (fromBtn) toast('اینترنت قطع است', '⚠️', 3000);
-      return;
-    }
-
+    if (!navigator.onLine && !force) return;
     var arrays = getArrays();
     if (!arrays.length) {
       tries++;
       if (tries < 40) setTimeout(function () { load(true, fromBtn); }, 800);
-      else if (fromBtn) toast('داده‌های داخلی هنوز آماده نشده‌اند — چند ثانیه صبر کنید', '⏳', 3500);
       return;
     }
-
     var url = INV_URL + '?t=' + Date.now() + '&r=' + Math.random().toString(36).slice(2, 9);
-    if (fromBtn) toast('در حال دریافت موجودی از سرور…', '⏳', 2500);
-
     doFetch(url,
       function (data) {
-        if (!data || !data.items) {
-          if (fromBtn) toast('پاسخ سرور نامعتبر بود', '⚠️', 3500);
-          return;
-        }
+        if (!data || !data.items) return;
         fails = 0;
         lastOk = Date.now();
-
+        firstOnlineDone = true;
         var sample = '';
         try {
           sample = (data.items[0] && data.items[0].stock) + '/' + (data.items[0] && data.items[0].price);
@@ -25325,7 +25270,6 @@ var w=document.getElementById('eqTableWrap');if(w&&w.parentNode)w.parentNode.ins
         var hash = (data.version || '') + ':' + data.items.length + ':' + sample;
         if (!force && !fromBtn && hash === lastHash) return;
         lastHash = hash;
-
         var res = applyInventory(data);
         if (res.notReady) {
           setTimeout(function () { load(true, fromBtn); }, 1000);
@@ -25335,22 +25279,14 @@ var w=document.getElementById('eqTableWrap');if(w&&w.parentNode)w.parentNode.ins
           var parts = [];
           if (res.updated) parts.push(res.updated + ' مورد به‌روز');
           if (res.added) parts.push(res.added + ' کالای جدید');
-          toast('📦 ' + parts.join(' + '), '📦', 4000);
-          console.log('[ASA Cross v6]', res, data.version || '');
-        } else {
-          if (fromBtn) toast('موجودی از قبل به‌روز بود', '✅', 2800);
-          else console.log('[ASA Cross v6] بدون تغییر', data.version || '');
+          toast('📦 ' + parts.join(' + '), '📦', 3200);
+        } else if (fromBtn) {
+          toast('موجودی به‌روز است', '✅', 2200);
         }
       },
       function (e) {
         fails++;
-        console.warn('[ASA Cross]', e && e.message ? e.message : e, 'fails=', fails);
-        if (fromBtn) {
-          var tip = isFile
-            ? 'اگر در Safari یا بعضی مرورگرها مشکل دارید، فایل را با Chrome/Edge باز کنید یا از طریق سایت گیت‌هاب استفاده کنید.'
-            : 'اتصال به سرور برقرار نشد. اینترنت را چک کنید.';
-          toast('خطا در دریافت موجودی. ' + tip, '⚠️', 6000);
-        }
+        if (fromBtn) toast('خطا در دریافت موجودی — اینترنت را چک کنید', '⚠️', 3500);
         if (navigator.onLine && fails < 8 && !fromBtn) {
           var delay = Math.min(18000, 1000 * Math.pow(1.5, fails));
           setTimeout(function () { load(true, false); }, delay);
@@ -25361,63 +25297,24 @@ var w=document.getElementById('eqTableWrap');if(w&&w.parentNode)w.parentNode.ins
 
   function checkVersion() {
     if (!navigator.onLine) return;
-    doFetch(VER_URL + '?t=' + Date.now(),
-      function (v) {
-        if (!v || !v.version) return;
-        try {
-          var prev = localStorage.getItem('asa_app_version') || '';
-          if (prev && prev !== v.version) {
-            toast('نسخه جدید‌تری از اپ وجود دارد — در صورت نیاز فایل جدید را دریافت کنید', '🔄', 5500);
-          }
-          localStorage.setItem('asa_app_version', v.version);
-        } catch (e) {}
-      },
-      function () {}
-    );
-  }
-
-  // دکمه شناور به‌روزرسانی — برای همه مرورگرها
-  function ensureButton() {
-    if (document.getElementById('asa-upd-btn')) return;
-    try {
-      var btn = document.createElement('button');
-      btn.id = 'asa-upd-btn';
-      btn.type = 'button';
-      btn.innerHTML = '↻ به‌روزرسانی موجودی';
-      btn.title = 'دریافت آخرین موجودی از سرور (نیاز به اینترنت)';
-      btn.setAttribute('style',
-        'position:fixed;bottom:18px;left:18px;z-index:99998;direction:rtl;' +
-        'background:linear-gradient(135deg,#c47820,#a05f12);color:#fff;border:none;' +
-        'padding:10px 14px;border-radius:10px;font-size:12.5px;font-weight:700;' +
-        'font-family:Tahoma,sans-serif;cursor:pointer;box-shadow:0 3px 14px rgba(0,0,0,.22);' +
-        'opacity:0.92;'
-      );
-      btn.onmouseover = function () { btn.style.opacity = '1'; };
-      btn.onmouseout = function () { btn.style.opacity = '0.92'; };
-      btn.onclick = function () {
-        lastHash = '';
-        fails = 0;
-        load(true, true);
-      };
-      document.body.appendChild(btn);
-    } catch (e) {}
+    doFetch(VER_URL + '?t=' + Date.now(), function () {}, function () {});
   }
 
   function start() {
-    ensureButton();
-    setTimeout(function () { load(true, false); }, 2000);
+    /* اولین اتصال / بارگذاری */
+    setTimeout(function () { load(true, false); }, 1800);
     setTimeout(checkVersion, 4000);
     setInterval(function () { load(false, false); }, POLL_MS);
-    setInterval(checkVersion, 15 * 60 * 1000);
 
     window.addEventListener('online', function () {
       fails = 0;
-      setTimeout(function () { load(true, false); }, 900);
+      /* به‌محض اولین/بعدی اتصال خودکار */
+      setTimeout(function () { load(true, false); }, 700);
     });
 
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'visible' && navigator.onLine) {
-        if (Date.now() - lastOk > 90 * 1000) setTimeout(function () { load(true, false); }, 600);
+        if (Date.now() - lastOk > 90 * 1000) setTimeout(function () { load(true, false); }, 500);
       }
     });
 
@@ -25426,17 +25323,10 @@ var w=document.getElementById('eqTableWrap');if(w&&w.parentNode)w.parentNode.ins
       fails = 0;
       load(true, true);
     };
-
-    console.log('[ASA Cross v6] آماده — Chrome / Edge / Firefox / Safari | file:// + آنلاین');
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', start);
-  } else {
-    start();
-  }
-  // دکمه را بعد از لود کامل هم دوباره چک کن
-  window.addEventListener('load', function () { setTimeout(ensureButton, 500); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();
 </script>
 </html>
