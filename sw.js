@@ -1,5 +1,5 @@
 /* ASA PWA Service Worker — offline + auto-update + inject fix */
-const CACHE_NAME = 'asa-atras-v2026.12.02.5';
+const CACHE_NAME = 'asa-atras-v2026.12.03.1';
 const CORE = [
   './',
   './index.html',
@@ -57,7 +57,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // index.html: از شبکه بگیر و اسکریپت تعمیر را تزریق کن
   if (url.endsWith('/') || url.endsWith('/index.html') || (url.includes('/Asaatras') && !url.split('/').pop().includes('.'))) {
     event.respondWith(
       fetch(req)
