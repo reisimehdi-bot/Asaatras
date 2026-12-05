@@ -27950,4 +27950,215 @@ html body.tab-bom #trkFilterZone.trk-filter-zone{
 }
 </style>
 
+
+<script id="asa-tabs-remote-v1">
+/* به‌روزرسانی ساده هر تب از گیت‌هاب — فقط شما JSON را عوض می‌کنید
+   فایل‌ها:
+   version.json | inventory.json (قبلی) | equipment.json | products.json | costs.json
+*/
+(function(){
+  'use strict';
+  if(window.__ASA_TABS_REMOTE_V1__) return;
+  window.__ASA_TABS_REMOTE_V1__ = 1;
+
+  var BASE = 'https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/';
+  var VER_URL = BASE + 'version.json';
+  var URLS = {
+    equipment: BASE + 'equipment.json',
+    products: BASE + 'products.json',
+    costs: BASE + 'costs.json'
+  };
+  var LS_VER = 'asa_tabs_remote_ver_v1';
+  var LS_PROD = 'asa_remote_products_v1';
+  var LS_COST = 'asa_remote_costs_v1';
+  var EQ_KEY = 'rsfl_equipment_inventory_v2';
+  var POLL_MS = 3 * 60 * 1000;
+
+  function toast(msg, icon, ms){
+    ms = ms || 3200;
+    try{ if(typeof window.showToast==='function'){ window.showToast(msg, icon||'🔄', ms); return; } }catch(e){}
+    var t = document.getElementById('toastCopy') || document.getElementById('asaUpdateToast');
+    if(t){
+      var tx = document.getElementById('asaToastText');
+      if(tx) tx.textContent = msg; else t.textContent = (icon?icon+' ':'') + msg;
+      t.style.display = 'flex';
+      if(t.classList) t.classList.add('show');
+      clearTimeout(window._asaTabsToast);
+      window._asaTabsToast = setTimeout(function(){ t.style.display='none'; if(t.classList) t.classList.remove('show'); }, ms);
+    }
+  }
+
+  function fetchJson(url, ok, err){
+    var u = url + (url.indexOf('?')>=0?'&':'?') + 't=' + Date.now();
+    function fail(e){ if(err) err(e); }
+    if(typeof fetch==='function'){
+      fetch(u, {cache:'no-store', mode:'cors', credentials:'omit'})
+        .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+        .then(ok)
+        .catch(function(){
+          try{
+            var x = new XMLHttpRequest();
+            x.open('GET', u, true);
+            x.onload = function(){
+              if(x.status>=200 && x.status<300){
+                try{ ok(JSON.parse(x.responseText)); }catch(e){ fail(e); }
+              } else fail(new Error('HTTP '+x.status));
+            };
+            x.onerror = function(){ fail(new Error('network')); };
+            x.send();
+          }catch(e2){ fail(e2); }
+        });
+      return;
+    }
+    fail(new Error('no fetch'));
+  }
+
+  function loadVers(){
+    try{ return JSON.parse(localStorage.getItem(LS_VER)||'{}')||{}; }catch(e){ return {}; }
+  }
+  function saveVers(v){
+    try{ localStorage.setItem(LS_VER, JSON.stringify(v||{})); }catch(e){}
+  }
+
+  /* —— تجهیزات: پچ بر اساس code —— */
+  function applyEquipment(data, fromBtn){
+    if(!data || !data.items || !data.items.length) return {n:0};
+    var rows = [];
+    try{ rows = JSON.parse(localStorage.getItem(EQ_KEY)||'[]')||[]; }catch(e){ rows = []; }
+    if(!rows.length){
+      try{
+        if(typeof window.rows==='object' && window.rows && window.rows.length) rows = window.rows.slice();
+      }catch(e){}
+    }
+    var byCode = {};
+    rows.forEach(function(r,i){ if(r && r.code) byCode[String(r.code)] = i; });
+    var n = 0;
+    data.items.forEach(function(it){
+      if(!it) return;
+      var code = String(it.code||'').trim();
+      if(!code) return;
+      var fields = ['title','brand','serial','status','holder','unit','city','eqCat','toolboxId','buyDate','typ'];
+      if(byCode.hasOwnProperty(code)){
+        var r = rows[byCode[code]];
+        fields.forEach(function(f){ if(it[f]!=null && it[f]!=='') r[f] = it[f]; });
+        if(it.code) r.code = it.code;
+        n++;
+      } else if(data.mode !== 'update-only'){
+        var neu = {
+          code: code, asset: code,
+          title: it.title||'', brand: it.brand||'', serial: it.serial||'',
+          status: it.status||'', holder: it.holder||'', unit: it.unit||'',
+          city: it.city||'شیراز', eqCat: it.eqCat||'tools',
+          toolboxId: it.toolboxId||'', buyDate: it.buyDate||'',
+          typ: it.typ||it.title||'', sortOrder: rows.length
+        };
+        rows.push(neu);
+        byCode[code] = rows.length-1;
+        n++;
+      }
+    });
+    if(n){
+      try{ localStorage.setItem(EQ_KEY, JSON.stringify(rows)); }catch(e){}
+      try{
+        if(typeof window.rows!=='undefined'){
+          // اگر اسکریپت تجهیزات rows را در اسکوپ بسته دارد، حداقل localStorage به‌روز است
+        }
+      }catch(e){}
+      try{
+        // تلاش برای رفرش تب تجهیزات
+        var btn = document.getElementById('eqReset');
+        if(btn) btn.click();
+      }catch(e){}
+    }
+    return {n:n};
+  }
+
+  function applyProducts(data){
+    if(!data) return {n:0};
+    try{ localStorage.setItem(LS_PROD, JSON.stringify(data)); }catch(e){}
+    window.__ASA_REMOTE_PRODUCTS = data;
+    var n = (data.items && data.items.length) || 0;
+    // اگر برنامه هوک داشت
+    try{ if(typeof window.asaApplyRemoteProducts==='function') window.asaApplyRemoteProducts(data); }catch(e){}
+    return {n:n};
+  }
+
+  function applyCosts(data){
+    if(!data) return {n:0};
+    try{ localStorage.setItem(LS_COST, JSON.stringify(data)); }catch(e){}
+    window.__ASA_REMOTE_COSTS = data;
+    var n = (data.items && data.items.length) || 0;
+    try{ if(typeof window.asaApplyRemoteCosts==='function') window.asaApplyRemoteCosts(data); }catch(e){}
+    return {n:n};
+  }
+
+  function pullOne(name, url, applyFn, remoteVer, localVers, fromBtn, results){
+    return new Promise(function(resolve){
+      if(!fromBtn && remoteVer && localVers[name] === remoteVer){
+        resolve(); return;
+      }
+      fetchJson(url, function(data){
+        try{
+          var res = applyFn(data, fromBtn) || {n:0};
+          if(remoteVer) localVers[name] = remoteVer;
+          else if(data && data.version) localVers[name] = data.version;
+          results.push({name:name, n:res.n||0});
+        }catch(e){}
+        resolve();
+      }, function(){ resolve(); });
+    });
+  }
+
+  function syncAll(fromBtn){
+    if(!navigator.onLine && !fromBtn) return;
+    fetchJson(VER_URL, function(ver){
+      var localVers = loadVers();
+      var results = [];
+      var chain = Promise.resolve();
+      chain = chain.then(function(){
+        return pullOne('equipment', URLS.equipment, applyEquipment, ver && ver.equipment, localVers, fromBtn, results);
+      });
+      chain = chain.then(function(){
+        return pullOne('products', URLS.products, applyProducts, ver && ver.products, localVers, fromBtn, results);
+      });
+      chain = chain.then(function(){
+        return pullOne('costs', URLS.costs, applyCosts, ver && ver.costs, localVers, fromBtn, results);
+      });
+      chain.then(function(){
+        saveVers(localVers);
+        var changed = results.filter(function(r){ return r.n>0; });
+        if(changed.length){
+          toast('به‌روز شد: ' + changed.map(function(r){
+            var lab = r.name==='equipment'?'تجهیزات':(r.name==='products'?'محصولات':'هزینه');
+            return lab+(r.n?(' '+r.n):'');
+          }).join(' · '), '✅', 3500);
+        } else if(fromBtn){
+          toast('تجهیزات/محصولات/هزینه از سرور بررسی شد', '✅', 2200);
+        }
+      });
+    }, function(){
+      if(fromBtn) toast('خطا در خواندن version.json', '⚠️', 3000);
+    });
+  }
+
+  window.asaSyncTabsFromServer = function(){ syncAll(true); };
+
+  function start(){
+    setTimeout(function(){ syncAll(false); }, 7000);
+    setInterval(function(){ syncAll(false); }, POLL_MS);
+    window.addEventListener('online', function(){ setTimeout(function(){ syncAll(false); }, 1000); });
+    document.addEventListener('visibilitychange', function(){
+      if(document.visibilityState==='visible' && navigator.onLine) syncAll(false);
+    });
+    // دکمه ↺ هدر
+    document.addEventListener('click', function(e){
+      var b = e.target && e.target.closest && e.target.closest('#hdrFullRefreshBtn');
+      if(b) setTimeout(function(){ syncAll(true); }, 300);
+    }, true);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+</script>
+
 </html>
