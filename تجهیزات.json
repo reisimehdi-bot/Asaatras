@@ -1,4 +1,4 @@
-{
+﻿{
   "version": "2026-12-05-gen1",
   "updatedAt": "1405/09/15",
   "mode": "patch",
@@ -19,7 +19,7 @@
     {
       "code": "03400420",
       "title": "جعبه ابزار مهندس امیدی",
-      "brand": "تحویلی به بهمن امیدی",
+      "brand": "chinese brand(tec japon)",
       "holder": "بهمن امیدی",
       "unit": "واحد مکانیک",
       "status": "محتویات",
@@ -38,7 +38,7 @@
       "eqCat": "mechanical",
       "city": "شیراز",
       "toolboxId": "afrokh",
-      "buyDate": "1405/09/13"
+      "buyDate": "1405/09/12"
     },
     {
       "code": "03200407",
@@ -60,11 +60,11 @@
     },
     {
       "code": "03200704",
-      "title": "صندلی چرخان",
+      "title": "صندلی ",
       "unit": "محوطه",
       "eqCat": "furniture",
       "city": "شیراز",
-      "typ": "صندلی چرخان"
+      "typ": "صندلی "
     },
     {
       "code": "03200804",
