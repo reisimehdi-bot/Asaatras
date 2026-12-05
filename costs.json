@@ -1,0 +1,12 @@
+{
+  "version": "2026-12-05-1",
+  "updatedAt": "1405/09/14",
+  "mode": "patch",
+  "items": [
+    {
+      "id": "example-cost-id",
+      "note": "نمونه — با داده واقعی عوض کنید",
+      "amount": null
+    }
+  ]
+}

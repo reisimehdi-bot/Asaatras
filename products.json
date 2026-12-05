@@ -1,0 +1,14 @@
+{
+  "version": "2026-12-05-1",
+  "updatedAt": "1405/09/14",
+  "mode": "patch",
+  "items": [
+    {
+      "id": "example-serial-or-code",
+      "note": "نمونه توضیح — این ردیف را با داده واقعی عوض یا حذف کنید",
+      "status": "",
+      "customer": "",
+      "movedAt": ""
+    }
+  ]
+}
