@@ -553,12 +553,12 @@
         n++;
       } else {
         keys.forEach(function (k) {
-          Object.keys(remote).forEach(function (fk) {
-            if (remote[fk] != null && remote[fk] !== '') {
-              all[k][fk] = remote[fk];
+          Object.keys(remote).forEach(function (f) {
+            if (remote[f] != null && remote[f] !== '' && all[k][f] !== remote[f]) {
+              all[k][f] = remote[f];
+              n++;
             }
           });
-          n++;
         });
       }
     });
@@ -569,105 +569,165 @@
       try {
         window.dispatchEvent(new CustomEvent('asa-passports-updated', { detail: { n: n } }));
       } catch (e) {}
+      try {
+        if (typeof window.__eqRender === 'function') window.__eqRender();
+      } catch (e) {}
     }
     return { n: n };
   }
 
-  function applyGeneric(data, key, eventName) {
-    if (!data || !Array.isArray(data.items)) return { n: 0 };
-    try {
-      localStorage.setItem(key, JSON.stringify(data));
-    } catch (e) {}
-    try {
-      window.dispatchEvent(new CustomEvent(eventName, { detail: { n: data.items.length, data: data } }));
-    } catch (e) {}
-    return { n: data.items.length };
-  }
-
   function applyCosts(data) {
-    if (!data) return { n: 0 };
+    if (!data || !Array.isArray(data.items) || !data.items.length) return { n: 0 };
     try {
       localStorage.setItem(COST_KEY, JSON.stringify(data));
     } catch (e) {}
+    window.__ASA_REMOTE_COSTS = data;
+    var n = data.items.length;
     try {
-      window.__ASA_REMOTE_COSTS = data;
-      window.dispatchEvent(new CustomEvent('asa-costs-updated', { detail: data }));
+      window.dispatchEvent(new CustomEvent('asa-costs-updated', { detail: { n: n, data: data } }));
     } catch (e) {}
-    return { n: 1 };
+    try {
+      if (typeof window.__asaApplyCostsUI === 'function') window.__asaApplyCostsUI(data);
+    } catch (e) {}
+    return { n: n };
+  }
+
+  /* فایل‌های نقاط کور (جابجایی/امانی/ارسال): فقط کش + ایونت — بدون دست‌کاری DOM تا چیزی نشکند */
+  function applyGenericStore(src, data) {
+    if (!data) return { n: 0 };
+    var n = Array.isArray(data.items) ? data.items.length : (data.byCode ? Object.keys(data.byCode).length : 1);
+    try {
+      if (src && src.storeKey) localStorage.setItem(src.storeKey, JSON.stringify(data));
+    } catch (e) {}
+    try {
+      if (src) {
+        var gk = '__ASA_REMOTE_' + String(src.name || '').replace(/[^A-Za-z0-9]/g, '_').toUpperCase();
+        window[gk] = data;
+      }
+    } catch (e) {}
+    try {
+      if (src && src.eventName) window.dispatchEvent(new CustomEvent(src.eventName, { detail: { n: n, data: data } }));
+    } catch (e) {}
+    return { n: n };
   }
 
   function applyVersion(data) {
-    if (!data || !data.version) return { n: 0 };
+    if (!data) return { n: 0 };
     try {
-      var prev = localStorage.getItem('asa_app_version') || '';
-      if (prev && prev !== data.version) {
-        toast('نسخه جدید اپ آماده است — صفحه را یک‌بار رفرش کنید', '🔄', 5000);
-      }
-      localStorage.setItem('asa_app_version', data.version);
+      window.__ASA_VERSION = data;
     } catch (e) {}
     return { n: 1 };
   }
 
-  var APPLIERS = {
+  var APPLY = {
     inventory: applyInventory,
     products: applyProducts,
     equipment: applyEquipment,
     passports: applyPassports,
     costs: applyCosts,
-    branchTransfers: function (d) { return applyGeneric(d, 'asa_remote_branch_transfers_v1', 'asa-branch-transfers-updated'); },
-    consignmentSends: function (d) { return applyGeneric(d, 'asa_remote_consignment_sends_v1', 'asa-consignment-sends-updated'); },
-    productDispatch: function (d) { return applyGeneric(d, 'asa_remote_product_dispatch_v1', 'asa-product-dispatch-updated'); },
-    equipmentTransfers: function (d) { return applyGeneric(d, 'asa_remote_equipment_transfers_v1', 'asa-equipment-transfers-updated'); },
+    branchTransfers: function (d) { return applyGenericStore(SOURCES.branchTransfers, d); },
+    consignmentSends: function (d) { return applyGenericStore(SOURCES.consignmentSends, d); },
+    productDispatch: function (d) { return applyGenericStore(SOURCES.productDispatch, d); },
+    equipmentTransfers: function (d) { return applyGenericStore(SOURCES.equipmentTransfers, d); },
     version: applyVersion
   };
 
-  function loadOne(src, force) {
-    var urls = (src.local || []).concat(src.remote || []);
-    return tryUrls(urls).then(function (data) {
-      var fp = loadFp();
-      var h = fingerprint(data);
-      if (!force && fp[src.name] === h) return { n: 0, skipped: true };
-      var applier = APPLIERS[src.name];
-      var res = applier ? applier(data) : { n: 0 };
-      if (res.n > 0 || force) {
-        fp[src.name] = h;
-        saveFp(fp);
-      }
-      return res;
-    }).catch(function (e) {
-      try { console.warn('[ASA Data]', src.name, e && e.message ? e.message : e); } catch (_) {}
-      return { n: 0, err: true };
-    });
+  function pullSource(src, fromBtn, results) {
+    var urls = (src.local || []).concat(navigator.onLine || fromBtn ? src.remote || [] : []);
+    return tryUrls(urls)
+      .then(function (data) {
+        var fp = fingerprint(data);
+        var fps = loadFp();
+        if (!fromBtn && fps[src.name] === fp) return;
+        var res = (APPLY[src.name] || function () {
+          return { n: 0 };
+        })(data) || { n: 0 };
+        fps[src.name] = fp;
+        saveFp(fps);
+        results.push({ name: src.name, label: src.label, n: res.n || 0 });
+      })
+      .catch(function () {});
   }
 
-  function loadAll(force) {
-    if (!navigator.onLine && !force) return;
-    var keys = Object.keys(SOURCES);
-    var i = 0;
-    function next() {
-      if (i >= keys.length) return;
-      var k = keys[i++];
-      loadOne(SOURCES[k], force).then(function (res) {
-        if (res.n > 0 && force) {
-          toast((SOURCES[k].label || k) + ' به‌روز شد', '✅', 900);
-        }
-        next();
+  function syncAll(fromBtn) {
+    var results = [];
+    var chain = Promise.resolve();
+    Object.keys(SOURCES).forEach(function (key) {
+      chain = chain.then(function () {
+        return pullSource(SOURCES[key], fromBtn, results);
       });
-    }
-    next();
-  }
-
-  function start() {
-    setTimeout(function () { loadAll(true); }, 1800);
-    setInterval(function () { loadAll(false); }, POLL_MS);
-    window.addEventListener('online', function () { setTimeout(function () { loadAll(true); }, 800); });
-    document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState === 'visible' && navigator.onLine) setTimeout(function () { loadAll(false); }, 500);
     });
-    window.ASA_reloadData = function () { loadAll(true); };
-    try { window.__ASA_DATA_LOADER_V3_READY = true; } catch (e) {}
+    return chain.then(function () {
+      var changed = results.filter(function (r) {
+        return r.n > 0;
+      });
+      if (fromBtn) {
+        if (changed.length) {
+          toast(
+            'به‌روز شد: ' +
+              changed
+                .map(function (r) {
+                  return r.label + (r.n ? ' ' + r.n : '');
+                })
+                .join(' · '),
+            '✅',
+            1500
+          );
+        } else {
+          toast('تغییری در فایل‌های JSON نیست', 'ℹ️', 1200);
+        }
+      }
+      return results;
+    });
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
-  else start();
+  window.__asaSyncAllData = function () {
+    window.__ASA_ALLOW_TOAST__ = true;
+    return syncAll(true);
+  };
+  window.ASA_DATA_LOADER = {
+    sync: function () {
+      return syncAll(true);
+    },
+    sources: SOURCES
+  };
+
+  function boot() {
+    /* شروع دیرتر تا inflate فشرده Stage-A (Base64) روی گوشی ضعیف تمام شود؛ بعد همگام‌سازی آرام */
+    function idle(fn, ms) {
+      try {
+        if (typeof requestIdleCallback === 'function') requestIdleCallback(function () { setTimeout(fn, ms || 0); }, { timeout: 8000 });
+        else setTimeout(fn, (ms || 0) + 400);
+      } catch (e) { setTimeout(fn, (ms || 0) + 400); }
+    }
+    idle(function () { syncAll(false); }, 2500);
+    setTimeout(function () { syncAll(false); }, 9000);
+    setInterval(function () {
+      if (navigator.onLine) syncAll(false);
+    }, POLL_MS);
+    window.addEventListener('online', function () {
+      setTimeout(function () {
+        syncAll(false);
+      }, 500);
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') syncAll(false);
+    });
+    document.addEventListener('click', function (e) {
+      var b =
+        e.target &&
+        e.target.closest &&
+        e.target.closest('#asaRefreshBtn, .asa-refresh-btn, [data-asa-refresh], #hdrFullRefreshBtn');
+      if (b) {
+        setTimeout(function () {
+          syncAll(true);
+        }, 150);
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+
+  console.log('[ASA Data Loader v2] ready — JSON فارسی همه تب‌ها');
 })();
