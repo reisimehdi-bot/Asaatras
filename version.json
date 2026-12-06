@@ -1,7 +1,7 @@
 {
-  "version": "2026.12.06.v8-repo-fixed",
+  "version": "2026.12.06.v8-dual-mode",
   "updatedAt": "1405/09/15",
-  "note": "All repo addresses fixed to reisimehdi-bot/Asaatras. Strong loaders (retry+timeout+jitter+parallel). Ready package.",
+  "note": "Dual mode ready: File (offline) + Link (online+cache). All addresses fixed to reisimehdi-bot. Strong loaders.",
   "counts": {
     "inventory": 693,
     "equipment": 331,

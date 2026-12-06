@@ -1,31 +1,35 @@
-# Asa Atras - v8-repo-fixed (Clean + Correct Repo)
+# Asa Atras - v8-repo-fixed
 
-## Repo
-https://github.com/reisimehdi-bot/Asaatras
+**دو روش استفاده برای کاربران:**
 
-## Changes in this version
-1. **All hardcoded addresses fixed** → now point to `reisimehdi-bot/Asaatras`
-2. Strong loaders (retry up to 8 times + timeout + jitter + parallel fetch)
-3. Service Worker cache bumped to force update
-4. JSON metadata files also cleaned
+### ۱. ارسال فایل (آفلاین کامل)
+- کل پوشه یا فایل ZIP را برای کاربر بفرست
+- کاربر فایل `index.html` را باز کند (یا روی هاست خودش بگذارد)
+- همه داده‌ها از فایل‌های محلی خوانده می‌شود → **سرعت بالا + کار آفلاین**
 
-### Important files
+### ۲. دادن لینک (آنلاین + کش)
+- ریپو را روی GitHub Pages فعال کن یا از raw/GitHub Pages لینک بده
+- مثال: `https://reisimehdi-bot.github.io/Asaatras/`
+- لودرها اول فایل محلی را چک می‌کنند، بعد از گیت‌هاب می‌گیرند
+- Service Worker داده‌ها را کش می‌کند → بعد از اولین بار **آفلاین هم کار می‌کند** و سرعت خوب است
+
+---
+
+## ویژگی‌های لودر قوی
+- اولویت با فایل محلی (آفلاین-اول)
+- در صورت نیاز از گیت‌هاب می‌گیرد (با retry + timeout + jitter)
+- کش قوی با Service Worker
+- افزودن ردیف جدید بدون پاک کردن داده‌های قبلی (mode=patch)
+
+## فایل‌های مهم
 ```
-index.html
-asa-data-loader.js      ← main strong data loader
-inventory-loader.js     ← strong inventory loader
-asa-fix.js
-sw.js
-manifest.webmanifest
+index.html                 ← فایل اصلی
+asa-data-loader.js         ← لودر قوی همه تب‌ها
+inventory-loader.js        ← لودر قوی انبار
+sw.js                      ← Service Worker (کش + آفلاین)
 version.json
-inventory.json / products.json / equipment.json + other JSONs
+inventory.json / products.json / equipment.json + بقیه JSONها
 ```
 
-### How to use
-1. Upload everything to the root of the `main` branch
-2. Hard refresh (Ctrl+F5) or clear site data
-3. The loaders will fetch latest data from your own repo
-
-### Daily update
-Just replace the JSON files (inventory, products, equipment, ...).  
-mode=patch adds new rows without removing existing ones.
+## آپدیت روزانه
+فقط فایل‌های JSON را عوض کن و دوباره آپلود/بفرست.
