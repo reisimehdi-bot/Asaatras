@@ -1,0 +1,25 @@
+{
+  "version": "2026.12.06.v7-fixed-finglish",
+  "updatedAt": "1405/09/15",
+  "note": "Clean package with English/Finglish filenames only. Strong loader for compressed data.",
+  "counts": {
+    "inventory": 693,
+    "equipment": 331,
+    "products": 382,
+    "branchTransfers": 10,
+    "consignmentSends": 8,
+    "productDispatch": 10,
+    "equipmentTransfers": 10
+  },
+  "files": [
+    "inventory.json",
+    "products.json",
+    "equipment.json",
+    "passports.json",
+    "costs.json",
+    "branch-transfers.json",
+    "consignment-sends.json",
+    "product-dispatch.json",
+    "equipment-transfers.json"
+  ]
+}
