@@ -2,11 +2,11 @@
 
 ## Chi tooye in package hast?
 Pakage kamel va eslah-shode baraye risheye shakheye `main` repo:
-https://github.com/reisimehdidw-2/Asaatras
+https://github.com/reisimehdi-bot/Asaatras
 
 ### Tagheerat in noskhe:
 1. Scroll ofoghi tab 2 (mahsoolat) eslah shod.
-2. Adress-ha check shod — hame loader-ha be raw.githubusercontent.com/reisimehdidw-2/Asaatras/main/ eshare midan.
+2. Adress-ha check shod — hame loader-ha be raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/ eshare midan.
 3. Loader ghavi baraye file-haye feshorde (Base64 Stage-A): timeout 20/25s, retry ta 8 bar ba jitter, fetch movazi.
 4. 4 JSON makhsoos baraye:
    - branch-transfers.json  →  jabejaii beyn shakhe-ha (10 radif)
