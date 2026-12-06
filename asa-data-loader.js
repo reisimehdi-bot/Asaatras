@@ -159,7 +159,7 @@
 
   function fetchJsonOnce(url) {
     return new Promise(function (resolve, reject) {
-      var settled = false
+      var settled = false;
       function done(fn, arg) { if (settled) return; settled = true; try { fn(arg); } catch (e) { try { reject(e); } catch (_) {} } }
       var timer = null;
       try { timer = setTimeout(function () { done(reject, new Error('timeout ' + url)); }, FETCH_TIMEOUT_MS); } catch (e) {}

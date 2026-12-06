@@ -1,7 +1,7 @@
 {
-  "version": "2026.12.06.v7-fixed-finglish",
+  "version": "2026.12.06.v8-repo-fixed",
   "updatedAt": "1405/09/15",
-  "note": "Clean package with English/Finglish filenames only. Strong loader for compressed data.",
+  "note": "All repo addresses fixed to reisimehdi-bot/Asaatras. Strong loaders (retry+timeout+jitter+parallel). Ready package.",
   "counts": {
     "inventory": 693,
     "equipment": 331,

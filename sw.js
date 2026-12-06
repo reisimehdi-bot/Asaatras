@@ -1,5 +1,5 @@
 /* ASA PWA Service Worker — offline + auto-update + inject fix */
-const CACHE_NAME = 'asa-atras-v2026.12.06.v7-fixed';
+const CACHE_NAME = 'asa-atras-v2026.12.06.v8-repo-fixed';
 const CORE = [
   './',
   './index.html',
