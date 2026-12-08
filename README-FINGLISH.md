@@ -1,35 +1,34 @@
-# Asa Atras - v8-repo-fixed
+# آسا اترس — v9 (ریپوی شما: reisimehdi-bot)
 
-**دو روش استفاده برای کاربران:**
+## ریپوی اصلی (دسترسی شما)
+- GitHub: https://github.com/reisimehdi-bot/Asaatras
+- Raw: https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/
+- Pages: https://reisimehdi-bot.github.io/Asaatras/
 
-### ۱. ارسال فایل (آفلاین کامل)
-- کل پوشه یا فایل ZIP را برای کاربر بفرست
-- کاربر فایل `index.html` را باز کند (یا روی هاست خودش بگذارد)
-- همه داده‌ها از فایل‌های محلی خوانده می‌شود → **سرعت بالا + کار آفلاین**
-
-### ۲. دادن لینک (آنلاین + کش)
-- ریپو را روی GitHub Pages فعال کن یا از raw/GitHub Pages لینک بده
-- مثال: `https://reisimehdi-bot.github.io/Asaatras/`
-- لودرها اول فایل محلی را چک می‌کنند، بعد از گیت‌هاب می‌گیرند
-- Service Worker داده‌ها را کش می‌کند → بعد از اولین بار **آفلاین هم کار می‌کند** و سرعت خوب است
+پشتیبان اختیاری (اگر در دسترس نباشد نادیده گرفته می‌شود): `reisimehdidw-2/Asaatras`
 
 ---
 
-## ویژگی‌های لودر قوی
-- اولویت با فایل محلی (آفلاین-اول)
-- در صورت نیاز از گیت‌هاب می‌گیرد (با retry + timeout + jitter)
-- کش قوی با Service Worker
-- افزودن ردیف جدید بدون پاک کردن داده‌های قبلی (mode=patch)
-
-## فایل‌های مهم
-```
-index.html                 ← فایل اصلی
-asa-data-loader.js         ← لودر قوی همه تب‌ها
-inventory-loader.js        ← لودر قوی انبار
-sw.js                      ← Service Worker (کش + آفلاین)
-version.json
-inventory.json / products.json / equipment.json + بقیه JSONها
-```
+## هدف‌ها
+1. فایل تکی `index.html` آفلاین کار کند؛ با اینترنت از ریپوی شما آپدیت بگیرد
+2. همه بخش‌ها از JSON برای ادمین قابل به‌روزرسانی
+3. کار با فایل/پوشه + لینک
+4. آدرس ریپو یکپارچه روی **reisimehdi-bot**
 
 ## آپدیت روزانه
-فقط فایل‌های JSON را عوض کن و دوباره آپلود/بفرست.
+JSON را در ریپوی **reisimehdi-bot/Asaatras** ویرایش و پوش کنید.
+فقط همان یک ریپو کافی است.
+
+| بخش | فایل |
+|-----|------|
+| انبار | inventory.json |
+| محصولات | products.json |
+| تجهیزات | equipment.json |
+| شناسنامه | passports.json |
+| هزینه | costs.json |
+| جابجایی / امانی / ارسال / انتقال | branch-transfers / consignment-sends / product-dispatch / equipment-transfers |
+| شاخه و سرستون | branches.json / sub-branches.json / headers.json |
+| آدرس ریپو | repo-sources.json |
+
+## ترتیب خواندن
+محلی → **reisimehdi-bot** → پشتیبان (اگر بود)
