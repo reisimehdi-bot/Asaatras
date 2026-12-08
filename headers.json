@@ -1,0 +1,37 @@
+{
+  "version": "2026-12-08-v1",
+  "updatedAt": "1404/09/17",
+  "note_fa": "⭐ فقط label سرستون‌ها را عوض کنید. key را عوض نکنید.",
+  "how_to_fa": [
+    "برای تغییر نام ستون: فقط label را عوض کنید.",
+    "برای مخفی کردن ستون (پیش‌فرض خاموش): visible را false بگذارید و ASA_CONFIG_APPLY_HIDE=true در کنسول."
+  ],
+  "tables": {
+    "inventory": [
+      { "key": "code", "label": "کد" },
+      { "key": "name", "label": "نام کالا" },
+      { "key": "group", "label": "گروه" },
+      { "key": "stock", "label": "موجودی" },
+      { "key": "price", "label": "قیمت" },
+      { "key": "unit", "label": "واحد" },
+      { "key": "location", "label": "محل" },
+      { "key": "note", "label": "یادداشت" }
+    ],
+    "equipment": [
+      { "key": "code", "label": "کد" },
+      { "key": "name", "label": "نام تجهیز" },
+      { "key": "branch", "label": "شاخه" },
+      { "key": "type", "label": "نوع" },
+      { "key": "status", "label": "وضعیت" },
+      { "key": "holder", "label": "تحویل‌گیرنده" },
+      { "key": "location", "label": "محل" }
+    ],
+    "products": [
+      { "key": "serial", "label": "سریال" },
+      { "key": "model", "label": "مدل" },
+      { "key": "customer", "label": "کارفرما" },
+      { "key": "status", "label": "وضعیت" },
+      { "key": "sendDate", "label": "تاریخ ارسال" }
+    ]
+  }
+}

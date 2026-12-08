@@ -1,0 +1,35 @@
+{
+  "version": "2026-12-08-v1",
+  "updatedAt": "1404/09/17",
+  "note_fa": "⭐ فقط همین فایل را برای تغییر زیرشاخه‌ها ویرایش کنید.",
+  "how_to_fa": [
+    "برای افزودن زیرشاخه جدید: نام آن را به children والد موردنظر اضافه کنید.",
+    "بخش equipmentBranchTypes: هر شاخه تجهیزات چه نوع‌هایی دارد.",
+    "بخش inventoryGroupFamilies: هر گروه کالا چه خانواده‌های فنی دارد."
+  ],
+  "inventoryGroupFamilies": {
+    "IC": ["PWM Controller IC", "32-bit ARM Cortex-M3 Microcontroller", "Integrated Circuit", "Precision Voltage Reference"],
+    "Diode": ["TVS / ESD Protection Diode", "Zener Diode", "Schottky Barrier Diode"],
+    "Capacitor": ["Ceramic MLCC Capacitor SMD", "Aluminum Electrolytic Capacitor"],
+    "RESISTOR": ["Resistor SMD", "Resistor DIP"],
+    "Connector": ["Connector - Wire-to-Board / Header", "Pin Header / Female Header"],
+    "پیچ و مهره": ["Fastener - Screw / Nut / Washer"],
+    "کالای مصرفی کارگاه": ["Consumable / Workshop Supply"],
+    "ابزار دستی": ["Hand Tool"],
+    "مصرفی": ["Consumable / Workshop Supply"]
+  },
+  "equipmentBranchTypes": {
+    "devices": ["smt pick and place machine", "smt reflow oven p&p", "microscope", "thermal camera"],
+    "electrical": ["اسیلوسکوپ", "مولتی‌متر دیجیتال", "lcr meter"],
+    "pneumatic": ["relay booster", "دتکتور شعله", "test & calibration pump"],
+    "mechanical": ["bench grinder", "ترازو دیجیتال", "torque meter"],
+    "tools": ["دستگاه شستشوی برد", "تفنگ چسب حرارتی"],
+    "office": ["لپ‌تاپ", "مانیتور", "پرینتر", "اسکنر"],
+    "furniture": ["میز اداری", "صندلی", "کمد"],
+    "welfare": ["اسپلیت", "آب‌سردکن", "تلویزیون"],
+    "facility": ["کپسول آتش نشانی", "سطل زباله"],
+    "scrap": ["ضایعات فلزی", "ضایعات الکترونیکی"]
+  },
+  "customerDests": {},
+  "unitHolders": {}
+}
