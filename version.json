@@ -1,7 +1,7 @@
 {
-  "version": "2026.12.08.v9-bot-primary",
+  "version": "2026.12.08.v9-inline",
   "updatedAt": "1405/09/17",
-  "note": "Primary repo: reisimehdi-bot/Asaatras (user access). Backup optional. Bootstrap + dual fallback kept.",
+  "note": "Single-file: loaders INLINED in index.html. Offline full. Online JSON updates from reisimehdi-bot/Asaatras.",
   "counts": {
     "inventory": 693,
     "equipment": 331,
@@ -33,6 +33,6 @@
     "subBranches": "sub-branches.json",
     "headers": "headers.json",
     "sources": "repo-sources.json",
-    "loader": "asa-config-loader.js (v2 SAFE)"
+    "loader": "INLINED in index.html (v9-inline)"
   }
 }
