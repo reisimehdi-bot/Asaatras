@@ -1,0 +1,38 @@
+{
+  "version": "2026.12.08.v9-bot-primary",
+  "updatedAt": "1405/09/17",
+  "note": "Primary repo: reisimehdi-bot/Asaatras (user access). Backup optional. Bootstrap + dual fallback kept.",
+  "counts": {
+    "inventory": 693,
+    "equipment": 331,
+    "products": 382,
+    "branchTransfers": 10,
+    "consignmentSends": 8,
+    "productDispatch": 10,
+    "equipmentTransfers": 10
+  },
+  "files": [
+    "inventory.json",
+    "products.json",
+    "equipment.json",
+    "passports.json",
+    "costs.json",
+    "branch-transfers.json",
+    "consignment-sends.json",
+    "product-dispatch.json",
+    "equipment-transfers.json",
+    "branches.json",
+    "sub-branches.json",
+    "headers.json",
+    "repo-sources.json",
+    "asa-config-loader.js",
+    "sw.js"
+  ],
+  "config": {
+    "branches": "branches.json",
+    "subBranches": "sub-branches.json",
+    "headers": "headers.json",
+    "sources": "repo-sources.json",
+    "loader": "asa-config-loader.js (v2 SAFE)"
+  }
+}
