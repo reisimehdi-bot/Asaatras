@@ -1,0 +1,8 @@
+/* CORE_ADD for sw.js v9 */
+const CORE_ADD = [
+  './branches.json',
+  './sub-branches.json',
+  './headers.json',
+  './repo-sources.json',
+  './asa-config-loader.js'
+];

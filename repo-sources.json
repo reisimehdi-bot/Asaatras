@@ -1,0 +1,37 @@
+{
+  "version": "2026-12-08-v1",
+  "updatedAt": "1404/09/17",
+  "note_fa": "آدرس ریپو فقط اینجاست. اصلی: reisimehdi-bot/Asaatras",
+  "branch": "main",
+  "repos": [
+    "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main",
+    "https://raw.githubusercontent.com/reisimehdidw-2/Asaatras/main"
+  ],
+  "pages": [
+    "https://reisimehdi-bot.github.io/Asaatras",
+    "https://reisimehdidw-2.github.io/Asaatras"
+  ],
+  "files": [
+    { "id": "branches", "local": ["./branches.json"], "remote": ["branches.json"] },
+    { "id": "subBranches", "local": ["./sub-branches.json"], "remote": ["sub-branches.json"] },
+    { "id": "headers", "local": ["./headers.json"], "remote": ["headers.json"] },
+    { "id": "inventory", "local": ["./inventory.json", "./anbar.json"], "remote": ["inventory.json", "anbar.json"] },
+    { "id": "products", "local": ["./products.json"], "remote": ["products.json"] },
+    { "id": "equipment", "local": ["./equipment.json"], "remote": ["equipment.json"] },
+    { "id": "passports", "local": ["./passports.json", "./equipment-passports.json"], "remote": ["passports.json", "equipment-passports.json"] },
+    { "id": "costs", "local": ["./costs.json"], "remote": ["costs.json"] },
+    { "id": "branchTransfers", "local": ["./branch-transfers.json"], "remote": ["branch-transfers.json"] },
+    { "id": "consignmentSends", "local": ["./consignment-sends.json"], "remote": ["consignment-sends.json"] },
+    { "id": "productDispatch", "local": ["./product-dispatch.json"], "remote": ["product-dispatch.json"] },
+    { "id": "equipmentTransfers", "local": ["./equipment-transfers.json"], "remote": ["equipment-transfers.json"] },
+    { "id": "version", "local": ["./version.json"], "remote": ["version.json"] }
+  ],
+  "loader": {
+    "localFirst": true,
+    "maxRetry": 8,
+    "timeoutMs": 20000,
+    "pollMs": 120000,
+    "cachePrefix": "asa_cfg_",
+    "allowToast": false
+  }
+}
