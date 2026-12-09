@@ -1,5 +1,5 @@
 /* ASA PWA Service Worker — offline + auto-update + inject fix */
-const CACHE_NAME = 'asa-atras-v2026.12.06.v8-dual-mode';
+const CACHE_NAME = 'asa-cache-v10-strong';
 const CORE = [
   './',
   './index.html',
@@ -18,6 +18,11 @@ const CORE = [
   './inventory-loader.js',
   './asa-fix.js',
   './asa-data-loader.js',
+  './asa-config-loader.js',
+  './branches.json',
+  './sub-branches.json',
+  './headers.json',
+  './repo-sources.json',
   './icon-192.svg',
   './icon-512.svg',
   './toolbox-contents/omidi.json',
@@ -25,14 +30,16 @@ const CORE = [
   './equipment-passports.json'
 ];
 
-const FIX_TAG = '<script src="./asa-fix.js" defer></script><script src="./asa-data-loader.js" defer></script>';
+const FIX_TAG = '<script id="asa-bootstrap-loaders-fallback">/* inject only if bootstrap missing */</script>';
 
 function injectFix(html) {
-  if (!html || html.indexOf('asa-fix.js') !== -1) return html;
-  if (html.indexOf('</body>') !== -1) {
-    return html.replace('</body>', FIX_TAG + '\n</body>');
-  }
-  return html + FIX_TAG;
+  if (!html) return html;
+  // اگر bootstrap یا لودرها از قبل هستند دخالت نکن
+  if (html.indexOf('asa-bootstrap-loaders') !== -1) return html;
+  if (html.indexOf('asa-data-loader.js') !== -1 && html.indexOf('asa-config-loader.js') !== -1) return html;
+  var tag = '<script src="./inventory-loader.js" defer></script><script src="./asa-fix.js" defer></script><script src="./asa-data-loader.js" defer></script><script src="./asa-config-loader.js" defer></script>\n';
+  if (html.indexOf('</body>') !== -1) return html.replace('</body>', tag + '</body>');
+  return html + tag;
 }
 
 self.addEventListener('install', (event) => {
@@ -57,7 +64,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = req.url;
 
-  if (url.includes('version.json') || url.includes('inventory.json') || url.includes('asa-fix.js') || url.includes('inventory-loader.js') || url.includes('asa-data-loader.js') || url.includes('انبار') || decodeURIComponent(url||'').includes('انبار') || decodeURIComponent(url||'').includes('نسخه') || url.includes('تجهیزات.json') || decodeURIComponent(url).includes('تجهیزات.json') || url.includes('شناسنامه') || url.includes('equipment') || url.includes('products.json') || url.includes('costs.json') || url.includes('محصولات') || url.includes('هزینه') || url.includes('branch-transfers') || url.includes('consignment-sends') || url.includes('product-dispatch') || url.includes('equipment-transfers') || decodeURIComponent(url||'').includes('جابجایی') || decodeURIComponent(url||'').includes('امانی') || decodeURIComponent(url||'').includes('ارسال') || decodeURIComponent(url||'').includes('انتقال')) {
+  if (url.includes('version.json') || url.includes('inventory.json') || url.includes('asa-fix.js') || url.includes('inventory-loader.js') || url.includes('asa-data-loader.js') || url.includes('انبار') || decodeURIComponent(url||'').includes('انبار') || decodeURIComponent(url||'').includes('نسخه') || url.includes('تجهیزات.json') || decodeURIComponent(url).includes('تجهیزات.json') || url.includes('شناسنامه') || url.includes('equipment') || url.includes('products.json') || url.includes('costs.json') || url.includes('محصولات') || url.includes('هزینه') || url.includes('branch-transfers') || url.includes('consignment-sends') || url.includes('product-dispatch') || url.includes('branches.json') || url.includes('sub-branches.json') || url.includes('headers.json') || url.includes('columns.json') || url.includes('repo-sources.json') || url.includes('asa-config-loader.js') || url.includes('equipment-transfers') || decodeURIComponent(url||'').includes('جابجایی') || decodeURIComponent(url||'').includes('امانی') || decodeURIComponent(url||'').includes('ارسال') || decodeURIComponent(url||'').includes('انتقال')) {
     event.respondWith(
       fetch(req)
         .then((res) => {

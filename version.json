@@ -1,7 +1,7 @@
 {
-  "version": "2026.12.08.v9-inline",
+  "version": "2026.12.08.v11-marun-0220",
   "updatedAt": "1405/09/17",
-  "note": "Single-file: loaders INLINED in index.html. Offline full. Online JSON updates from reisimehdi-bot/Asaatras.",
+  "note": "Primary: reisimehdi-bot/Asaatras branch=main. Entry: RS-FL3100H-001-IU-0220 from پالایشگاه مارون for update/repair 1405/09/17",
   "counts": {
     "inventory": 693,
     "equipment": 331,
@@ -11,28 +11,21 @@
     "productDispatch": 10,
     "equipmentTransfers": 10
   },
-  "files": [
-    "inventory.json",
-    "products.json",
-    "equipment.json",
-    "passports.json",
-    "costs.json",
-    "branch-transfers.json",
-    "consignment-sends.json",
-    "product-dispatch.json",
-    "equipment-transfers.json",
-    "branches.json",
-    "sub-branches.json",
-    "headers.json",
-    "repo-sources.json",
-    "asa-config-loader.js",
-    "sw.js"
-  ],
   "config": {
-    "branches": "branches.json",
-    "subBranches": "sub-branches.json",
-    "headers": "headers.json",
-    "sources": "repo-sources.json",
-    "loader": "INLINED in index.html (v9-inline)"
+    "primaryRepo": "https://github.com/reisimehdi-bot/Asaatras",
+    "branch": "main",
+    "raw": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/",
+    "mirrors": [
+      "raw.githubusercontent",
+      "cdn.jsdelivr.net/gh",
+      "raw.githack.com"
+    ],
+    "loader": "bootstrap-v11 + strong-remote-updater-v11",
+    "singleFile": true,
+    "offline": true,
+    "onlineUpdate": true,
+    "maxRetry": 20,
+    "timeoutMs": 32000,
+    "pollMs": 35000
   }
 }

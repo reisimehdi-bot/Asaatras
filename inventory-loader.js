@@ -1,7 +1,7 @@
-/* ASA Inventory Loader v7 — تقویت‌شده برای فایل فشرده Stage-A (Base64)
-   - انتظار طولانی برای inflate (تا ~100 ثانیه) چون __ASA_EMBEDDED_DATA دیر آماده می‌شود
-   - fallback کامل: anbar محلی → inventory محلی → انبار فارسی → anbar ریموت → inventory ریموت
-   - fetch موازی (اولین پاسخ سالم) + timeout + BOM-safe + hash محتوایی
+/* ASA Inventory Loader v7.1 — فوق‌العاده قوی برای Stage-A فشرده (Base64/zlib)
+   - انتظار طولانی inflate: تا ~۳ دقیقه روی گوشی ضعیف (__ASA_EMBEDDED_DATA)
+   - backoff تدریجی 300ms→900ms تا CPU برای pako آزاد بماند
+   - fallback کامل: محلی → ریپوی اصلی → پشتیبان | fetch موازی + timeout + BOM-safe
 */
 (function () {
   'use strict';
@@ -10,15 +10,23 @@
   window.__ASA_INV_LOADER_V6__ = 1;
   window.__ASA_INV_LOADER_V5__ = 1; // سازگاری با نگهبان نسخه قبلی
 
-  var REPO = 'https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/';
+  var REPOS = [
+    'https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/',
+    'https://raw.githubusercontent.com/reisimehdidw-2/Asaatras/main/'
+  ];
+  var REPO = REPOS[0];
   var LOCAL_URLS = ['./anbar.json', './inventory.json', './' + encodeURIComponent('انبار.json')];
-  var REMOTE_URLS = [REPO + 'anbar.json', REPO + 'inventory.json', REPO + encodeURIComponent('انبار.json')];
-  var VER_URLS = ['./version.json', REPO + 'version.json'];
-  var POLL_MS = 2 * 60 * 1000;
+  var REMOTE_URLS = [];
+  REPOS.forEach(function (base) {
+    REMOTE_URLS.push(base + 'anbar.json', base + 'inventory.json', base + encodeURIComponent('انبار.json'));
+  });
+  var VER_URLS = ['./version.json'];
+  REPOS.forEach(function (base) { VER_URLS.push(base + 'version.json'); });
+  var POLL_MS = 35 * 1000;
   var FETCH_TIMEOUT_MS = 25000;
   var lastHash = '';
   var tries = 0;
-  var MAX_TRIES = 200; // ~100 ثانیه انتظار برای Stage-A فشرده (Base64) روی گوشی ضعیف
+  var MAX_TRIES = 360; // ~۳ دقیقه انتظار برای Stage-A فشرده روی گوشی ضعیف
   var consecutiveFails = 0;
   var lastSuccessAt = 0;
 
@@ -258,11 +266,14 @@
     if (!stageReady()) {
       tries++;
       if (tries < MAX_TRIES) {
-        setTimeout(function () { load(true); }, 500);
+        /* backoff: اول سریع، بعد آهسته‌تر تا inflate سنگین قفل نشود */
+        var wait = tries < 40 ? 300 : (tries < 120 ? 500 : 900);
+        setTimeout(function () { load(true); }, wait);
       } else {
-        try { console.warn('[ASA Inv v7] stage not ready after ~100s, skip'); } catch (e) {}
+        try { console.warn('[ASA Inv v7.1] stage not ready after long wait, continue with remote-only'); } catch (e) {}
+        /* بعد از انتظار طولانی، باز هم ریموت را امتحان کن تا کاربر بی‌داده نماند */
       }
-      return;
+      if (tries < MAX_TRIES) return;
     }
     tries = 0;
     var urls = LOCAL_URLS.concat(REMOTE_URLS);
@@ -309,9 +320,9 @@
   }
 
   function start() {
-    // کمی دیرتر شروع کن تا Stage-A روی گوشی ضعیف inflate شود
-    setTimeout(function () { load(true); }, 2500);
-    setTimeout(checkVersion, 3500);
+    // دیرتر شروع کن تا Stage-A (pako inflate) روی گوشی ضعیف تمام شود
+    setTimeout(function () { load(true); }, 3500);
+    setTimeout(checkVersion, 5000);
     setInterval(function () { load(false); }, POLL_MS);
     setInterval(checkVersion, 10 * 60 * 1000);
     window.addEventListener('online', function () {

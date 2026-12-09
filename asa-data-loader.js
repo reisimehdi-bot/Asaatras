@@ -11,21 +11,58 @@
   window.__ASA_DATA_LOADER_V3__ = 1;
   window.__ASA_DATA_LOADER_V3_SYNC__ = 1;
 
-  var REPO = 'https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/';
-  var POLL_MS = 60 * 1000;
-  var MAX_RETRY = 8;
-  var FETCH_TIMEOUT_MS = 20000;
+  var REPOS = [
+    'https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/',
+    'https://raw.githubusercontent.com/reisimehdidw-2/Asaatras/main/'
+  ];
+  var REPO = REPOS[0]; // سازگاری با کدهای قدیمی که فقط REPO را می‌خوانند
+  var POLL_MS = 35 * 1000;
+  var MAX_RETRY = 20;
+  var FETCH_TIMEOUT_MS = 32000;
   var FP_KEY = 'asa_data_loader_fp_v3';
   var EQ_KEY = 'rsfl_equipment_inventory_v2';
   var PASS_KEY = 'rsfl_equipment_passport_v1';
   var PROD_KEY = 'asa_remote_products_v1';
   var COST_KEY = 'asa_remote_costs_v1';
+  var __stageWaitTries = 0;
+  var STAGE_MAX_WAIT = 360; // همگام با inventory-loader برای inflate سنگین
+  function stageAReady() {
+    try {
+      if (window.__ASA_EMBEDDED_DATA && window.__ASA_EMBEDDED_DATA.length) return true;
+    } catch (e) {}
+    try {
+      if (typeof EMBEDDED_DATA !== 'undefined' && EMBEDDED_DATA && EMBEDDED_DATA.length) return true;
+    } catch (e) {}
+    try {
+      if (typeof ITEMS !== 'undefined' && ITEMS && ITEMS.length) return true;
+    } catch (e) {}
+    return false;
+  }
+  function waitStageA(cb) {
+    if (stageAReady()) { cb(); return; }
+    __stageWaitTries++;
+    if (__stageWaitTries > STAGE_MAX_WAIT) { cb(); return; }
+    var w = __stageWaitTries < 40 ? 300 : (__stageWaitTries < 120 ? 500 : 900);
+    setTimeout(function () { waitStageA(cb); }, w);
+  }
 
   function fa(name) {
     return ['./' + name, './' + encodeURIComponent(name)];
   }
   function remoteFa(name) {
-    return [REPO + encodeURIComponent(name), REPO + name];
+    var out = [];
+    REPOS.forEach(function (base) {
+      out.push(base + encodeURIComponent(name));
+      out.push(base + name);
+    });
+    return out;
+  }
+  function remotePaths(names) {
+    var out = [];
+    REPOS.forEach(function (base) {
+      names.forEach(function (n) { out.push(base + n); });
+    });
+    return out;
   }
 
   /* هر بخش یک JSON فارسی دارد */
@@ -34,31 +71,31 @@
       name: 'inventory',
       label: 'انبار',
       local: ['./inventory.json', './anbar.json'].concat(fa('انبار.json')),
-      remote: [REPO + 'inventory.json', REPO + 'anbar.json'].concat(remoteFa('انبار.json'))
+      remote: remotePaths(['inventory.json', 'anbar.json']).concat(remoteFa('انبار.json'))
     },
     products: {
       name: 'products',
       label: 'محصولات',
       local: ['./products.json'].concat(fa('محصولات.json')),
-      remote: [REPO + 'products.json'].concat(remoteFa('محصولات.json'))
+      remote: remotePaths(['products.json']).concat(remoteFa('محصولات.json'))
     },
     equipment: {
       name: 'equipment',
       label: 'تجهیزات',
       local: ['./equipment.json'].concat(fa('تجهیزات.json')),
-      remote: [REPO + 'equipment.json'].concat(remoteFa('تجهیزات.json'))
+      remote: remotePaths(['equipment.json']).concat(remoteFa('تجهیزات.json'))
     },
     passports: {
       name: 'passports',
       label: 'شناسنامه',
       local: ['./passports.json', './equipment-passports.json'].concat(fa('شناسنامه-تجهیزات.json')),
-      remote: [REPO + 'passports.json', REPO + 'equipment-passports.json'].concat(remoteFa('شناسنامه-تجهیزات.json'))
+      remote: remotePaths(['passports.json', 'equipment-passports.json']).concat(remoteFa('شناسنامه-تجهیزات.json'))
     },
     costs: {
       name: 'costs',
       label: 'هزینه',
       local: ['./costs.json'].concat(fa('هزینه.json')),
-      remote: [REPO + 'costs.json'].concat(remoteFa('هزینه.json'))
+      remote: remotePaths(['costs.json']).concat(remoteFa('هزینه.json'))
     },
     branchTransfers: {
       name: 'branchTransfers',
@@ -66,7 +103,7 @@
       storeKey: 'asa_remote_branch_transfers_v1',
       eventName: 'asa-branch-transfers-updated',
       local: ['./branch-transfers.json'].concat(fa('جابجایی-شاخه‌ها.json')),
-      remote: [REPO + 'branch-transfers.json'].concat(remoteFa('جابجایی-شاخه‌ها.json'))
+      remote: remotePaths(['branch-transfers.json']).concat(remoteFa('جابجایی-شاخه‌ها.json'))
     },
     consignmentSends: {
       name: 'consignmentSends',
@@ -74,7 +111,7 @@
       storeKey: 'asa_remote_consignment_sends_v1',
       eventName: 'asa-consignment-sends-updated',
       local: ['./consignment-sends.json'].concat(fa('ارسال-امانی.json')),
-      remote: [REPO + 'consignment-sends.json'].concat(remoteFa('ارسال-امانی.json'))
+      remote: remotePaths(['consignment-sends.json']).concat(remoteFa('ارسال-امانی.json'))
     },
     productDispatch: {
       name: 'productDispatch',
@@ -82,7 +119,23 @@
       storeKey: 'asa_remote_product_dispatch_v1',
       eventName: 'asa-product-dispatch-updated',
       local: ['./product-dispatch.json'].concat(fa('ارسال-محصول.json')),
-      remote: [REPO + 'product-dispatch.json'].concat(remoteFa('ارسال-محصول.json'))
+      remote: remotePaths(['product-dispatch.json']).concat(remoteFa('ارسال-محصول.json'))
+    },
+    productReturns: {
+      name: 'productReturns',
+      label: 'برگشتی محصول',
+      storeKey: 'asa_remote_product_returns_v1',
+      eventName: 'asa-product-returns-updated',
+      local: ['./product-returns.json'].concat(fa('برگشتی-محصول.json')),
+      remote: remotePaths(['product-returns.json']).concat(remoteFa('برگشتی-محصول.json'))
+    },
+    productPassports: {
+      name: 'productPassports',
+      label: 'شناسنامه محصول',
+      storeKey: 'asa_remote_product_passports_v1',
+      eventName: 'asa-product-passports-updated',
+      local: ['./product-passports.json'].concat(fa('شناسنامه-محصول.json')),
+      remote: remotePaths(['product-passports.json']).concat(remoteFa('شناسنامه-محصول.json'))
     },
     equipmentTransfers: {
       name: 'equipmentTransfers',
@@ -90,13 +143,13 @@
       storeKey: 'asa_remote_equipment_transfers_v1',
       eventName: 'asa-equipment-transfers-updated',
       local: ['./equipment-transfers.json'].concat(fa('انتقال-تجهیزات.json')),
-      remote: [REPO + 'equipment-transfers.json'].concat(remoteFa('انتقال-تجهیزات.json'))
+      remote: remotePaths(['equipment-transfers.json']).concat(remoteFa('انتقال-تجهیزات.json'))
     },
     version: {
       name: 'version',
       label: 'نسخه',
       local: ['./version.json'],
-      remote: [REPO + 'version.json']
+      remote: remotePaths(['version.json'])
     }
   }
 
@@ -628,6 +681,8 @@
     branchTransfers: function (d) { return applyGenericStore(SOURCES.branchTransfers, d); },
     consignmentSends: function (d) { return applyGenericStore(SOURCES.consignmentSends, d); },
     productDispatch: function (d) { return applyGenericStore(SOURCES.productDispatch, d); },
+    productReturns: function (d) { return applyGenericStore(SOURCES.productReturns, d); },
+    productPassports: function (d) { return applyGenericStore(SOURCES.productPassports, d); },
     equipmentTransfers: function (d) { return applyGenericStore(SOURCES.equipmentTransfers, d); },
     version: applyVersion
   };
@@ -701,7 +756,7 @@
       } catch (e) { setTimeout(fn, (ms || 0) + 400); }
     }
     idle(function () { syncAll(false); }, 2500);
-    setTimeout(function () { syncAll(false); }, 9000);
+    waitStageA(function(){ setTimeout(function(){ syncAll(false); }, 800); });
     setInterval(function () {
       if (navigator.onLine) syncAll(false);
     }, POLL_MS);

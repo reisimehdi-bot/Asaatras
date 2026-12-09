@@ -1,37 +1,134 @@
 {
   "version": "2026-12-08-v1",
   "updatedAt": "1404/09/17",
-  "note_fa": "⭐ فقط label سرستون‌ها را عوض کنید. key را عوض نکنید.",
+  "note_fa": "⭐ فقط همین فایل را برای تغییر نام سرستون‌های جدول‌ها ویرایش کنید. label همان متنی است که در بالای جدول دیده می‌شود. key را عوض نکنید! برای مخفی کردن یک ستون visible را false کنید.",
   "how_to_fa": [
-    "برای تغییر نام ستون: فقط label را عوض کنید.",
-    "برای مخفی کردن ستون (پیش‌فرض خاموش): visible را false بگذارید و ASA_CONFIG_APPLY_HIDE=true در کنسول."
+    "تغییر نام ستون: فقط label را عوض کنید.",
+    "مخفی کردن ستون: visible را false کنید (حذف نکنید).",
+    "ترتیب ستون‌ها همان ترتیب همین لیست است — جابجا کنید تا در سایت جابجا شود (لودر سعی می‌کند اعمال کند).",
+    "ستون جدید اضافه نکنید مگر در دیتا هم باشد."
   ],
   "tables": {
-    "inventory": [
-      { "key": "code", "label": "کد" },
-      { "key": "name", "label": "نام کالا" },
-      { "key": "group", "label": "گروه" },
-      { "key": "stock", "label": "موجودی" },
-      { "key": "price", "label": "قیمت" },
-      { "key": "unit", "label": "واحد" },
-      { "key": "location", "label": "محل" },
-      { "key": "note", "label": "یادداشت" }
-    ],
-    "equipment": [
-      { "key": "code", "label": "کد" },
-      { "key": "name", "label": "نام تجهیز" },
-      { "key": "branch", "label": "شاخه" },
-      { "key": "type", "label": "نوع" },
-      { "key": "status", "label": "وضعیت" },
-      { "key": "holder", "label": "تحویل‌گیرنده" },
-      { "key": "location", "label": "محل" }
-    ],
-    "products": [
-      { "key": "serial", "label": "سریال" },
-      { "key": "model", "label": "مدل" },
-      { "key": "customer", "label": "کارفرما" },
-      { "key": "status", "label": "وضعیت" },
-      { "key": "sendDate", "label": "تاریخ ارسال" }
-    ]
+    "inventory": {
+      "label_fa": "انبار",
+      "columns": [
+        { "key": "code", "label": "کد کالا", "visible": true },
+        { "key": "title", "label": "عنوان کالا", "visible": true },
+        { "key": "faName", "label": "نام فارسی", "visible": true },
+        { "key": "group", "label": "گروه کالا", "visible": true },
+        { "key": "family", "label": "خانواده فنی", "visible": true },
+        { "key": "stock", "label": "موجودی", "visible": true },
+        { "key": "unit", "label": "واحد", "visible": true },
+        { "key": "price", "label": "قیمت واحد", "visible": true },
+        { "key": "maker", "label": "تولیدکننده", "visible": true },
+        { "key": "commercial", "label": "کد تجاری", "visible": true },
+        { "key": "spec", "label": "مشخصات اصلی", "visible": true }
+      ]
+    },
+    "products": {
+      "label_fa": "محصولات / کارفرما",
+      "columns": [
+        { "key": "customer", "label": "کارفرما", "visible": true },
+        { "key": "serial", "label": "سریال", "visible": true },
+        { "key": "sendDate", "label": "تاریخ ارسال", "visible": true },
+        { "key": "model", "label": "مدل", "visible": true },
+        { "key": "type", "label": "تایپ", "visible": true },
+        { "key": "series", "label": "سری", "visible": true },
+        { "key": "partNo", "label": "پارت‌نامبر", "visible": true },
+        { "key": "requestNo", "label": "شماره تقاضا", "visible": true },
+        { "key": "svc", "label": "خدمت", "visible": true },
+        { "key": "dest", "label": "مقصد / آدرس", "visible": true },
+        { "key": "qty", "label": "تعداد", "visible": true }
+      ]
+    },
+    "equipment": {
+      "label_fa": "تجهیزات",
+      "columns": [
+        { "key": "code", "label": "کد", "visible": true },
+        { "key": "title", "label": "عنوان", "visible": true },
+        { "key": "brand", "label": "برند", "visible": true },
+        { "key": "serial", "label": "سریال", "visible": true },
+        { "key": "holder", "label": "تحویل‌گیرنده", "visible": true },
+        { "key": "unit", "label": "واحد", "visible": true },
+        { "key": "city", "label": "شهر", "visible": true },
+        { "key": "typ", "label": "نوع (زیرشاخه)", "visible": true },
+        { "key": "eqCat", "label": "شاخه", "visible": true }
+      ]
+    },
+    "branchTransfers": {
+      "label_fa": "جابجایی شاخه‌ها",
+      "columns": [
+        { "key": "date", "label": "تاریخ", "visible": true },
+        { "key": "fromBranch", "label": "از شاخه", "visible": true },
+        { "key": "toBranch", "label": "به شاخه", "visible": true },
+        { "key": "productSerial", "label": "سریال محصول", "visible": true },
+        { "key": "equipmentCode", "label": "کد تجهیز", "visible": true },
+        { "key": "qty", "label": "تعداد", "visible": true },
+        { "key": "sender", "label": "فرستنده", "visible": true },
+        { "key": "receiver", "label": "گیرنده", "visible": true },
+        { "key": "vehicle", "label": "وسیله", "visible": true },
+        { "key": "status", "label": "وضعیت", "visible": true }
+      ]
+    },
+    "consignmentSends": {
+      "label_fa": "ارسال امانی",
+      "columns": [
+        { "key": "sendDate", "label": "تاریخ ارسال", "visible": true },
+        { "key": "returnDate", "label": "تاریخ برگشت", "visible": true },
+        { "key": "customer", "label": "کارفرما", "visible": true },
+        { "key": "dest", "label": "مقصد", "visible": true },
+        { "key": "serial", "label": "سریال", "visible": true },
+        { "key": "model", "label": "مدل", "visible": true },
+        { "key": "qty", "label": "تعداد", "visible": true },
+        { "key": "status", "label": "وضعیت", "visible": true }
+      ]
+    },
+    "productDispatch": {
+      "label_fa": "ارسال محصول",
+      "columns": [
+        { "key": "sendDate", "label": "تاریخ ارسال", "visible": true },
+        { "key": "customer", "label": "کارفرما", "visible": true },
+        { "key": "dest", "label": "مقصد", "visible": true },
+        { "key": "serial", "label": "سریال", "visible": true },
+        { "key": "model", "label": "مدل", "visible": true },
+        { "key": "type", "label": "تایپ", "visible": true },
+        { "key": "series", "label": "سری", "visible": true },
+        { "key": "qty", "label": "تعداد", "visible": true },
+        { "key": "status", "label": "وضعیت", "visible": true }
+      ]
+    },
+    "equipmentTransfers": {
+      "label_fa": "انتقال تجهیزات",
+      "columns": [
+        { "key": "date", "label": "تاریخ", "visible": true },
+        { "key": "code", "label": "کد تجهیز", "visible": true },
+        { "key": "title", "label": "عنوان", "visible": true },
+        { "key": "fromBranch", "label": "از شاخه", "visible": true },
+        { "key": "toBranch", "label": "به شاخه", "visible": true },
+        { "key": "toHolder", "label": "تحویل‌گیرنده جدید", "visible": true },
+        { "key": "city", "label": "شهر", "visible": true },
+        { "key": "qty", "label": "تعداد", "visible": true },
+        { "key": "status", "label": "وضعیت", "visible": true }
+      ]
+    },
+    "costs": {
+      "label_fa": "هزینه",
+      "columns": [
+        { "key": "title", "label": "عنوان", "visible": true },
+        { "key": "amount", "label": "هزینه واحد (تومان)", "visible": true },
+        { "key": "total", "label": "جمع (تومان)", "visible": true },
+        { "key": "date", "label": "هفته شمسی", "visible": true }
+      ]
+    },
+    "passports": {
+      "label_fa": "شناسنامه",
+      "columns": [
+        { "key": "buyDate", "label": "تاریخ خرید", "visible": true },
+        { "key": "runHours", "label": "کارکرد (ساعت)", "visible": true },
+        { "key": "holder", "label": "تحویل‌گیرنده", "visible": true },
+        { "key": "location", "label": "محل", "visible": true },
+        { "key": "state", "label": "وضعیت", "visible": true }
+      ]
+    }
   }
 }

@@ -1,9 +1,9 @@
 {
-  "version": "2026-12-06-export",
-  "updatedAt": "1405/09/15",
+  "version": "2026-12-08-0220-timeline",
+  "updatedAt": "1405/09/17",
   "mode": "patch",
   "totalItems": 382,
-  "note": "Full products. Key: serial. mode=patch add/update.",
+  "note": "برگشت تعمیر/پشتیبانی از آمار فروش کسر نمی‌شود. originalSendDate + countsAsSale روی ۱۱ قلم پشتیبانی.",
   "items": [
     {
       "serial": "RS-FL3100H-002-UI-0200",
@@ -1648,7 +1648,11 @@
       "packBatch": 13,
       "packLabel": "پک ۱۳تایی (۱۳ عدد)",
       "customer": "ورود امانی شرکت",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "originalSendDate": "1403/07/26",
+      "countsAsSale": true,
+      "sold": true,
+      "atCompanyForSupport": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0025",
@@ -1683,7 +1687,11 @@
       "packBatch": 13,
       "packLabel": "پک ۱۳تایی (۱۳ عدد)",
       "customer": "ورود امانی شرکت",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "originalSendDate": "1403/07/26",
+      "countsAsSale": true,
+      "sold": true,
+      "atCompanyForSupport": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0107",
@@ -1718,7 +1726,11 @@
       "packBatch": 13,
       "packLabel": "پک ۱۳تایی (۱۳ عدد)",
       "customer": "ورود امانی شرکت",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "originalSendDate": "1404/03/04",
+      "countsAsSale": true,
+      "sold": true,
+      "atCompanyForSupport": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0114",
@@ -1753,7 +1765,11 @@
       "packBatch": 13,
       "packLabel": "پک ۱۳تایی (۱۳ عدد)",
       "customer": "ورود امانی شرکت",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "originalSendDate": "1404/03/04",
+      "countsAsSale": true,
+      "sold": true,
+      "atCompanyForSupport": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0180",
@@ -1788,7 +1804,11 @@
       "packBatch": 13,
       "packLabel": "پک ۱۳تایی (۱۳ عدد)",
       "customer": "ورود امانی شرکت",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "originalSendDate": "1404/03/04",
+      "countsAsSale": true,
+      "sold": true,
+      "atCompanyForSupport": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0183",
@@ -1833,7 +1853,11 @@
       "packBatch": 13,
       "packLabel": "پک ۱۳تایی (۱۳ عدد)",
       "customer": "ورود امانی شرکت",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "originalSendDate": "1404/03/04",
+      "countsAsSale": true,
+      "sold": true,
+      "atCompanyForSupport": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0185",
@@ -1868,7 +1892,11 @@
       "packBatch": 13,
       "packLabel": "پک ۱۳تایی (۱۳ عدد)",
       "customer": "ورود امانی شرکت",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "originalSendDate": "1404/03/04",
+      "countsAsSale": true,
+      "sold": true,
+      "atCompanyForSupport": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0016",
@@ -1903,7 +1931,11 @@
       "packBatch": 2,
       "packLabel": "پک ۲تایی (۲ عدد)",
       "customer": "ورود امانی شرکت",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "originalSendDate": "1404/11/16",
+      "countsAsSale": true,
+      "sold": true,
+      "atCompanyForSupport": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0189",
@@ -1943,7 +1975,11 @@
       "packBatch": 2,
       "packLabel": "پک ۲تایی (۲ عدد)",
       "customer": "ورود امانی شرکت",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "originalSendDate": "1404/11/16",
+      "countsAsSale": true,
+      "sold": true,
+      "atCompanyForSupport": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0060",
@@ -1976,7 +2012,11 @@
       "initSerial": "RS-FL3100H-001-IU-0060",
       "initDate": "1403/07/26",
       "customer": "پالایشگاه 11",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "originalSendDate": "1403/07/26",
+      "countsAsSale": true,
+      "sold": true,
+      "atCompanyForSupport": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0207",
@@ -8730,22 +8770,41 @@
       "type": "I/U",
       "series": "001",
       "partNo": "",
-      "svc": "مازاد تولید",
-      "svcLabel": "مازاد تولید",
-      "sendDate": "1404/09/09",
-      "dest": "نفت و گاز مارون",
+      "svc": "ورود امانی — به‌روزرسانی و تعمیر",
+      "svcLabel": "ورود امانی — به‌روزرسانی و تعمیر",
+      "sendDate": "1405/09/17",
+      "dest": "پالایشگاه مارون — موقت در انبار شرکت جهت به‌روزرسانی و تعمیر (متعلق به پالایشگاه مارون)",
       "qty": 1,
       "history": [
         {
+          "date": "1403/12/17",
+          "title": "ارسال اولیه",
+          "desc": "RS-FL3100H-001-IU-0220 — ارسال اول به پالایشگاه مارون / نفت و گاز مارون"
+        },
+        {
           "date": "1404/09/09",
-          "title": "مازاد تولید",
-          "desc": "FL3100H-001-IU-0220 — نفت و گاز مارون"
+          "title": "ورود جهت تعمیر و به‌روزرسانی",
+          "desc": "از پالایشگاه مارون وارد شرکت شد جهت تعمیر و به‌روزرسانی"
+        },
+        {
+          "date": "1404/10/20",
+          "title": "ارسال مجدد پس از پشتیبانی",
+          "desc": "پس از تعمیر و به‌روزرسانی دوباره به پالایشگاه مارون ارسال شد"
+        },
+        {
+          "date": "1405/09/17",
+          "title": "ورود مجدد جهت تعمیر و به‌روزرسانی",
+          "desc": "دوباره از پالایشگاه مارون وارد شرکت شد جهت تعمیر و به‌روزرسانی"
         }
       ],
       "initSerial": "RS-FL3100H-001-IU-0220",
-      "initDate": "1404/09/09",
-      "customer": "نفت و گاز مارون",
-      "requestNo": "0400922"
+      "initDate": "1403/12/17",
+      "customer": "پالایشگاه مارون",
+      "requestNo": "0400922",
+      "originalSendDate": "1403/12/17",
+      "countsAsSale": true,
+      "sold": true,
+      "atCompanyForSupport": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0062",
