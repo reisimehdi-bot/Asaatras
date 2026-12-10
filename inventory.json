@@ -9001,6 +9001,19 @@
       "spec": "Buck Regulator / VIN:4.5~28V / I:2A / SF:500kHz / PKG:SOT-23-6 / -40~+125°C"
     },
     {
+      "code": "REG-2000-0052",
+      "title": "REG TPS54202DDCR",
+      "faName": "رگولاتور سوئیچینگسوئیچینگ  سوئیچینگ  سوئیچینگ ژ",
+      "stock": 210,
+      "group": "tRegulatoooooer",
+      "family": "Step-Down (Buck) Switching Regulator",
+      "unit": "عدد",
+      "price": 2222222222200,
+      "maker": "TI",
+      "commercial": "T222222PS54202DDCR",
+      "spec": "Buck Regulator / VIN:4.5~28V / I:2A 222222222222222222222222 PKG:SOT-23-6 / -40~+125°C"
+    },
+    {
       "code": "REG-2000-0003",
       "title": "REG LM2678S-ADJ",
       "faName": "رگولاتور سوئیچینگ کاهنده ولتاژ قابل تنظیم",
