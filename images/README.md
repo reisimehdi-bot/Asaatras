@@ -1,22 +1,48 @@
-# images
+# images — دارایی‌های خارجی فایل اصلی
 
-پوشهٔ عکس‌ها و دارایی‌های تصویری برای فایل اصلی (index.html).
+این پوشه برای فایل‌هایی است که نمی‌خواهید داخل HTML اصلی embed شوند
+(عکس، لوگو، JSON کمکی، فونت، …).
 
-## نحوه استفاده
+## ۱) آپلود
 
-فایل‌های تصویری را همین‌جا آپلود کنید، مثلاً:
+در گیت‌هاب: Add file → Upload files → داخل `images/`
 
+مثال:
 - `images/logo.png`
-- `images/products/....jpg`
+- `images/banner.jpg`
+- `images/products/item-001.jpg`
 
-آدرس خام برای استفاده در HTML:
+## ۲) لینک در فایل اصلی HTML
 
-```
-https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/نام-فایل
+### عکس
+```html
+<img src="https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/logo.png" alt="لوگو">
 ```
 
-یا از طریق GitHub Pages:
+### پس‌زمینه CSS
+```css
+.hero {
+  background-image: url("https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/banner.jpg");
+}
+```
 
+### خواندن JSON از گیت‌هاب (جاوااسکریپت)
+```js
+const url = "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/data.json";
+const data = await fetch(url + "?t=" + Date.now()).then(r => r.json());
 ```
-https://reisimehdi-bot.github.io/Asaatras/images/نام-فایل
+
+### لینک پایدارتر (CDN jsDelivr)
 ```
+https://cdn.jsdelivr.net/gh/reisimehdi-bot/Asaatras@main/images/logo.png
+```
+
+### GitHub Pages (اگر فعال باشد)
+```
+https://reisimehdi-bot.github.io/Asaatras/images/logo.png
+```
+
+## نکته
+
+- نام فایل را انگلیسی و بدون فاصله بگذارید (مثلاً `logo.png`).
+- بعد از آپلود چند ثانیه صبر کنید تا raw در دسترس شود.
