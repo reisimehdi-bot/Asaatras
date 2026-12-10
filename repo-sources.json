@@ -1,0 +1,180 @@
+{
+  "version": "2026-12-10-v12-strong",
+  "updatedAt": "1404/09/17",
+  "note_fa": "⭐ ریپوی اصلی: reisimehdi-bot/Asaatras | شاخه: main | لودر فوق‌قوی v12 با آینه jsDelivr + race موازی برای فایل‌های بزرگ",
+  "how_to_fa": [
+    "اگر آدرس گیت‌هاب عوض شد: فقط repos را عوض کنید.",
+    "اگر اسم فایل JSON عوض شد: فقط در files همان ردیف را عوض کنید.",
+    "ترتیب repos مهم است: اولی اصلی، بقیه پشتیبان."
+  ],
+  "branch": "main",
+  "repos": [
+    "https://cdn.jsdelivr.net/gh/reisimehdi-bot/Asaatras@main",
+    "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main",
+    "https://cdn.jsdelivr.net/gh/reisimehdidw-2/Asaatras@main",
+    "https://raw.githubusercontent.com/reisimehdidw-2/Asaatras/main"
+  ],
+  "pages": [
+    "https://reisimehdi-bot.github.io/Asaatras",
+    "https://reisimehdidw-2.github.io/Asaatras"
+  ],
+  "files": [
+    {
+      "id": "branches",
+      "local": [
+        "./branches.json",
+        "./شاخه‌ها.json"
+      ],
+      "remote": [
+        "branches.json",
+        "%D8%B4%D8%A7%D8%AE%D9%87%E2%80%8C%D9%87%D8%A7.json"
+      ]
+    },
+    {
+      "id": "subBranches",
+      "local": [
+        "./sub-branches.json",
+        "./زیرشاخه‌ها.json"
+      ],
+      "remote": [
+        "sub-branches.json"
+      ]
+    },
+    {
+      "id": "headers",
+      "local": [
+        "./headers.json",
+        "./سرستون‌ها.json",
+        "./columns.json"
+      ],
+      "remote": [
+        "headers.json",
+        "columns.json"
+      ]
+    },
+    {
+      "id": "inventory",
+      "local": [
+        "./inventory.json",
+        "./anbar.json",
+        "./انبار.json"
+      ],
+      "remote": [
+        "inventory.json",
+        "anbar.json"
+      ]
+    },
+    {
+      "id": "products",
+      "local": [
+        "./products.json",
+        "./محصولات.json"
+      ],
+      "remote": [
+        "products.json"
+      ]
+    },
+    {
+      "id": "equipment",
+      "local": [
+        "./equipment.json",
+        "./تجهیزات.json"
+      ],
+      "remote": [
+        "equipment.json"
+      ]
+    },
+    {
+      "id": "passports",
+      "local": [
+        "./passports.json",
+        "./equipment-passports.json"
+      ],
+      "remote": [
+        "passports.json",
+        "equipment-passports.json"
+      ]
+    },
+    {
+      "id": "costs",
+      "local": [
+        "./costs.json",
+        "./هزینه.json"
+      ],
+      "remote": [
+        "costs.json"
+      ]
+    },
+    {
+      "id": "branchTransfers",
+      "local": [
+        "./branch-transfers.json"
+      ],
+      "remote": [
+        "branch-transfers.json"
+      ]
+    },
+    {
+      "id": "consignmentSends",
+      "local": [
+        "./consignment-sends.json"
+      ],
+      "remote": [
+        "consignment-sends.json"
+      ]
+    },
+    {
+      "id": "productDispatch",
+      "local": [
+        "./product-dispatch.json"
+      ],
+      "remote": [
+        "product-dispatch.json"
+      ]
+    },
+    {
+      "id": "equipmentTransfers",
+      "local": [
+        "./equipment-transfers.json"
+      ],
+      "remote": [
+        "equipment-transfers.json"
+      ]
+    },
+    {
+      "id": "version",
+      "local": [
+        "./version.json"
+      ],
+      "remote": [
+        "version.json"
+      ]
+    },
+    {
+      "id": "productPassports",
+      "local": [
+        "./product-passports.json"
+      ],
+      "remote": [
+        "product-passports.json"
+      ]
+    },
+    {
+      "id": "productReturns",
+      "local": [
+        "./product-returns.json"
+      ],
+      "remote": [
+        "product-returns.json"
+      ]
+    }
+  ],
+  "loader": {
+    "localFirst": true,
+    "maxRetry": 14,
+    "timeoutMs": 38000,
+    "pollMs": 45000,
+    "cachePrefix": "asa_cfg_",
+    "allowToast": false
+  }
+}

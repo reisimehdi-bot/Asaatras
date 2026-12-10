@@ -1,0 +1,32 @@
+{
+  "version": "2026.12.10.v14-syncfix",
+  "updatedAt": "1405/09/19",
+  "note": "v14: duplicate serial fixed (0002-B→0006), consignment qty synced to products, dispatch customer synced, branches/sub-branches completed (groups/customers/typs), warehouse search synonyms+keyboard in index.html",
+  "counts": {
+    "inventory": 693,
+    "equipment": 331,
+    "products": 382,
+    "branchTransfers": 10,
+    "consignmentSends": 8,
+    "productDispatch": 10,
+    "equipmentTransfers": 10,
+    "productReturns": 11
+  },
+  "config": {
+    "primaryRepo": "https://github.com/reisimehdi-bot/Asaatras",
+    "branch": "main",
+    "raw": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/",
+    "mirrors": [
+      "raw.githubusercontent",
+      "cdn.jsdelivr.net/gh",
+      "raw.githack.com"
+    ],
+    "loader": "bootstrap-v13 + unified-repair-fix-v1",
+    "singleFile": true,
+    "offline": true,
+    "onlineUpdate": true,
+    "maxRetry": 14,
+    "timeoutMs": 38000,
+    "pollMs": 40000
+  }
+}
