@@ -1,48 +1,37 @@
 # images — دارایی‌های خارجی فایل اصلی
 
-این پوشه برای فایل‌هایی است که نمی‌خواهید داخل HTML اصلی embed شوند
-(عکس، لوگو، JSON کمکی، فونت، …).
+## زیرپوشه‌ها (۴ تب)
 
-## ۱) آپلود
+| پوشه | تب |
+|------|-----|
+| `images/inventory/` | موجودی |
+| `images/products/` | محصولات |
+| `images/equipment/` | تجهیزات |
+| `images/returns/` | برگشتی |
 
-در گیت‌هاب: Add file → Upload files → داخل `images/`
+## آپلود
 
-مثال:
-- `images/logo.png`
-- `images/banner.jpg`
-- `images/products/item-001.jpg`
+در گیت‌هاب وارد همان زیرپوشه شوید → Add file → Upload files
 
-## ۲) لینک در فایل اصلی HTML
+## لینک در HTML اصلی
 
-### عکس
 ```html
-<img src="https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/logo.png" alt="لوگو">
+<!-- موجودی -->
+<img src="https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/inventory/part-001.jpg">
+
+<!-- محصولات -->
+<img src="https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/products/detector-01.jpg">
+
+<!-- تجهیزات -->
+<img src="https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/scope.jpg">
+
+<!-- برگشتی -->
+<img src="https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/returns/ret-01.jpg">
 ```
 
-### پس‌زمینه CSS
-```css
-.hero {
-  background-image: url("https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/banner.jpg");
-}
+CDN پایدارتر:
+```
+https://cdn.jsdelivr.net/gh/reisimehdi-bot/Asaatras@main/images/products/detector-01.jpg
 ```
 
-### خواندن JSON از گیت‌هاب (جاوااسکریپت)
-```js
-const url = "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/data.json";
-const data = await fetch(url + "?t=" + Date.now()).then(r => r.json());
-```
-
-### لینک پایدارتر (CDN jsDelivr)
-```
-https://cdn.jsdelivr.net/gh/reisimehdi-bot/Asaatras@main/images/logo.png
-```
-
-### GitHub Pages (اگر فعال باشد)
-```
-https://reisimehdi-bot.github.io/Asaatras/images/logo.png
-```
-
-## نکته
-
-- نام فایل را انگلیسی و بدون فاصله بگذارید (مثلاً `logo.png`).
-- بعد از آپلود چند ثانیه صبر کنید تا raw در دسترس شود.
+نام فایل: انگلیسی، بدون فاصله.
