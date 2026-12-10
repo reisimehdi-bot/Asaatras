@@ -17100,14 +17100,15 @@ function isSinkProduct(p){
  * I = سنسور IR ال‌تک ، U = سنسور UV
  */
 function canonicalTypeLabel(p){
+  /* برچسب کوتاه سلول — فارسی کامل در typeLabelTitle */
   if(!p) return '—';
   if(typeof isXf400Product === 'function' && isXf400Product(p)) return 'XF400';
-  if(isUvOnlyProduct(p)){
+  if(typeof isUvOnlyProduct === 'function' && isUvOnlyProduct(p)){
     if(typeof isUvOnlyHighTempProduct === 'function' && isUvOnlyHighTempProduct(p))
-      return 'یو وی اونلی دما بالا';
-    return 'یو وی اونلی معمولی';
+      return 'UV/ONLY H';
+    return 'UV/ONLY';
   }
-  if(isSinkProduct(p)) return 'U/I 003 سینک';
+  if(typeof isSinkProduct === 'function' && isSinkProduct(p)) return 'U/I 003 SINK';
   const code = (typeof seriesCodeOfProduct === 'function')
     ? seriesCodeOfProduct(p)
     : ((typeof normalizeSeriesCode === 'function' ? normalizeSeriesCode(p.series) : '') || '');
@@ -17115,8 +17116,33 @@ function canonicalTypeLabel(p){
   if(code === '002') return 'U/I';
   if(code === '003') return 'U/I 003';
   const raw = String(p.type || '').trim();
-  return raw || '—';
+  if(!raw) return '—';
+  const tu = raw.toUpperCase().replace(/\s+/g,'');
+  if(tu === 'UV/ONLYH' || /UV\/ONLY\s*H/i.test(raw) || /یو\s*وی.*دما\s*بالا/i.test(raw)) return 'UV/ONLY H';
+  if(tu === 'UV/ONLY' || tu === 'UVSERIES' || /یو\s*وی\s*اونلی|UV-Only|UV Only/i.test(raw)) return 'UV/ONLY';
+  if(/سینک|SINK/i.test(raw)) return 'U/I 003 SINK';
+  if(raw.length > 12) return raw.slice(0, 10) + '…';
+  return raw;
 }
+/** متن فارسی کامل برای tooltip ستون تایپ */
+function typeLabelTitle(p){
+  if(!p) return '';
+  if(typeof isXf400Product === 'function' && isXf400Product(p)) return 'XF400';
+  if(typeof isUvOnlyProduct === 'function' && isUvOnlyProduct(p)){
+    if(typeof isUvOnlyHighTempProduct === 'function' && isUvOnlyHighTempProduct(p))
+      return 'یو وی اونلی دما بالا';
+    return 'یو وی اونلی معمولی';
+  }
+  if(typeof isSinkProduct === 'function' && isSinkProduct(p)) return 'U/I 003 سینک';
+  const code = (typeof seriesCodeOfProduct === 'function')
+    ? seriesCodeOfProduct(p)
+    : ((typeof normalizeSeriesCode === 'function' ? normalizeSeriesCode(p.series) : '') || '');
+  if(code === '001') return 'I/U — سنسور IR ال‌تک / UV';
+  if(code === '002') return 'U/I — سنسور UV / IR ال‌تک';
+  if(code === '003') return 'U/I 003';
+  return String(p.type || '').trim();
+}
+
 function isDualIU_Product(p){
   /* دوگانه IR+UV — نه یووی‌اونلی، نه سینک، نه فلاشر */
   if(!p || isXf400Product(p) || isUvOnlyProduct(p) || isSinkProduct(p)) return false;
