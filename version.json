@@ -28,5 +28,6 @@
     "maxRetry": 14,
     "timeoutMs": 38000,
     "pollMs": 40000
-  }
+  },
+  "equipmentPatch": "chapoi-status+sn-strip+headers-status"
 }
