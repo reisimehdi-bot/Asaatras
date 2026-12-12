@@ -1,7 +1,7 @@
 {
   "version": "2026.12.12.v15-ui-products",
   "updatedAt": "1405/09/21",
-  "note": "v15: sync with index UI — products filter row (ready/amani removed), date label تاریخ ارسالها, type filter I/U+U/I only, خدمات button filters supportReceived by customer, passport has-data style, products.supportReceived flags, headers labels",
+  "note": "v15: sync with index UI — products filter row (ready/amani removed), date label تاریخ ارسالها, type filter I/U+U/I only, خدمات button filters supportReceived by customer, passport has-data style, products.supportReceived flags, headers labels | v15-fix: equipment anti-dupe v28 + ASA_forceResetEquipment()",
   "counts": {
     "inventory": 693,
     "equipment": 331,

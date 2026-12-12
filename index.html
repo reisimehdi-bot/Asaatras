@@ -9375,6 +9375,23 @@ body.tab-bom .trk-main-list .trk-cust-bar{
      - زیرشاخه مبلمان: میز-صندلی کمد (صندلی اداری/صبحانه سری جدا، گروه یکسان ۰۷)
      - سپس رفاهی
   */
+  /* راهنمای کوتاه کد اموال — فقط title، بدون بار اضافه */
+  function eqCodeTip(code){
+    var c = String(code||'').trim();
+    if(!c) return '';
+    if(/^036003/.test(c)) return 'کد آرندی / تشخیص گاز و پنوماتیک';
+    if(/^(306101|306501|306301|408101|408102|408103|408104|306401)$/.test(c)) return 'دستگاه خط تولید / تست';
+    if(/^\d{4}06\d{2}$/.test(c) || /^035006/.test(c)) return 'اداری و فناوری (PC، پرینتر، شبکه…)';
+    if(/^\d{4}02\d{2}$/.test(c) || /^035002/.test(c)) return 'الکتریکی و اندازه‌گیری';
+    if(/^\d{4}07\d{2}$/.test(c) || /^035007/.test(c)) return 'مبلمان اداری';
+    if(/^\d{4}08\d{2}$/.test(c) || /^035008/.test(c)) return 'رفاهی (سرمایش/گرمایش/آشپزخانه…)';
+    if(/^\d{4}09\d{2}$/.test(c) || /^035009/.test(c)) return 'ایمنی و تأسیسات';
+    if(/^\d{4}04\d{2}$/.test(c) || /^035004/.test(c)) return 'ابزار مکانیکی دستی';
+    if(/^\d{4}05\d{2}$/.test(c) || /^035005/.test(c)) return 'ابزار برقی';
+    if(/^037/.test(c)) return 'تجهیزات تاسیساتی / ژنراتور و مشابه';
+    if(/^\d{2}/.test(c)) return 'کد اموال — رقم ۳–۴ نوع گروه دارایی را مشخص می‌کند';
+    return 'کد اموال / دارایی';
+  }
   function detectEqCat(x){
     if(!x) return 'tools';
     /* اولویت فیلد صریح */
@@ -9742,7 +9759,7 @@ localStorage.setItem('rsfl_equipment_fix_v26_toolbox_dedupe','1');
     if(typeof __asaApplyEqMap === 'function') __asaApplyEqMap(rows);
     eqNormalizeRowCodes();
     if(typeof __asaApplyEqMap === 'function') __asaApplyEqMap(rows);
-    /* ایمنی: هر بار قبل از save تکرار جعبه ابزار را حذف کن */
+    /* ایمنی + ضدتکرار قوی v28: جعبه ابزار + کلید ترکیبی + بازنشانی اجباری در صورت تورم */
     (function(){
       function dedupeBy(pred, canon){
         var idxs=[];
@@ -9754,11 +9771,10 @@ localStorage.setItem('rsfl_equipment_fix_v26_toolbox_dedupe','1');
         var best=idxs[0];
         for(var j=1;j<idxs.length;j++){
           var a=rows[best], b=rows[idxs[j]];
-          var sa=(a.toolboxId?10:0)+(a.code?5:0), sb=(b.toolboxId?10:0)+(b.code?5:0);
+          var sa=(a.toolboxId?10:0)+(a.code?5:0)+(a.serial?2:0), sb=(b.toolboxId?10:0)+(b.code?5:0)+(b.serial?2:0);
           if(sb>sa) best=idxs[j];
         }
         for(var k=idxs.length-1;k>=0;k--){ if(idxs[k]!==best) rows.splice(idxs[k],1); }
-        // re-find survivor
         for(var i2=0;i2<rows.length;i2++){
           if(pred(rows[i2])){ if(canon) Object.assign(rows[i2], canon); break; }
         }
@@ -9767,9 +9783,76 @@ localStorage.setItem('rsfl_equipment_fix_v26_toolbox_dedupe','1');
         {code:'03400420',asset:'03400420',title:'جعبه ابزار مهندس امیدی',toolboxId:'omidi',eqCat:'mechanical'});
       dedupeBy(function(r){ return r && (r.toolboxId==='afrokh' || r.code==='03400421' || (/جعبه\s*ابزار/.test(String(r.title||'')) && /افروخ/.test(String(r.title||'')))); },
         {code:'03400421',asset:'03400421',title:'جعبه ابزار مهندس افروخ',toolboxId:'afrokh',eqCat:'mechanical'});
+
+      /* ضدتکرار عمومی بر اساس کلید ترکیبی */
+      function eqCompositeKey(r){
+        if(!r) return '';
+        var code = String(r.code||'').trim();
+        if(code) return 'c:'+code;
+        var serial = String(r.serial||'').trim().replace(/\s+/g,'').toLowerCase();
+        if(serial) return 's:'+serial;
+        return 't:'+[String(r.title||'').trim(), String(r.brand||'').trim(), String(r.holder||'').trim(), String(r.unit||'').trim()].join('|').toLowerCase();
+      }
+      (function generalDedupe(){
+        var seen = {};
+        for(var i=rows.length-1;i>=0;i--){
+          var k = eqCompositeKey(rows[i]);
+          if(!k || k==='t:|||') continue;
+          if(seen[k]){
+            /* نگه داشتن نسخه‌ای که کد یا سریال دارد */
+            var keep = rows[i], drop = seen[k];
+            var score = function(r){ return (r.code?5:0)+(r.serial?3:0)+(r.toolboxId?2:0)+(r.holder?1:0); };
+            if(score(keep) >= score(rows[drop])){
+              rows.splice(drop,1);
+              /* اندیس‌ها بعد از splice جابجا می‌شوند؛ seen را بازسازی نمی‌کنیم چون از ته به سر می‌رویم */
+              seen[k] = i < drop ? i : i-1;
+            } else {
+              rows.splice(i,1);
+            }
+          } else {
+            seen[k] = i;
+          }
+        }
+      })();
     })();
+
+    /* v28: اگر تعداد ردیف‌ها غیرعادی بالا باشد (تکرار سه‌برابری و مشابه) از seed بازنشانی کن */
+    try{
+      var forceFlag = localStorage.getItem('rsfl_equipment_force_reset_v28');
+      var tooMany = Array.isArray(rows) && rows.length > 450;
+      if(forceFlag === '1' || tooMany){
+        rows = seed.map(function(x){ return Object.assign({}, x); });
+        if(typeof __asaApplyEqMap === 'function') __asaApplyEqMap(rows);
+        try{ if(typeof eqNormalizeRowCodes === 'function') eqNormalizeRowCodes(); }catch(_n){}
+        localStorage.removeItem('rsfl_equipment_force_reset_v28');
+        localStorage.setItem('rsfl_equipment_dedupe_v28','1');
+        try{ console.info('[ASA] equipment reset from seed (v28). count=', rows.length); }catch(_c){}
+      } else if(!localStorage.getItem('rsfl_equipment_dedupe_v28')){
+        /* یک‌بار dedupe سبک بدون از دست دادن داده کاربر */
+        localStorage.setItem('rsfl_equipment_dedupe_v28','1');
+      }
+    }catch(_v28){}
+
     save();
   }catch(e){}
+
+  /* تابع عمومی برای بازنشانی اجباری تجهیزات از seed (از کنسول: ASA_forceResetEquipment()) */
+  window.ASA_forceResetEquipment = function(){
+    try{
+      localStorage.setItem('rsfl_equipment_force_reset_v28','1');
+      localStorage.removeItem('rsfl_equipment_inventory_v2');
+      /* پاک کردن پرچم‌های مهاجرت تا از seed تازه ساخته شود */
+      ['rsfl_equipment_code_v17wash','rsfl_equipment_title_restore_v1','rsfl_equipment_fix_v18',
+       'rsfl_equipment_spell_v19','rsfl_equipment_code_branch_v20','rsfl_equipment_code_branch_v21',
+       'rsfl_equipment_fix_v22','rsfl_equipment_fix_v23','rsfl_equipment_fix_v24',
+       'rsfl_equipment_fix_v25','rsfl_equipment_fix_v26_toolbox_dedupe','rsfl_equipment_fix_v27_moves',
+       'rsfl_equipment_dedupe_v28'].forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} });
+      location.reload();
+    }catch(e){
+      alert('بازنشانی تجهیزات ناموفق بود: '+(e && e.message ? e.message : e));
+    }
+  };
+
 
   let activeCity = 'شیراز';
   let activeCode = '03';
@@ -10115,16 +10198,17 @@ localStorage.setItem('rsfl_equipment_fix_v26_toolbox_dedupe','1');
         rowNo++;
         const pid = eqPassId(x);
         const has = eqPassHas(pid);
-        const box = function(txt, dir){
+        const box = function(txt, dir, tip){
           const d = dir ? ' dir="'+dir+'"' : '';
           const t = (txt == null || txt === '') ? '—' : String(txt);
-          return '<span class="eq-cell-box"'+d+'>'+esc(t)+'</span>';
+          const ti = tip ? ' title="'+esc(String(tip))+'"' : '';
+          return '<span class="eq-cell-box"'+d+ti+'>'+esc(t)+'</span>';
         };
         parts.push(
           '<tr data-eq-pid="'+esc(pid)+'">'
           
           +'<td class="eq-td-box">'+box(fa(rowNo))+'</td>'
-          +'<td class="eq-td-box">'+box(x.code,'ltr')+'</td>'
+          +'<td class="eq-td-box">'+box(x.code,'ltr', eqCodeTip(x.code))+'</td>'
           +'<td class="eq-td-box">'+box(x.title)+'</td>'
           +'<td class="eq-td-box">'+box(x.brand)+'</td>'
           +'<td class="eq-td-box">'+box(x.serial,'ltr')+'</td>'
@@ -17237,6 +17321,18 @@ function uniqueSorted(arr){
     .sort((a,b)=>a.localeCompare(b,'fa'));
 }
 
+/** نرمال پارت‌نامبر برای فیلتر: فاصله نامرئی، خط‌تیره‌های مختلف، حروف یکسان */
+function normPartNo(s){
+  return String(s == null ? '' : s)
+    .replace(/[\u200c\u200e\u200f\ufeff]/g, '')
+    .replace(/[‐‑‒–—―]/g, '-')
+    .replace(/\s+/g, '')
+    .trim();
+}
+function partNoKey(s){
+  return normPartNo(s).toUpperCase();
+}
+
 function emptyMeta(v){
   const s = String(v==null?'':v).trim();
   return !s || s==='ندارد' || s==='—' || s==='_' || s==='null' || s==='undefined';
@@ -17564,10 +17660,16 @@ function fillDynamicFilterSubs(){
     uniqueSorted(TRACKING_CUSTOMERS.filter(c => customerAllowedByProdFilter(c.name)).map(c => c.name))
   );
   const dates = sortDatesDesc(uniqueSorted(all.map(p => p.sendDate).filter(Boolean)));
-  const parts = uniqueSorted(all.map(p => p.partNo).filter(pn => {
-    const u = String(pn||'').toUpperCase();
-    return u && u !== 'XF400' && u !== 'ندارد';
-  }));
+  /* پارت‌نامبر: همه مقادیر واقعی (از جمله XF400) — بدون حذف بی‌دلیل */
+  const partMap = new Map(); /* key -> display */
+  all.forEach(function(p){
+    var raw = p && p.partNo != null ? String(p.partNo) : '';
+    var disp = normPartNo(raw);
+    if(!disp || disp === 'ندارد' || disp === '—' || disp === '_' || disp === '-') return;
+    var key = partNoKey(disp);
+    if(!partMap.has(key)) partMap.set(key, disp);
+  });
+  const parts = Array.from(partMap.values()).sort(function(a,b){ return a.localeCompare(b,'fa'); });
   const svcs = uniqueSorted(all.map(p => p.svcLabel || p.svc).filter(sv => {
     const u = String(sv||'');
     return u && !/XF400/i.test(u);
@@ -17691,7 +17793,7 @@ function trkColValue(p, cust, colKey){
     model: p.model || '',
     type: (typeof canonicalTypeLabel === 'function' ? canonicalTypeLabel(p) : (p.type || '')),
     series: String(p.series || ''),
-    partNo: p.partNo || '',
+    partNo: (function(){ var x = normPartNo(p.partNo||''); return (!x || x==='ندارد') ? '—' : x; })(),
     svc: p.svcLabel || p.svc || '',
     dest: p.dest || '',
     emp2: emp2Val,
@@ -17705,7 +17807,12 @@ function getColUniqueValues(colKey){
   const set = new Set();
   getAllTrackingProducts().forEach(p => {
     const cust = (typeof findCustForProduct==='function' ? findCustForProduct(p) : (TRACKING_CUSTOMERS.find(c => (c.products||[]).some(pp => pp.serial===p.serial)) || {name:p.customer}));
-    set.add(trkColValue(p, cust, colKey));
+    var v = trkColValue(p, cust, colKey);
+    if(colKey === 'partNo'){
+      v = normPartNo(v);
+      if(!v || v==='—' || v==='ندارد') return;
+    }
+    set.add(v);
   });
   return [...set].sort((a,b)=>String(a).localeCompare(String(b),'fa'));
 }
@@ -17713,7 +17820,15 @@ function getColUniqueValues(colKey){
 function productMatchesColFilters(p, cust){
   for(const [k, set] of Object.entries(trkColFilters)){
     if(!(set instanceof Set) || set.size === 0) continue;
-    if(!set.has(trkColValue(p, cust, k))) return false;
+    var val = trkColValue(p, cust, k);
+    if(k === 'partNo'){
+      var pk = partNoKey(val);
+      var ok = false;
+      set.forEach(function(sv){ if(partNoKey(sv) === pk) ok = true; });
+      if(!ok) return false;
+      continue;
+    }
+    if(!set.has(val)) return false;
   }
   return true;
 }
@@ -18859,7 +18974,11 @@ function productMatchesMulti(p, cust){
 
   if(m.series.length && !seriesFilterMatches(p, m.series)) return false;
   if(m.type.length && !typeFilterMatches(p, m.type)) return false;
-  if(m.part.length && !m.part.includes(String(p.partNo||'').trim())) return false;
+  if(m.part && m.part.length){
+    var pKey = partNoKey(p.partNo);
+    var okPart = m.part.some(function(v){ return partNoKey(v) === pKey || normPartNo(v) === normPartNo(p.partNo); });
+    if(!okPart) return false;
+  }
   if(m.svc.length){
     const s = p.svcLabel || p.svc || '';
     if(!m.svc.includes(s)) return false;
@@ -19806,7 +19925,7 @@ function renderTracking(){
         }
         if(m.series && m.series.length && typeof seriesFilterMatches === 'function' && !seriesFilterMatches(p, m.series)) return false;
         if(m.type && m.type.length && typeof typeFilterMatches === 'function' && !typeFilterMatches(p, m.type)) return false;
-        if(m.part && m.part.length && !m.part.includes(String(p.partNo||'').trim())) return false;
+        if(m.part && m.part.length){ var pKey = partNoKey(p.partNo); if(!m.part.some(function(v){ return partNoKey(v)===pKey; })) return false; }
         return true;
       }).sort(function(a,b){
         const da = (typeof normalizeFaDate==='function')?normalizeFaDate(a.sendDate||''):String(a.sendDate||'');
@@ -19849,7 +19968,7 @@ function renderTracking(){
         const m = trkMulti || {};
         if(m.series && m.series.length && typeof seriesFilterMatches === 'function' && !seriesFilterMatches(p, m.series)) return false;
         if(m.type && m.type.length && typeof typeFilterMatches === 'function' && !typeFilterMatches(p, m.type)) return false;
-        if(m.part && m.part.length && !m.part.includes(String(p.partNo||'').trim())) return false;
+        if(m.part && m.part.length){ var pKey = partNoKey(p.partNo); if(!m.part.some(function(v){ return partNoKey(v)===pKey; })) return false; }
         /* خط لولهٔ یکپارچه: محصول/تاریخ/سفارش/سرویس/ستون — وقتی خالی‌اند true می‌دهد، پس رفتار پیش‌فرض عوض نمی‌شود */
         if(typeof productMatchesMulti === 'function' && !productMatchesMulti(p, cust)) return false;
         if(typeof productMatchesColFilters === 'function' && !productMatchesColFilters(p, cust)) return false;
@@ -22826,6 +22945,7 @@ loadData();
 
     try { document.body.classList.remove('trk-filters-collapsed'); } catch(e){}
     try { localStorage.setItem('trk_filters_collapsed_v1','0'); } catch(e){}
+    try { document.body.classList.add('trk-show-adv'); } catch(e){}
 
     var tb = document.getElementById('trkFilterToolbar');
     if(tb){
@@ -22867,7 +22987,13 @@ loadData();
       var open = !!(btn.closest('.trk-fbox') && btn.closest('.trk-fbox').classList.contains('open'));
       styleHead(btn, open);
     });
-    equalizeChipWidths('#trkFilterRow .trk-fbox-head', 72);
+    /* عرض مساوی اجباری باعث قطع اسکرول می‌شد — فقط min-width */
+    document.querySelectorAll('#trkFilterRow .trk-fbox-head').forEach(function(btn){
+      btn.style.setProperty('width','auto','important');
+      btn.style.setProperty('min-width','max-content','important');
+      btn.style.setProperty('flex-shrink','0','important');
+    });
+    try{ document.body.classList.add('trk-show-adv'); }catch(e){}
 
     if(sub){
       sub.style.setProperty('display','block','important');
@@ -28310,10 +28436,38 @@ html body.tab-bom #trkFilterZone.trk-filter-zone{
     rows.forEach(function(r,i){ if(r && r.code) byCode[String(r.code)] = i; });
     var n = 0;
     var fields = ['title','brand','serial','status','holder','unit','city','eqCat','toolboxId','buyDate','typ','sortOrder'];
+    function compositeKey(r){
+      if(!r) return '';
+      var c = String(r.code||'').trim();
+      if(c) return 'c:'+c;
+      var s = String(r.serial||'').trim().replace(/\s+/g,'').toLowerCase();
+      if(s) return 's:'+s;
+      return 't:'+[String(r.title||'').trim(),String(r.brand||'').trim(),String(r.holder||'').trim(),String(r.unit||'').trim()].join('|').toLowerCase();
+    }
+    var byComp = {};
+    rows.forEach(function(r,i){ var k=compositeKey(r); if(k) byComp[k]=i; });
     data.items.forEach(function(it){
       if(!it) return;
       var code = String(it.code||'').trim();
-      if(!code) return;
+      /* آیتم بدون کد را فقط اگر کلید ترکیبی جدید باشد و mode اجازه دهد اضافه می‌کنیم */
+      if(!code){
+        if(data.mode === 'update-only') return;
+        var ck = compositeKey(it);
+        if(!ck || ck==='t:|||') return;
+        if(byComp.hasOwnProperty(ck)){
+          var rr = rows[byComp[ck]];
+          fields.forEach(function(f){ if(it[f]!=null && it[f]!=='') rr[f]=it[f]; });
+          n++;
+        } else {
+          var row0 = {};
+          fields.forEach(function(f){ if(it[f]!=null) row0[f]=it[f]; });
+          row0.city = row0.city || 'شیراز';
+          rows.push(row0);
+          byComp[ck] = rows.length-1;
+          n++;
+        }
+        return;
+      }
       if(byCode.hasOwnProperty(code)){
         var r = rows[byCode[code]];
         fields.forEach(function(f){ if(it[f]!=null && it[f]!=='') r[f] = it[f]; });
@@ -28323,28 +28477,39 @@ html body.tab-bom #trkFilterZone.trk-filter-zone{
         for(var ri=0; ri<rows.length; ri++){
           if(rows[ri] && String(rows[ri].toolboxId||'')===String(it.toolboxId)){
             fields.forEach(function(f){ if(it[f]!=null && it[f]!=='') rows[ri][f]=it[f]; });
-            if(it.code){ rows[ri].code=it.code; rows[ri].asset=it.code; }
+            if(it.code){ rows[ri].code=it.code; rows[ri].asset=it.code; byCode[code]=ri; }
             n++; break;
           }
         }
-      } else if(it.title && rows.some(function(r){ return r && String(r.title||'').trim()===String(it.title||'').trim(); })){
-        for(var rj=0; rj<rows.length; rj++){
-          if(rows[rj] && String(rows[rj].title||'').trim()===String(it.title||'').trim()){
-            fields.forEach(function(f){ if(it[f]!=null && it[f]!=='') rows[rj][f]=it[f]; });
-            if(it.code){ rows[rj].code=it.code; rows[rj].asset=it.code; }
-            n++; break;
-          }
+      } else {
+        var ck2 = compositeKey(it);
+        if(ck2 && byComp.hasOwnProperty(ck2)){
+          var r2 = rows[byComp[ck2]];
+          fields.forEach(function(f){ if(it[f]!=null && it[f]!=='') r2[f]=it[f]; });
+          if(it.code){ r2.code=it.code; r2.asset=it.code; byCode[code]=byComp[ck2]; }
+          n++;
+        } else if(data.mode !== 'update-only'){
+          var row = {code:code, asset:code};
+          fields.forEach(function(f){ if(it[f]!=null) row[f]=it[f]; });
+          row.city = row.city || 'شیراز';
+          rows.push(row);
+          byCode[code] = rows.length-1;
+          if(ck2) byComp[ck2] = rows.length-1;
+          n++;
         }
-      } else if(data.mode !== 'update-only'){
-        var row = {code:code, asset:code};
-        fields.forEach(function(f){ if(it[f]!=null) row[f]=it[f]; });
-        row.city = row.city || 'شیراز';
-        rows.push(row);
-        byCode[code] = rows.length-1;
-        n++;
       }
     });
+    /* بعد از merge یک بار ضدتکرار سبک */
     if(n){
+      try{
+        var seenK = {};
+        for(var di=rows.length-1; di>=0; di--){
+          var kk = compositeKey(rows[di]);
+          if(!kk || kk==='t:|||') continue;
+          if(seenK[kk]){ rows.splice(di,1); }
+          else seenK[kk] = 1;
+        }
+      }catch(_d){}
       try{ localStorage.setItem(EQ_KEY, JSON.stringify(rows)); }catch(e){}
       try{ if(typeof window.rows!=='undefined') window.rows = rows; }catch(e){}
       try{ if(typeof window.__eqRender==='function') window.__eqRender(); }catch(e){}
@@ -33069,6 +33234,102 @@ body.tab-equip #equipPanel #eqTable td.eq-pass-cell .eq-pass-btn:not(.has-data){
 }
 /* آمار ارسال/امانی/آماده فقط با هاور روی ردیف محصول (title) — در نوار فیلتر مخفی */
 html body.tab-bom #trkListStats{display:none!important}
+</style>
+
+
+<style id="asa-trk-filter-hscroll-mobile-v1">
+/* موبایل تب محصولات: اسکرول افقی فیلتر + نمایش تحلیل + اسکرول نرم فهرست */
+@media (max-width: 768px){
+  body.tab-bom .trk-filter-zone,
+  body.tab-bom #trkFilterZone,
+  body.tab-bom #trkFilterZone.trk-filter-zone,
+  #trackingPanel .trk-filter-zone,
+  #trackingPanel #trkFilterZone{
+    overflow: visible !important;
+    max-width: 100vw !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* همیشه فیلترهای پیشرفته (از جمله تحلیل) روی موبایل دیده شوند */
+  body.tab-bom .trk-fbox-adv,
+  body.tab-bom .trk-fbox[data-box="analysis"],
+  body:not(.trk-show-adv) .trk-fbox-adv,
+  body:not(.trk-show-adv) .trk-fbox[data-box="analysis"]{
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  body.tab-bom .trk-filter-row,
+  body.tab-bom #trkFilterRow,
+  body.tab-bom .trk-filter-row.trk-scroll-fade,
+  #trackingPanel .trk-filter-row,
+  #trackingPanel #trkFilterRow{
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: scroll !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-x: contain !important;
+    touch-action: pan-x !important;
+    scroll-snap-type: none !important; /* جلوگیری از پرش پله‌ای */
+    scrollbar-width: thin !important;
+    padding: 6px 8px 12px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  body.tab-bom .trk-filter-row::-webkit-scrollbar,
+  body.tab-bom #trkFilterRow::-webkit-scrollbar{
+    height: 6px !important;
+    display: block !important;
+  }
+  body.tab-bom .trk-filter-row::-webkit-scrollbar-thumb{
+    background: #c4a882 !important;
+    border-radius: 4px !important;
+  }
+
+  body.tab-bom .trk-filter-row > .trk-fbox,
+  body.tab-bom #trkFilterRow > .trk-fbox{
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    width: auto !important;
+    min-width: max-content !important;
+    max-width: none !important;
+  }
+  body.tab-bom .trk-filter-row .trk-fbox-head{
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    white-space: nowrap !important;
+    scroll-snap-align: none !important;
+  }
+  body.tab-bom #trkListStats{ display: none !important; }
+
+  /* فهرست محصولات: اسکرول پیوسته نه پله‌ای */
+  body.tab-bom .trk-main-list,
+  body.tab-bom #trkMainList,
+  body.tab-bom .trk-body-layout{
+    scroll-snap-type: none !important;
+    scroll-behavior: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain !important;
+  }
+  body.tab-bom .trk-main-list .trk-cust-bar{
+    /* sticky بماند ولی بدون snap */
+    scroll-snap-align: none !important;
+  }
+  body.tab-bom .trk-cust-nav-list{
+    scroll-snap-type: none !important;
+  }
+}
 </style>
 
 </html>
