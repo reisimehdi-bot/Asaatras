@@ -1,9 +1,9 @@
 {
-  "version": "2026-12-10-type-en-labels",
-  "updatedAt": "1405/09/19",
+  "version": "2026-12-12-ui-sync-products",
+  "updatedAt": "1405/09/21",
   "mode": "patch",
   "totalItems": 382,
-  "note": "برگشت تعمیر/پشتیبانی از آمار فروش کسر نمی‌شود. originalSendDate + countsAsSale روی ۱۱ قلم پشتیبانی. | تاریخ‌ها یکدست YYYY/MM/DD؛ تاریخچه از قدیم به جدید؛ لینک عکس ۹تایی پالایشگاه۳ و مارون/۰۰۶۰.",
+  "note": "هماهنگ با UI تب محصولات: فیلتر تایپ فقط I/U و U/I در رابط؛ دکمه خدمات محصولات supportReceived/پشتیبانی را با تفکیک کارفرما نشان می‌دهد. برگشت تعمیر از آمار فروش کسر نمی‌شود. originalSendDate + countsAsSale.",
   "items": [
     {
       "serial": "RS-FL3100H-002-UI-0200",
@@ -31,7 +31,8 @@
       "initSerial": "RS-FL3100H-001-IU-0022",
       "initDate": "1403/09/08",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0249",
@@ -59,7 +60,8 @@
       "initSerial": "RS-FL3100H-001-IU-0052",
       "initDate": "1403/10/02",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0231",
@@ -82,7 +84,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0240",
@@ -105,7 +108,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0242",
@@ -128,7 +132,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0243",
@@ -151,7 +156,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0244",
@@ -174,7 +180,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0245",
@@ -197,7 +204,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0246",
@@ -220,7 +228,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0247",
@@ -243,7 +252,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0250",
@@ -266,7 +276,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0251",
@@ -289,7 +300,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0252",
@@ -312,7 +324,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0253",
@@ -335,7 +348,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0254",
@@ -358,7 +372,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0255",
@@ -381,7 +396,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-003-UI-0001",
@@ -404,7 +420,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-003-UI-0003",
@@ -427,7 +444,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-003-UI-0004",
@@ -450,7 +468,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-003-UI-0005",
@@ -473,7 +492,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-003-UI-0006",
@@ -496,7 +516,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-003-UI-0007",
@@ -519,7 +540,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-003-UI-0008",
@@ -542,7 +564,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-003-UI-0009",
@@ -565,7 +588,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-003-UI-0010",
@@ -588,7 +612,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-003-UI-0011",
@@ -611,7 +636,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-003-UI-0012",
@@ -634,7 +660,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-003-UI-0013",
@@ -657,7 +684,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-003-UI-0014",
@@ -680,7 +708,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-003-UI-0015",
@@ -703,7 +732,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-003-UI-0016",
@@ -726,7 +756,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-003-UI-0017",
@@ -749,7 +780,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-003-UI-0018",
@@ -772,7 +804,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-003-UI-0019",
@@ -795,7 +828,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-003-UI-0020",
@@ -818,7 +852,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-003-UI-0021",
@@ -841,7 +876,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-003-UI-0022",
@@ -864,7 +900,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-003-UI-0023",
@@ -887,7 +924,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-003-UI-0024",
@@ -910,7 +948,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-003-U-0001",
@@ -933,7 +972,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-003-U-0002",
@@ -956,7 +996,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-003-U-0003",
@@ -979,7 +1020,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "آسا اترس لیان — آماده ارسال",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-001-IU-0012",
@@ -1002,7 +1044,8 @@
       "initSerial": "RS-FL3100H-001-IU-0012",
       "initDate": "1403/07/26",
       "customer": "عسلویه — سفارش اول ۲۰۰ عددی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-001-IU-0015",
@@ -1025,7 +1068,8 @@
       "initSerial": "RS-FL3100H-001-IU-0015",
       "initDate": "1403/07/26",
       "customer": "عسلویه — سفارش اول ۲۰۰ عددی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-001-IU-0019",
@@ -1048,7 +1092,8 @@
       "initSerial": "RS-FL3100H-001-IU-0019",
       "initDate": "1403/07/26",
       "customer": "عسلویه — سفارش اول ۲۰۰ عددی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-001-IU-0021",
@@ -1071,7 +1116,8 @@
       "initSerial": "RS-FL3100H-001-IU-0021",
       "initDate": "1403/07/26",
       "customer": "عسلویه — سفارش اول ۲۰۰ عددی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-001-IU-0029",
@@ -1094,7 +1140,8 @@
       "initSerial": "RS-FL3100H-001-IU-0029",
       "initDate": "1403/07/26",
       "customer": "عسلویه — سفارش اول ۲۰۰ عددی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-001-IU-0045",
@@ -1117,7 +1164,8 @@
       "initSerial": "RS-FL3100H-001-IU-0045",
       "initDate": "1403/07/26",
       "customer": "عسلویه — سفارش اول ۲۰۰ عددی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-001-IU-0061",
@@ -1140,7 +1188,8 @@
       "initSerial": "RS-FL3100H-001-IU-0061",
       "initDate": "1403/10/08",
       "customer": "عسلویه — سفارش اول ۲۰۰ عددی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-001-IU-0064",
@@ -1163,7 +1212,8 @@
       "initSerial": "RS-FL3100H-001-IU-0064",
       "initDate": "1403/10/08",
       "customer": "عسلویه — سفارش اول ۲۰۰ عددی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-001-IU-0065",
@@ -1186,7 +1236,8 @@
       "initSerial": "RS-FL3100H-001-IU-0065",
       "initDate": "1403/10/08",
       "customer": "عسلویه — سفارش اول ۲۰۰ عددی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-001-IU-0066",
@@ -1209,7 +1260,8 @@
       "initSerial": "RS-FL3100H-001-IU-0066",
       "initDate": "1403/10/08",
       "customer": "عسلویه — سفارش اول ۲۰۰ عددی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-001-IU-0069",
@@ -1232,7 +1284,8 @@
       "initSerial": "RS-FL3100H-001-IU-0069",
       "initDate": "1403/10/08",
       "customer": "عسلویه — سفارش اول ۲۰۰ عددی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-001-IU-0071",
@@ -1255,7 +1308,8 @@
       "initSerial": "RS-FL3100H-001-IU-0071",
       "initDate": "1403/10/08",
       "customer": "عسلویه — سفارش اول ۲۰۰ عددی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-001-IU-0076",
@@ -1278,7 +1332,8 @@
       "initSerial": "RS-FL3100H-001-IU-0076",
       "initDate": "1403/10/08",
       "customer": "عسلویه — سفارش اول ۲۰۰ عددی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-001-IU-0104",
@@ -1301,7 +1356,8 @@
       "initSerial": "RS-FL3100H-001-IU-0104",
       "initDate": "1403/10/22",
       "customer": "عسلویه — سفارش اول ۲۰۰ عددی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-001-IU-0187",
@@ -1324,7 +1380,8 @@
       "initSerial": "RS-FL3100H-001-IU-0187",
       "initDate": "1404/03/04",
       "customer": "عسلویه — سفارش اول ۲۰۰ عددی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-001-IU-0188",
@@ -1347,7 +1404,8 @@
       "initSerial": "RS-FL3100H-001-IU-0188",
       "initDate": "1404/03/04",
       "customer": "عسلویه — سفارش اول ۲۰۰ عددی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-001-IU-0193",
@@ -1370,7 +1428,8 @@
       "initSerial": "RS-FL3100H-001-IU-0193",
       "initDate": "1404/03/04",
       "customer": "عسلویه — سفارش اول ۲۰۰ عددی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-001-IU-0194",
@@ -1393,7 +1452,8 @@
       "initSerial": "RS-FL3100H-001-IU-0194",
       "initDate": "1404/03/04",
       "customer": "عسلویه — سفارش اول ۲۰۰ عددی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-001-IU-0054",
@@ -1423,7 +1483,8 @@
       "packBatch": 13,
       "packLabel": "پک ۱۳تایی (۱۳ عدد)",
       "customer": "پالایشگاه 3",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0078",
@@ -1453,7 +1514,8 @@
       "packBatch": 13,
       "packLabel": "پک ۱۳تایی (۱۳ عدد)",
       "customer": "پالایشگاه 3",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0182",
@@ -1493,7 +1555,8 @@
       "packBatch": 13,
       "packLabel": "پک ۱۳تایی (۱۳ عدد)",
       "customer": "پالایشگاه 3",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0184",
@@ -1533,7 +1596,8 @@
       "packBatch": 13,
       "packLabel": "پک ۱۳تایی (۱۳ عدد)",
       "customer": "پالایشگاه 3",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0186",
@@ -1573,7 +1637,8 @@
       "packBatch": 13,
       "packLabel": "پک ۱۳تایی (۱۳ عدد)",
       "customer": "پالایشگاه 3",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0190",
@@ -1613,7 +1678,8 @@
       "packBatch": 13,
       "packLabel": "پک ۱۳تایی (۱۳ عدد)",
       "customer": "پالایشگاه 3",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0017",
@@ -1654,7 +1720,8 @@
       "originalSendDate": "1403/07/26",
       "countsAsSale": true,
       "sold": true,
-      "atCompanyForSupport": true
+      "atCompanyForSupport": true,
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0025",
@@ -1695,7 +1762,8 @@
       "originalSendDate": "1403/07/26",
       "countsAsSale": true,
       "sold": true,
-      "atCompanyForSupport": true
+      "atCompanyForSupport": true,
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0107",
@@ -1736,7 +1804,8 @@
       "originalSendDate": "1404/03/04",
       "countsAsSale": true,
       "sold": true,
-      "atCompanyForSupport": true
+      "atCompanyForSupport": true,
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0114",
@@ -1777,7 +1846,8 @@
       "originalSendDate": "1404/03/04",
       "countsAsSale": true,
       "sold": true,
-      "atCompanyForSupport": true
+      "atCompanyForSupport": true,
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0180",
@@ -1818,7 +1888,8 @@
       "originalSendDate": "1404/03/04",
       "countsAsSale": true,
       "sold": true,
-      "atCompanyForSupport": true
+      "atCompanyForSupport": true,
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0183",
@@ -1869,7 +1940,8 @@
       "originalSendDate": "1404/03/04",
       "countsAsSale": true,
       "sold": true,
-      "atCompanyForSupport": true
+      "atCompanyForSupport": true,
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0185",
@@ -1910,7 +1982,8 @@
       "originalSendDate": "1404/03/04",
       "countsAsSale": true,
       "sold": true,
-      "atCompanyForSupport": true
+      "atCompanyForSupport": true,
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0016",
@@ -1951,7 +2024,8 @@
       "originalSendDate": "1404/11/16",
       "countsAsSale": true,
       "sold": true,
-      "atCompanyForSupport": true
+      "atCompanyForSupport": true,
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0189",
@@ -1997,7 +2071,8 @@
       "originalSendDate": "1404/11/16",
       "countsAsSale": true,
       "sold": true,
-      "atCompanyForSupport": true
+      "atCompanyForSupport": true,
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0060",
@@ -2036,7 +2111,8 @@
       "originalSendDate": "1403/07/26",
       "countsAsSale": true,
       "sold": true,
-      "atCompanyForSupport": true
+      "atCompanyForSupport": true,
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0207",
@@ -2064,7 +2140,8 @@
       "initSerial": "RS-FL3100H-001-IU-0208",
       "initDate": "1404/03/04",
       "customer": "پالایشگاه 4",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0023",
@@ -2087,7 +2164,8 @@
       "initSerial": "RS-FL3100H-001-IU-0023",
       "initDate": "1404/09/11",
       "customer": "پالایشگاه 4",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0026",
@@ -2115,7 +2193,8 @@
       "initSerial": "RS-FL3100H-001-IU-0026",
       "initDate": "1404/09/12",
       "customer": "پالایشگاه 4",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0028",
@@ -2143,7 +2222,8 @@
       "initSerial": "RS-FL3100H-001-IU-0028",
       "initDate": "1404/09/13",
       "customer": "پالایشگاه 4",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0030",
@@ -2171,7 +2251,8 @@
       "initSerial": "RS-FL3100H-001-IU-0030",
       "initDate": "1404/09/14",
       "customer": "پالایشگاه 4",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0034",
@@ -2199,7 +2280,8 @@
       "initSerial": "RS-FL3100H-001-IU-0034",
       "initDate": "1404/09/15",
       "customer": "پالایشگاه 4",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0001",
@@ -2222,7 +2304,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0002",
@@ -2245,7 +2328,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0003",
@@ -2268,7 +2352,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0004",
@@ -2291,7 +2376,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0005",
@@ -2314,7 +2400,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0006",
@@ -2337,7 +2424,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0007",
@@ -2360,7 +2448,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0008",
@@ -2383,7 +2472,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0009",
@@ -2406,7 +2496,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0010",
@@ -2429,7 +2520,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0011",
@@ -2452,7 +2544,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0012",
@@ -2475,7 +2568,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0013",
@@ -2498,7 +2592,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0014",
@@ -2521,7 +2616,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0015",
@@ -2544,7 +2640,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0016",
@@ -2567,7 +2664,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0017",
@@ -2590,7 +2688,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0018",
@@ -2618,7 +2717,8 @@
       "initSerial": "RS-FL3100H-001-IU-0101",
       "initDate": "1404/09/17",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0019",
@@ -2646,7 +2746,8 @@
       "initSerial": "RS-FL3100H-001-IU-0055",
       "initDate": "1404/09/17",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0020",
@@ -2674,7 +2775,8 @@
       "initSerial": "RS-FL3100H-001-IU-0084",
       "initDate": "1404/09/17",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0022",
@@ -2702,7 +2804,8 @@
       "initSerial": "RS-FL3100H-001-IU-0073",
       "initDate": "1404/09/17",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0023",
@@ -2730,7 +2833,8 @@
       "initSerial": "RS-FL3100H-001-IU-0118",
       "initDate": "1404/09/17",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0024",
@@ -2758,7 +2862,8 @@
       "initSerial": "RS-FL3100H-001-IU-0099",
       "initDate": "1404/09/17",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0025",
@@ -2786,7 +2891,8 @@
       "initSerial": "RS-FL3100H-001-IU-0043",
       "initDate": "1404/09/17",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0026",
@@ -2814,7 +2920,8 @@
       "initSerial": "RS-FL3100H-001-IU-0050",
       "initDate": "1404/09/17",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0027",
@@ -2842,7 +2949,8 @@
       "initSerial": "RS-FL3100H-001-IU-0013",
       "initDate": "1404/09/17",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0028",
@@ -2870,7 +2978,8 @@
       "initSerial": "RS-FL3100H-001-IU-0049",
       "initDate": "1404/09/17",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0030",
@@ -2898,7 +3007,8 @@
       "initSerial": "RS-FL3100H-001-IU-0032",
       "initDate": "1404/09/17",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0031",
@@ -2926,7 +3036,8 @@
       "initSerial": "RS-FL3100H-001-IU-0097",
       "initDate": "1404/09/17",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0032",
@@ -2954,7 +3065,8 @@
       "initSerial": "RS-FL3100H-001-IU-0059",
       "initDate": "1404/09/17",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0033",
@@ -2982,7 +3094,8 @@
       "initSerial": "RS-FL3100H-001-IU-0027",
       "initDate": "1404/09/17",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0034",
@@ -3010,7 +3123,8 @@
       "initSerial": "RS-FL3100H-001-IU-0074",
       "initDate": "1404/09/17",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0035",
@@ -3038,7 +3152,8 @@
       "initSerial": "RS-FL3100H-001-IU-0119",
       "initDate": "1404/09/17",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0036",
@@ -3066,7 +3181,8 @@
       "initSerial": "RS-FL3100H-001-IU-0024",
       "initDate": "1404/09/17",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0037",
@@ -3089,7 +3205,8 @@
       "initSerial": "RS-FL3100H-001-IU-0057",
       "initDate": "1404/10/27",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0038",
@@ -3112,7 +3229,8 @@
       "initSerial": "RS-FL3100H-001-IU-0048",
       "initDate": "1404/10/27",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0039",
@@ -3135,7 +3253,8 @@
       "initSerial": "RS-FL3100H-001-IU-0082",
       "initDate": "1404/10/27",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0040",
@@ -3158,7 +3277,8 @@
       "initSerial": "RS-FL3100H-001-IU-0038",
       "initDate": "1404/10/27",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0041",
@@ -3181,7 +3301,8 @@
       "initSerial": "RS-FL3100H-001-IU-0141",
       "initDate": "1404/10/27",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0042",
@@ -3204,7 +3325,8 @@
       "initSerial": "RS-FL3100H-001-IU-0046",
       "initDate": "1404/10/27",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0043",
@@ -3227,7 +3349,8 @@
       "initSerial": "RS-FL3100H-001-IU-0105",
       "initDate": "1404/10/27",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0044",
@@ -3250,7 +3373,8 @@
       "initSerial": "RS-FL3100H-001-IU-0031",
       "initDate": "1404/10/27",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0045",
@@ -3273,7 +3397,8 @@
       "initSerial": "RS-FL3100H-001-IU-0062",
       "initDate": "1404/10/27",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0046",
@@ -3296,7 +3421,8 @@
       "initSerial": "RS-FL3100H-001-IU-0072",
       "initDate": "1404/10/27",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0047",
@@ -3319,7 +3445,8 @@
       "initSerial": "RS-FL3100H-001-IU-0177",
       "initDate": "1404/10/27",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0048",
@@ -3342,7 +3469,8 @@
       "initSerial": "RS-FL3100H-001-IU-0181",
       "initDate": "1404/10/27",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0049",
@@ -3365,7 +3493,8 @@
       "initSerial": "RS-FL3100H-001-IU-0087",
       "initDate": "1404/10/27",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0050",
@@ -3388,7 +3517,8 @@
       "initSerial": "RS-FL3100H-001-IU-0121",
       "initDate": "1404/10/27",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0051",
@@ -3411,7 +3541,8 @@
       "initSerial": "RS-FL3100H-001-IU-0036",
       "initDate": "1404/10/27",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0052",
@@ -3434,7 +3565,8 @@
       "initSerial": "RS-FL3100H-001-IU-0172",
       "initDate": "1404/10/27",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0053",
@@ -3457,7 +3589,8 @@
       "initSerial": "RS-FL3100H-001-IU-0011",
       "initDate": "1404/10/27",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0054",
@@ -3480,7 +3613,8 @@
       "initSerial": "RS-FL3100H-001-IU-0140",
       "initDate": "1404/10/27",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0055",
@@ -3503,7 +3637,8 @@
       "initSerial": "RS-FL3100H-001-IU-0134",
       "initDate": "1404/10/27",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0056",
@@ -3526,7 +3661,8 @@
       "initSerial": "RS-FL3100H-001-IU-0047",
       "initDate": "1404/10/27",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0057",
@@ -3549,7 +3685,8 @@
       "initSerial": "RS-FL3100H-001-IU-0067",
       "initDate": "1404/10/27",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0058",
@@ -3572,7 +3709,8 @@
       "initSerial": "RS-FL3100H-001-IU-0111",
       "initDate": "1404/10/27",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0059",
@@ -3595,7 +3733,8 @@
       "initSerial": "RS-FL3100H-001-IU-0110",
       "initDate": "1404/10/27",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0060",
@@ -3618,7 +3757,8 @@
       "initSerial": "RS-FL3100H-001-IU-0042",
       "initDate": "1404/10/27",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0069",
@@ -3641,7 +3781,8 @@
       "initSerial": "RS-FL3100H-001-IU-0149",
       "initDate": "1404/10/27",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0070",
@@ -3664,7 +3805,8 @@
       "initSerial": "RS-FL3100H-001-IU-0174",
       "initDate": "1404/10/27",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0018",
@@ -3687,7 +3829,8 @@
       "initSerial": "RS-FL3100H-001-IU-0018",
       "initDate": "1404/12/08",
       "customer": "پالایشگاه هشتم",
-      "requestNo": "034009"
+      "requestNo": "034009",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0021",
@@ -3710,7 +3853,8 @@
       "initSerial": "RS-FL3100H-001-IU-0098",
       "initDate": "1404/11/16",
       "customer": "پالایشگاه دهم",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0194",
@@ -3733,7 +3877,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایشگاه دهم",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-001-IU-0040",
@@ -3756,7 +3901,8 @@
       "initSerial": "RS-FL3100H-001-IU-0040",
       "initDate": "1404/09/11",
       "customer": "پالایشگاه 11",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0051",
@@ -3779,7 +3925,8 @@
       "initSerial": "RS-FL3100H-001-IU-0051",
       "initDate": "1404/09/11",
       "customer": "پالایشگاه 11",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0056",
@@ -3802,7 +3949,8 @@
       "initSerial": "RS-FL3100H-001-IU-0056",
       "initDate": "1404/09/11",
       "customer": "پالایشگاه 11",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0102",
@@ -3825,7 +3973,8 @@
       "initSerial": "RS-FL3100H-001-IU-0102",
       "initDate": "1404/09/11",
       "customer": "پالایشگاه 11",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0068",
@@ -3848,7 +3997,8 @@
       "initSerial": "RS-FL3100H-001-IU-0123",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0071",
@@ -3871,7 +4021,8 @@
       "initSerial": "RS-FL3100H-001-IU-0090",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0072",
@@ -3894,7 +4045,8 @@
       "initSerial": "RS-FL3100H-001-IU-0086",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0073",
@@ -3917,7 +4069,8 @@
       "initSerial": "RS-FL3100H-001-IU-0081",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0074",
@@ -3940,7 +4093,8 @@
       "initSerial": "RS-FL3100H-001-IU-0152",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0075",
@@ -3963,7 +4117,8 @@
       "initSerial": "RS-FL3100H-001-IU-0171",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0076",
@@ -3986,7 +4141,8 @@
       "initSerial": "RS-FL3100H-001-IU-0070",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0077",
@@ -4009,7 +4165,8 @@
       "initSerial": "RS-FL3100H-001-IU-0039",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0078",
@@ -4032,7 +4189,8 @@
       "initSerial": "RS-FL3100H-001-IU-0162",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0079",
@@ -4055,7 +4213,8 @@
       "initSerial": "RS-FL3100H-001-IU-0159",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0080",
@@ -4078,7 +4237,8 @@
       "initSerial": "RS-FL3100H-001-IU-0156",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0081",
@@ -4101,7 +4261,8 @@
       "initSerial": "RS-FL3100H-001-IU-0125",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0082",
@@ -4124,7 +4285,8 @@
       "initSerial": "RS-FL3100H-001-IU-0169",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0083",
@@ -4147,7 +4309,8 @@
       "initSerial": "RS-FL3100H-001-IU-0044",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0084",
@@ -4170,7 +4333,8 @@
       "initSerial": "RS-FL3100H-001-IU-0063",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0085",
@@ -4193,7 +4357,8 @@
       "initSerial": "RS-FL3100H-001-IU-0136",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0086",
@@ -4216,7 +4381,8 @@
       "initSerial": "RS-FL3100H-001-IU-0035",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0087",
@@ -4239,7 +4405,8 @@
       "initSerial": "RS-FL3100H-001-IU-0150",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0088",
@@ -4262,7 +4429,8 @@
       "initSerial": "RS-FL3100H-001-IU-0163",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0089",
@@ -4285,7 +4453,8 @@
       "initSerial": "RS-FL3100H-001-IU-0178",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0090",
@@ -4308,7 +4477,8 @@
       "initSerial": "RS-FL3100H-001-IU-0170",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0091",
@@ -4331,7 +4501,8 @@
       "initSerial": "RS-FL3100H-001-IU-0155",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0092",
@@ -4354,7 +4525,8 @@
       "initSerial": "RS-FL3100H-001-IU-0173",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0093",
@@ -4377,7 +4549,8 @@
       "initSerial": "RS-FL3100H-001-IU-0215",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0094",
@@ -4400,7 +4573,8 @@
       "initSerial": "RS-FL3100H-001-IU-0206",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0095",
@@ -4423,7 +4597,8 @@
       "initSerial": "RS-FL3100H-001-IU-0124",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0096",
@@ -4446,7 +4621,8 @@
       "initSerial": "RS-FL3100H-001-IU-0167",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0097",
@@ -4469,7 +4645,8 @@
       "initSerial": "RS-FL3100H-001-IU-0198",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0098",
@@ -4492,7 +4669,8 @@
       "initSerial": "RS-FL3100H-001-IU-0192",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0100",
@@ -4515,7 +4693,8 @@
       "initSerial": "RS-FL3100H-001-IU-0033",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0101",
@@ -4538,7 +4717,8 @@
       "initSerial": "RS-FL3100H-001-IU-0085",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0102",
@@ -4561,7 +4741,8 @@
       "initSerial": "RS-FL3100H-001-IU-0075",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0103",
@@ -4584,7 +4765,8 @@
       "initSerial": "RS-FL3100H-001-IU-0133",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0105",
@@ -4607,7 +4789,8 @@
       "initSerial": "RS-FL3100H-001-IU-0168",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0106",
@@ -4630,7 +4813,8 @@
       "initSerial": "RS-FL3100H-001-IU-0103",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0107",
@@ -4653,7 +4837,8 @@
       "initSerial": "RS-FL3100H-001-IU-0088",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0109",
@@ -4676,7 +4861,8 @@
       "initSerial": "RS-FL3100H-001-IU-0139",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0110",
@@ -4699,7 +4885,8 @@
       "initSerial": "RS-FL3100H-001-IU-0164",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0111",
@@ -4722,7 +4909,8 @@
       "initSerial": "RS-FL3100H-001-IU-0161",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0112",
@@ -4745,7 +4933,8 @@
       "initSerial": "RS-FL3100H-001-IU-0137",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0113",
@@ -4768,7 +4957,8 @@
       "initSerial": "RS-FL3100H-001-IU-0132",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0114",
@@ -4791,7 +4981,8 @@
       "initSerial": "RS-FL3100H-001-IU-0120",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0117",
@@ -4814,7 +5005,8 @@
       "initSerial": "RS-FL3100H-001-IU-0092",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0118",
@@ -4837,7 +5029,8 @@
       "initSerial": "RS-FL3100H-001-IU-0202",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0119",
@@ -4860,7 +5053,8 @@
       "initSerial": "RS-FL3100H-001-IU-0143",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0120",
@@ -4883,7 +5077,8 @@
       "initSerial": "RS-FL3100H-001-IU-0126",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0121",
@@ -4906,7 +5101,8 @@
       "initSerial": "RS-FL3100H-001-IU-0068",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0123",
@@ -4929,7 +5125,8 @@
       "initSerial": "RS-FL3100H-001-IU-0201",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0124",
@@ -4952,7 +5149,8 @@
       "initSerial": "RS-FL3100H-001-IU-0205",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0126",
@@ -4975,7 +5173,8 @@
       "initSerial": "RS-FL3100H-001-IU-0195",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0127",
@@ -4998,7 +5197,8 @@
       "initSerial": "RS-FL3100H-001-IU-0130",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0128",
@@ -5021,7 +5221,8 @@
       "initSerial": "RS-FL3100H-001-IU-0191",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0129",
@@ -5044,7 +5245,8 @@
       "initSerial": "RS-FL3100H-001-IU-0091",
       "initDate": "1404/11/16",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0130",
@@ -5072,7 +5274,8 @@
       "initSerial": "RS-FL3100H-001-IU-0113",
       "initDate": "1404/11/17",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0099",
@@ -5100,7 +5303,8 @@
       "initSerial": "RS-FL3100H-001-IU-0144",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0104",
@@ -5123,7 +5327,8 @@
       "initSerial": "RS-FL3100H-001-IU-0145",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0108",
@@ -5146,7 +5351,8 @@
       "initSerial": "RS-FL3100H-001-IU-0153",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0116",
@@ -5169,7 +5375,8 @@
       "initSerial": "RS-FL3100H-001-IU-0210",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0122",
@@ -5192,7 +5399,8 @@
       "initSerial": "RS-FL3100H-001-IU-0116",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0133",
@@ -5215,7 +5423,8 @@
       "initSerial": "RS-FL3100H-001-IU-0165",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0135",
@@ -5238,7 +5447,8 @@
       "initSerial": "RS-FL3100H-001-IU-0209",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0137",
@@ -5261,7 +5471,8 @@
       "initSerial": "RS-FL3100H-001-IU-0093",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0138",
@@ -5284,7 +5495,8 @@
       "initSerial": "RS-FL3100H-001-IU-0216",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0139",
@@ -5307,7 +5519,8 @@
       "initSerial": "RS-FL3100H-001-IU-0179",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0140",
@@ -5330,7 +5543,8 @@
       "initSerial": "RS-FL3100H-001-IU-0204",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0141",
@@ -5353,7 +5567,8 @@
       "initSerial": "RS-FL3100H-001-IU-0176",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0142",
@@ -5376,7 +5591,8 @@
       "initSerial": "RS-FL3100H-001-IU-0128",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0143",
@@ -5399,7 +5615,8 @@
       "initSerial": "RS-FL3100H-001-IU-0196",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0144",
@@ -5422,7 +5639,8 @@
       "initSerial": "RS-FL3100H-001-IU-0200",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0145",
@@ -5445,7 +5663,8 @@
       "initSerial": "RS-FL3100H-001-IU-0166",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0146",
@@ -5468,7 +5687,8 @@
       "initSerial": "RS-FL3100H-001-IU-0100",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0150",
@@ -5491,7 +5711,8 @@
       "initSerial": "RS-FL3100H-001-IU-0158",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0151",
@@ -5514,7 +5735,8 @@
       "initSerial": "RS-FL3100H-001-IU-0207",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0152",
@@ -5537,7 +5759,8 @@
       "initSerial": "RS-FL3100H-001-IU-0135",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0153",
@@ -5560,7 +5783,8 @@
       "initSerial": "RS-FL3100H-001-IU-0147",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0154",
@@ -5583,7 +5807,8 @@
       "initSerial": "RS-FL3100H-001-IU-0146",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0155",
@@ -5606,7 +5831,8 @@
       "initSerial": "RS-FL3100H-001-IU-0160",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0156",
@@ -5629,7 +5855,8 @@
       "initSerial": "RS-FL3100H-001-IU-0117",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0157",
@@ -5652,7 +5879,8 @@
       "initSerial": "RS-FL3100H-001-IU-0217",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0158",
@@ -5675,7 +5903,8 @@
       "initSerial": "RS-FL3100H-001-IU-0203",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0159",
@@ -5698,7 +5927,8 @@
       "initSerial": "RS-FL3100H-001-IU-0211",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0160",
@@ -5721,7 +5951,8 @@
       "initSerial": "RS-FL3100H-001-IU-0095",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0161",
@@ -5744,7 +5975,8 @@
       "initSerial": "RS-FL3100H-001-IU-0151",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0162",
@@ -5767,7 +5999,8 @@
       "initSerial": "RS-FL3100H-001-IU-0175",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0163",
@@ -5790,7 +6023,8 @@
       "initSerial": "RS-FL3100H-001-IU-0148",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0165",
@@ -5813,7 +6047,8 @@
       "initSerial": "RS-FL3100H-001-IU-0142",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0166",
@@ -5836,7 +6071,8 @@
       "initSerial": "RS-FL3100H-001-IU-0213",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0167",
@@ -5859,7 +6095,8 @@
       "initSerial": "RS-FL3100H-001-IU-0112",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0168",
@@ -5882,7 +6119,8 @@
       "initSerial": "RS-FL3100H-001-IU-0083",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0169",
@@ -5905,7 +6143,8 @@
       "initSerial": "RS-FL3100H-001-IU-0197",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0170",
@@ -5928,7 +6167,8 @@
       "initSerial": "RS-FL3100H-001-IU-0154",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0172",
@@ -5951,7 +6191,8 @@
       "initSerial": "RS-FL3100H-001-IU-0089",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0173",
@@ -5974,7 +6215,8 @@
       "initSerial": "RS-FL3100H-001-IU-0053",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0174",
@@ -5997,7 +6239,8 @@
       "initSerial": "RS-FL3100H-001-IU-0131",
       "initDate": "1404/12/08",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0115",
@@ -6020,7 +6263,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0125",
@@ -6043,7 +6287,8 @@
       "initSerial": "RS-FL3100H-001-IU-0094",
       "initDate": "1405/04/23",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0131",
@@ -6066,7 +6311,8 @@
       "initSerial": "RS-FL3100H-001-IU-0079",
       "initDate": "1405/04/23",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0132",
@@ -6089,7 +6335,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0134",
@@ -6112,7 +6359,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0136",
@@ -6135,7 +6383,8 @@
       "initSerial": "RS-FL3100H-001-IU-0058",
       "initDate": "1405/04/23",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0148",
@@ -6158,7 +6407,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0149",
@@ -6181,7 +6431,8 @@
       "initSerial": "RS-FL3100H-001-IU-0096",
       "initDate": "1405/04/23",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0164",
@@ -6204,7 +6455,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0175",
@@ -6227,7 +6479,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0176",
@@ -6250,7 +6503,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0177",
@@ -6273,7 +6527,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0178",
@@ -6296,7 +6551,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0179",
@@ -6319,7 +6575,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0180",
@@ -6342,7 +6599,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0181",
@@ -6365,7 +6623,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0182",
@@ -6388,7 +6647,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0183",
@@ -6411,7 +6671,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0184",
@@ -6434,7 +6695,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0185",
@@ -6457,7 +6719,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0186",
@@ -6480,7 +6743,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0187",
@@ -6503,7 +6767,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0188",
@@ -6526,7 +6791,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0189",
@@ -6549,7 +6815,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0190",
@@ -6572,7 +6839,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0192",
@@ -6595,7 +6863,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0193",
@@ -6618,7 +6887,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0195",
@@ -6641,7 +6911,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0197",
@@ -6664,7 +6935,8 @@
       "initSerial": "RS-FL3100H-001-IU-0199",
       "initDate": "1405/04/23",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0198",
@@ -6687,7 +6959,8 @@
       "initSerial": "RS-FL3100H-001-IU-0080",
       "initDate": "1405/04/23",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0208",
@@ -6710,7 +6983,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0147",
@@ -6733,7 +7007,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0171",
@@ -6761,7 +7036,8 @@
       "initSerial": "RS-FL3100H-001-IU-0157",
       "initDate": "1404/01/31",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0191",
@@ -6784,7 +7060,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0199",
@@ -6812,7 +7089,8 @@
       "initSerial": "RS-FL3100H-001-IU-0218",
       "initDate": "1404/04/07",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0209",
@@ -6835,7 +7113,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0210",
@@ -6858,7 +7137,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0211",
@@ -6881,7 +7161,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0212",
@@ -6904,7 +7185,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0213",
@@ -6927,7 +7209,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0214",
@@ -6950,7 +7233,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0215",
@@ -6973,7 +7257,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0216",
@@ -6996,7 +7281,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0217",
@@ -7019,7 +7305,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0218",
@@ -7042,7 +7329,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0219",
@@ -7065,7 +7353,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0220",
@@ -7088,7 +7377,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0221",
@@ -7111,7 +7401,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0222",
@@ -7134,7 +7425,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0223",
@@ -7157,7 +7449,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0224",
@@ -7180,7 +7473,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0225",
@@ -7203,7 +7497,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0226",
@@ -7226,7 +7521,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0227",
@@ -7249,7 +7545,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0228",
@@ -7272,7 +7569,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0229",
@@ -7295,7 +7593,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0230",
@@ -7318,7 +7617,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0232",
@@ -7341,7 +7641,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0233",
@@ -7364,7 +7665,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0234",
@@ -7387,7 +7689,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0235",
@@ -7410,7 +7713,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0236",
@@ -7433,7 +7737,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0241",
@@ -7456,7 +7761,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "انبارهای متمرکز پارس جنوبی",
-      "requestNo": "0240236"
+      "requestNo": "0240236",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-001-IU-0041",
@@ -7479,7 +7785,8 @@
       "initSerial": "RS-FL3100H-001-IU-0041",
       "initDate": "1403/02/10",
       "customer": "تهران اپیل",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "Rsfs100-0001",
@@ -7502,7 +7809,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "خودکفایی پارس جنوبی",
-      "requestNo": "pkg-05002"
+      "requestNo": "pkg-05002",
+      "supportReceived": true
     },
     {
       "serial": "Rsfs100-0002",
@@ -7525,7 +7833,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "خودکفایی پارس جنوبی",
-      "requestNo": "pkg-05002"
+      "requestNo": "pkg-05002",
+      "supportReceived": true
     },
     {
       "serial": "Rsfs100-0003",
@@ -7548,7 +7857,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "خودکفایی پارس جنوبی",
-      "requestNo": "pkg-05002"
+      "requestNo": "pkg-05002",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0067",
@@ -7576,7 +7886,8 @@
       "initSerial": "RS-FL3100H-001-IU-0138",
       "initDate": "1403/12/17",
       "customer": "دفتر تهران",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0029",
@@ -7599,7 +7910,8 @@
       "initSerial": "RS-FL3100H-001-IU-0109",
       "initDate": "1405/04/18",
       "customer": "دفتر کنگان",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-UI-002-0239",
@@ -7622,7 +7934,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "شرکت نسیم کارورزی ایرانیان",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-01",
@@ -7645,7 +7958,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-02",
@@ -7668,7 +7982,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-03",
@@ -7691,7 +8006,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-04",
@@ -7714,7 +8030,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-05",
@@ -7737,7 +8054,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-06",
@@ -7760,7 +8078,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-07",
@@ -7783,7 +8102,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-08",
@@ -7806,7 +8126,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-09",
@@ -7829,7 +8150,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-10",
@@ -7852,7 +8174,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-11",
@@ -7875,7 +8198,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-12",
@@ -7898,7 +8222,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-13",
@@ -7921,7 +8246,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-14",
@@ -7944,7 +8270,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-15",
@@ -7967,7 +8294,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-16",
@@ -7990,7 +8318,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-17",
@@ -8013,7 +8342,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-18",
@@ -8036,7 +8366,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-19",
@@ -8059,7 +8390,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-20",
@@ -8082,7 +8414,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-21",
@@ -8105,7 +8438,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-22",
@@ -8128,7 +8462,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-23",
@@ -8151,7 +8486,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-24",
@@ -8174,7 +8510,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-25",
@@ -8197,7 +8534,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-26",
@@ -8220,7 +8558,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-27",
@@ -8243,7 +8582,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-28",
@@ -8266,7 +8606,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-29",
@@ -8289,7 +8630,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-30",
@@ -8312,7 +8654,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-31",
@@ -8335,7 +8678,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-32",
@@ -8358,7 +8702,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-33",
@@ -8381,7 +8726,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-34",
@@ -8404,7 +8750,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-35",
@@ -8427,7 +8774,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-36",
@@ -8450,7 +8798,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-37",
@@ -8473,7 +8822,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-38",
@@ -8496,7 +8846,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-39",
@@ -8519,7 +8870,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "ASA ATRAS XF400-40",
@@ -8542,7 +8894,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "پالایش گاز پارسیان",
-      "requestNo": "0400012-S"
+      "requestNo": "0400012-S",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-UI-002-0237",
@@ -8565,7 +8918,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "صنعت گستر الوند راشین",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-UI-002-0238",
@@ -8588,7 +8942,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "صنعت گستر الوند راشین",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0061",
@@ -8616,7 +8971,8 @@
       "initSerial": "RS-FL3100H-001-IU-0037",
       "initDate": "1403/10/02",
       "customer": "فلیم تست",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-U-003-0004",
@@ -8639,7 +8995,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "مرکز انتقال نفت شهید چمران",
-      "requestNo": "1105001105002080"
+      "requestNo": "1105001105002080",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-U-003-0005",
@@ -8662,7 +9019,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "مرکز انتقال نفت شهید چمران",
-      "requestNo": "1105001105002080"
+      "requestNo": "1105001105002080",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0065",
@@ -8690,7 +9048,8 @@
       "initSerial": "RS-FL3100H-001-IU-0115",
       "initDate": "1403/12/08",
       "customer": "منطقه 10 انتقال گاز بوشهر",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-UI-002-0248",
@@ -8713,7 +9072,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "منطقه 5 عملیات انتقال فارس",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-001-IU-0214",
@@ -8736,7 +9096,8 @@
       "initSerial": "RS-FL3100H-001-IU-0214",
       "initDate": "1404/09/09",
       "customer": "منطقه8 انتقال گاز تبریز",
-      "requestNo": "0540660"
+      "requestNo": "0540660",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0219",
@@ -8759,7 +9120,8 @@
       "initSerial": "RS-FL3100H-001-IU-0219",
       "initDate": "1404/09/09",
       "customer": "منطقه8 انتقال گاز تبریز",
-      "requestNo": "0540660"
+      "requestNo": "0540660",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-001-U-0068",
@@ -8782,7 +9144,8 @@
       "initSerial": "RS-FL3100H-001-U-0068",
       "initDate": "1405/04/20",
       "customer": "منطقه8 انتقال گاز تبریز",
-      "requestNo": "0540660"
+      "requestNo": "0540660",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-001-IU-0220",
@@ -8826,7 +9189,8 @@
       "originalSendDate": "1403/12/17",
       "countsAsSale": true,
       "sold": true,
-      "atCompanyForSupport": true
+      "atCompanyForSupport": true,
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0062",
@@ -8849,7 +9213,8 @@
       "initSerial": "RS-FL3100H-001-IU-0129",
       "initDate": "1404/10/20",
       "customer": "نفت و گاز مارون",
-      "requestNo": "0400922"
+      "requestNo": "0400922",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0063",
@@ -8872,7 +9237,8 @@
       "initSerial": "RS-FL3100H-001-IU-0122",
       "initDate": "1404/10/20",
       "customer": "نفت و گاز مارون",
-      "requestNo": "0400922"
+      "requestNo": "0400922",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0064",
@@ -8895,7 +9261,8 @@
       "initSerial": "RS-FL3100H-001-IU-0108",
       "initDate": "1404/10/20",
       "customer": "نفت و گاز مارون",
-      "requestNo": "0400922"
+      "requestNo": "0400922",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0196",
@@ -8918,7 +9285,8 @@
       "initSerial": "RS-FL3100H-001-IU-0127",
       "initDate": "1404/12/19",
       "customer": "نفت و گاز مارون",
-      "requestNo": "0400922"
+      "requestNo": "0400922",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-002-UI-0201",
@@ -8941,7 +9309,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "نفت و گاز مارون",
-      "requestNo": "0400922"
+      "requestNo": "0400922",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0202",
@@ -8964,7 +9333,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "نفت و گاز مارون",
-      "requestNo": "0400922"
+      "requestNo": "0400922",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0203",
@@ -8987,7 +9357,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "نفت و گاز مارون",
-      "requestNo": "0400922"
+      "requestNo": "0400922",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0204",
@@ -9010,7 +9381,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "نفت و گاز مارون",
-      "requestNo": "0400922"
+      "requestNo": "0400922",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0205",
@@ -9033,7 +9405,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "نفت و گاز مارون",
-      "requestNo": "0400922"
+      "requestNo": "0400922",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0206",
@@ -9056,7 +9429,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "نفت و گاز مارون",
-      "requestNo": "0400922"
+      "requestNo": "0400922",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-UI-003-0001",
@@ -9079,7 +9453,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "نفت و گاز مارون",
-      "requestNo": "0400922"
+      "requestNo": "0400922",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-UI-003-0002",
@@ -9100,7 +9475,8 @@
         }
       ],
       "customer": "نفت و گاز مارون",
-      "requestNo": "0400922"
+      "requestNo": "0400922",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-UI-003-0003",
@@ -9123,7 +9499,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "نفت و گاز مارون",
-      "requestNo": "0400922"
+      "requestNo": "0400922",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-UI-003-0004",
@@ -9146,7 +9523,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "نفت و گاز مارون",
-      "requestNo": "0400922"
+      "requestNo": "0400922",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-UI-003-0005",
@@ -9169,7 +9547,8 @@
       "initSerial": "",
       "initDate": "",
       "customer": "نفت و گاز مارون",
-      "requestNo": "0400922"
+      "requestNo": "0400922",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-002-UI-0066",
@@ -9192,7 +9571,8 @@
       "initSerial": "RS-FL3100H-001-IU-0077",
       "initDate": "1405/04/18",
       "customer": "پترو پالایش کنگان",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": true
     },
     {
       "serial": "RS-FL3100H-001-IU-0106",
@@ -9215,7 +9595,8 @@
       "initSerial": "RS-FL3100H-001-IU-0106",
       "initDate": "1403/12/17",
       "customer": "پتروشیمی بندرامام",
-      "requestNo": "ندارد"
+      "requestNo": "ندارد",
+      "supportReceived": false
     },
     {
       "serial": "RS-FL3100H-UI-003-0002",
@@ -9238,7 +9619,9 @@
       "initSerial": "",
       "initDate": "",
       "requestNo": "282811",
-      "customer": "پالایشگاه 7"
+      "customer": "پالایشگاه 7",
+      "supportReceived": false
     }
-  ]
+  ],
+  "supportCount": 189
 }

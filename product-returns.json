@@ -1,8 +1,8 @@
 {
-  "version": "2026-12-08-0220-timeline",
-  "updatedAt": "1405/09/17",
+  "version": "2026-12-12-ui-sync-products",
+  "updatedAt": "1405/09/21",
   "mode": "returns-entry",
-  "note_fa": "ورود برای تعمیر/پشتیبانی — از آمار فروش/ارسال کسر نمی‌شود. فروش با originalSendDate حفظ می‌شود.",
+  "note_fa": "ورود برای تعمیر/پشتیبانی — از آمار فروش/ارسال کسر نمی‌شود. در UI دکمه «خدمات» این ردیف‌ها را با تفکیک کارفرما نشان می‌دهد. فروش با originalSendDate و countsAsSale حفظ می‌شود.",
   "totalItems": 11,
   "items": [
     {
@@ -23,7 +23,8 @@
       "countsAsOutboundSend": false,
       "countsAsSale": true,
       "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است",
-      "originalCustomer": "پالایشگاه 3"
+      "originalCustomer": "پالایشگاه 3",
+      "supportReceived": true
     },
     {
       "id": "RET-FL3100H-001-IU-0025",
@@ -43,7 +44,8 @@
       "countsAsOutboundSend": false,
       "countsAsSale": true,
       "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است",
-      "originalCustomer": "پالایشگاه 3"
+      "originalCustomer": "پالایشگاه 3",
+      "supportReceived": true
     },
     {
       "id": "RET-FL3100H-001-IU-0107",
@@ -63,7 +65,8 @@
       "countsAsOutboundSend": false,
       "countsAsSale": true,
       "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است",
-      "originalCustomer": "پالایشگاه 3"
+      "originalCustomer": "پالایشگاه 3",
+      "supportReceived": true
     },
     {
       "id": "RET-FL3100H-001-IU-0114",
@@ -83,7 +86,8 @@
       "countsAsOutboundSend": false,
       "countsAsSale": true,
       "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است",
-      "originalCustomer": "پالایشگاه 3"
+      "originalCustomer": "پالایشگاه 3",
+      "supportReceived": true
     },
     {
       "id": "RET-FL3100H-001-IU-0180",
@@ -103,7 +107,8 @@
       "countsAsOutboundSend": false,
       "countsAsSale": true,
       "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است",
-      "originalCustomer": "پالایشگاه 3"
+      "originalCustomer": "پالایشگاه 3",
+      "supportReceived": true
     },
     {
       "id": "RET-FL3100H-001-IU-0183",
@@ -123,7 +128,8 @@
       "countsAsOutboundSend": false,
       "countsAsSale": true,
       "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است",
-      "originalCustomer": "پالایشگاه 3"
+      "originalCustomer": "پالایشگاه 3",
+      "supportReceived": true
     },
     {
       "id": "RET-FL3100H-001-IU-0185",
@@ -143,7 +149,8 @@
       "countsAsOutboundSend": false,
       "countsAsSale": true,
       "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است",
-      "originalCustomer": "پالایشگاه 3"
+      "originalCustomer": "پالایشگاه 3",
+      "supportReceived": true
     },
     {
       "id": "RET-FL3100H-001-IU-0016",
@@ -163,7 +170,8 @@
       "countsAsOutboundSend": false,
       "countsAsSale": true,
       "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است",
-      "originalCustomer": "پالایشگاه 3"
+      "originalCustomer": "پالایشگاه 3",
+      "supportReceived": true
     },
     {
       "id": "RET-FL3100H-001-IU-0189",
@@ -183,7 +191,8 @@
       "countsAsOutboundSend": false,
       "countsAsSale": true,
       "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است",
-      "originalCustomer": "پالایشگاه 3"
+      "originalCustomer": "پالایشگاه 3",
+      "supportReceived": true
     },
     {
       "id": "RET-FL3100H-001-IU-0060",
@@ -203,7 +212,8 @@
       "countsAsOutboundSend": false,
       "countsAsSale": true,
       "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است",
-      "originalCustomer": "پالایشگاه 11"
+      "originalCustomer": "پالایشگاه 11",
+      "supportReceived": true
     },
     {
       "id": "RET-FL3100H-001-IU-0220",
@@ -245,7 +255,8 @@
           "desc": "دوباره از پالایشگاه مارون وارد شرکت شد جهت تعمیر و به‌روزرسانی"
         }
       ],
-      "originalCustomer": "پالایشگاه مارون"
+      "originalCustomer": "پالایشگاه مارون",
+      "supportReceived": true
     }
   ]
 }

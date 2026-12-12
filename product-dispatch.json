@@ -1,9 +1,9 @@
 {
-  "version": "2026-12-06-gen1",
-  "updatedAt": "1405/09/15",
+  "version": "2026-12-12-ui-sync-products",
+  "updatedAt": "1405/09/21",
   "mode": "patch",
   "repo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/product-dispatch.json",
-  "note_fa": "ارسال محصول — تب محصولات — افزودن ردیف جدید مجاز (mode=patch). serial باید با products.json هم‌خوان باشد",
+  "note_fa": "ارسال محصول — تب محصولات. فیلترهای آماده/امانی در ردیف فیلتر حذف شده و در کارفرما هستند. serial باید با products هم‌خوان باشد (mode=patch).",
   "totalItems": 10,
   "items": [
     {

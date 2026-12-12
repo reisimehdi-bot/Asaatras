@@ -1,9 +1,9 @@
 {
-  "version": "2026-12-06-gen1",
-  "updatedAt": "1405/09/15",
+  "version": "2026-12-12-ui-sync-products",
+  "updatedAt": "1405/09/21",
   "mode": "patch",
   "repo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/consignment-sends.json",
-  "note_fa": "ارسال امانی — تب محصولات — افزودن ردیف جدید مجاز (mode=patch). برگشت امانی هم با status=برگشت شد ثبت می‌شود",
+  "note_fa": "ارسال امانی — فقط از شاخه کارفرما در UI فیلتر می‌شود (دکمه جدا در ردیف فیلتر حذف شد). افزودن ردیف جدید مجاز (mode=patch).",
   "totalItems": 8,
   "items": [
     {

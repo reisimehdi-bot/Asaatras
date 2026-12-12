@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-08-0220-timeline",
-  "updatedAt": "1405/09/17",
-  "note": "شناسنامه محصولات — bySerial[سریال]",
+  "version": "2026-12-12-ui-sync-products",
+  "updatedAt": "1405/09/21",
+  "note": "شناسنامه محصولات — bySerial[سریال] — هماهنگ با UI؛ سلول دارای داده با ظاهر متمایز",
   "bySerial": {
     "RS-FL3100H-001-IU-0220": {
       "serial": "RS-FL3100H-001-IU-0220",

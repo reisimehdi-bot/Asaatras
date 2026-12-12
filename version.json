@@ -1,7 +1,7 @@
 {
-  "version": "2026.12.10.v14-syncfix",
-  "updatedAt": "1405/09/19",
-  "note": "v14: duplicate serial fixed (0002-B→0006), consignment qty synced to products, dispatch customer synced, branches/sub-branches completed (groups/customers/typs), warehouse search synonyms+keyboard in index.html",
+  "version": "2026.12.12.v15-ui-products",
+  "updatedAt": "1405/09/21",
+  "note": "v15: sync with index UI — products filter row (ready/amani removed), date label تاریخ ارسالها, type filter I/U+U/I only, خدمات button filters supportReceived by customer, passport has-data style, products.supportReceived flags, headers labels",
   "counts": {
     "inventory": 693,
     "equipment": 331,
@@ -21,7 +21,7 @@
       "cdn.jsdelivr.net/gh",
       "raw.githack.com"
     ],
-    "loader": "bootstrap-v13 + unified-repair-fix-v1",
+    "loader": "bootstrap-v13 + ui-sync-v15",
     "singleFile": true,
     "offline": true,
     "onlineUpdate": true,
@@ -29,5 +29,15 @@
     "timeoutMs": 38000,
     "pollMs": 40000
   },
-  "equipmentPatch": "chapoi-status+sn-strip+headers-status"
+  "equipmentPatch": "chapoi-status+sn-strip+headers-status",
+  "uiSync": {
+    "productsFilterRow": "no-ready-amani-buttons",
+    "dateFilterLabel": "تاریخ ارسالها",
+    "typeFilterOptions": [
+      "I/U",
+      "U/I"
+    ],
+    "svcButton": "خدمات → supportReceived by customer",
+    "passportHasData": "distinct-cell-no-takmil-word"
+  }
 }

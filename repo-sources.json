@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-10-v12-strong",
-  "updatedAt": "1404/09/17",
-  "note_fa": "⭐ ریپوی اصلی: reisimehdi-bot/Asaatras | شاخه: main | لودر فوق‌قوی v12 با آینه jsDelivr + race موازی برای فایل‌های بزرگ",
+  "version": "2026-12-12-ui-sync-products",
+  "updatedAt": "1405/09/21",
+  "note_fa": "⭐ ریپوی اصلی: reisimehdi-bot/Asaatras | شاخه: main | هماهنگ با UI v15 تب محصولات (خدمات/تایپ/تاریخ ارسالها).",
   "how_to_fa": [
     "اگر آدرس گیت‌هاب عوض شد: فقط repos را عوض کنید.",
     "اگر اسم فایل JSON عوض شد: فقط در files همان ردیف را عوض کنید.",
