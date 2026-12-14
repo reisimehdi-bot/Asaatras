@@ -1,43 +1,5 @@
 {
-  "version": "2026.12.12.v15-ui-products",
-  "updatedAt": "1405/09/21",
-  "note": "v15: sync with index UI — products filter row (ready/amani removed), date label تاریخ ارسالها, type filter I/U+U/I only, خدمات button filters supportReceived by customer, passport has-data style, products.supportReceived flags, headers labels | v15-fix: equipment anti-dupe v28 + ASA_forceResetEquipment()",
-  "counts": {
-    "inventory": 693,
-    "equipment": 331,
-    "products": 382,
-    "branchTransfers": 10,
-    "consignmentSends": 8,
-    "productDispatch": 10,
-    "equipmentTransfers": 10,
-    "productReturns": 11
-  },
-  "config": {
-    "primaryRepo": "https://github.com/reisimehdi-bot/Asaatras",
-    "branch": "main",
-    "raw": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/",
-    "mirrors": [
-      "raw.githubusercontent",
-      "cdn.jsdelivr.net/gh",
-      "raw.githack.com"
-    ],
-    "loader": "bootstrap-v13 + ui-sync-v15",
-    "singleFile": true,
-    "offline": true,
-    "onlineUpdate": true,
-    "maxRetry": 14,
-    "timeoutMs": 38000,
-    "pollMs": 40000
-  },
-  "equipmentPatch": "chapoi-status+sn-strip+headers-status",
-  "uiSync": {
-    "productsFilterRow": "no-ready-amani-buttons",
-    "dateFilterLabel": "تاریخ ارسالها",
-    "typeFilterOptions": [
-      "I/U",
-      "U/I"
-    ],
-    "svcButton": "خدمات → supportReceived by customer",
-    "passportHasData": "distinct-cell-no-takmil-word"
-  }
+  "version": "2026-12-14-full-update",
+  "updatedAt": "1405/09/23",
+  "note": "عکس انبار/هزینه جابجا شد؛ ستون عکس تجهیزات؛ عودت دکتر رییسی؛ منیجر به‌روز"
 }

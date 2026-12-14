@@ -1,0 +1,44 @@
+{
+  "version": "2026-12-14-eq-photo",
+  "updatedAt": "1405/09/23",
+  "note_fa": "ستون عکس تب تجهیزات — byCode یا bySerial. لینک کامل GitHub raw.",
+  "defaultPhoto": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/DR-RAEIS2.jpg",
+  "byCode": {
+    "03200312": {
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/DR-RAEIS2.jpg",
+      "title": "FLAME DETECTOR",
+      "serial": "519306"
+    },
+    "03200313": {
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/DR-RAEIS2.jpg",
+      "title": "FLAME DETECTOR",
+      "serial": "84528"
+    },
+    "03200314": {
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/DR-RAEIS2.jpg",
+      "title": "BGD IR RECEIVER ir5000",
+      "serial": "10314-06"
+    },
+    "03200315": {
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/DR-RAEIS2.jpg",
+      "title": "BGD IR SOURCE ir5000",
+      "serial": "10313-06"
+    },
+    "03200316": {
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/DR-RAEIS2.jpg",
+      "title": "BGD Bracket",
+      "serial": ""
+    },
+    "03200317": {
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/DR-RAEIS2.jpg",
+      "title": "TORQUE METER",
+      "serial": ""
+    }
+  },
+  "groupPhoto": {
+    "id": "DR-RAEIS2",
+    "path": "images/equipment/DR-RAEIS2.jpg",
+    "url": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/DR-RAEIS2.jpg",
+    "label_fa": "عکس گروهی عودت تجهیزات از دکتر رییسی — فرم ۳۲"
+  }
+}
