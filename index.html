@@ -1270,6 +1270,21 @@ body.catalog-mode td.col-spec .cell-box.spec-box{width:400px!important;min-width
 .table-wrap{overflow-x:auto;max-width:100%;}
 .table-scroll{overflow-x:auto !important;-webkit-overflow-scrolling:touch;}
 table{width:max-content !important;min-width:100%;}
+/* رندر بلندِ انبار: فقط ردیف‌های نزدیکviewport کشیده شوند */
+#tableBody tr{content-visibility:auto;contain-intrinsic-size:auto 34px;}
+/* اولویت: لپ‌تاپ ویندوز (۱۳۶۶–۱۹۲۰) ستون عریض مشخصات؛ فقط تبلت/پنجرهٔ باریک جمع می‌شود */
+@media (max-width:1100px){
+  .spec-box{min-width:200px!important;max-width:260px!important;width:240px!important;}
+  th.th-spec,td.col-spec,
+  body.catalog-mode th.th-spec,body.catalog-mode td.col-spec{min-width:220px!important;width:240px!important;max-width:260px!important;}
+  body.catalog-mode td.col-spec .cell-box.spec-box{width:230px!important;min-width:200px!important;max-width:250px!important;}
+}
+@media (max-width:768px){
+  .spec-box{min-width:140px!important;max-width:180px!important;width:160px!important;}
+  th.th-spec,td.col-spec,
+  body.catalog-mode th.th-spec,body.catalog-mode td.col-spec{min-width:150px!important;width:160px!important;max-width:180px!important;}
+  body.catalog-mode td.col-spec .cell-box.spec-box{width:150px!important;min-width:140px!important;max-width:170px!important;}
+}
 
 /* ASA_BOM_LAYERS_V9 */
 .tree-bom-layers{display:none;grid-template-columns:1fr !important;gap:6px;padding:8px 2px 10px;margin:0;width:100%;box-sizing:border-box;}
@@ -11682,15 +11697,14 @@ function formatBomDesc(it){
 
 function renderTable(items,searchActive){
   if(!items.length){tbody.innerHTML='<tr><td colspan="24" style="text-align:center;padding:40px;color:var(--text-soft)">موردی یافت نشد</td></tr>';updateSelectionInfo();return;}
-  const frag=document.createDocumentFragment();
-  items.forEach((it,idx)=>{
-    const tr=document.createElement('tr');tr.dataset.code=it.code;
-    if(selectedCodes.has(it.code))tr.classList.add('selected');
-    if(searchActive)tr.classList.add('search-hit');
+  const parts=new Array(items.length);
+  for(let idx=0;idx<items.length;idx++){
+    const it=items[idx];
+    const sel=selectedCodes.has(it.code);
     const isMat = it.material && (it.material.includes('فلیم') || it.material.includes('تورچ'));
     let stockCls = Number(it.stock)===0 ? 'stock-box zero' : 'stock-box';
     if(isMat) stockCls += ' material-stock';
-    const checked=selectedCodes.has(it.code)?'checked':'';
+    const checked=sel?'checked':'';
     const commercial = (it.commercial && String(it.commercial).trim()) ? String(it.commercial).trim() : extractCommercial(it);
     const maker = (it.maker && String(it.maker).trim()) ? String(it.maker).trim() : extractMaker(it);
     const unitStr = (it.unit && String(it.unit).trim()) ? String(it.unit).trim() : '—';
@@ -11703,7 +11717,8 @@ function renderTable(items,searchActive){
     const posStr = formatBomPosition(it);
     const desigStr = (it.designator && String(it.designator).trim()) ? String(it.designator).trim() : '—';
     const torchQtyStr = (it.torchQty != null && it.torchQty !== '') ? formatNum(it.torchQty) : '—';
-    tr.innerHTML=`
+    const cls=(sel?'selected':'')+(searchActive?' search-hit':'');
+    parts[idx]=`<tr data-code="${escapeHtml(it.code)}" class="${cls}">
     <td class="col-rownum"><span class="row-num">${catalogRowNum(it.code)}</span></td>
     <td class="col-check"><input type="checkbox" class="row-check" data-code="${escapeHtml(it.code)}" ${checked}></td>
     <td class="col-title"><div class="cell-box title-box" title="${escapeHtml(it.title)}">${escapeHtml(it.title)}</div></td>
@@ -11727,10 +11742,9 @@ function renderTable(items,searchActive){
     <td class="col-pos cat-only"><div class="cell-box line-box">${escapeHtml(posStr)}</div></td>
     <td class="col-desig cat-only"><div class="cell-box line-box">${escapeHtml(desigStr)}</div></td>
     <td class="col-torch cat-only"><div class="cell-box line-box">${escapeHtml(torchStr)}</div></td>
-    <td class="col-torchqty cat-only"><div class="cell-box line-box">${torchQtyStr}</div></td>`;
-    frag.appendChild(tr);
-  });
-  tbody.innerHTML='';tbody.appendChild(frag);
+    <td class="col-torchqty cat-only"><div class="cell-box line-box">${torchQtyStr}</div></td></tr>`;
+  }
+  tbody.innerHTML=parts.join('');
   updateSelectionInfo();
 }
 function buildDetailRow(item){
@@ -20013,7 +20027,7 @@ function renderTracking(){
   }
 
   /* حالت تعداد آخرین ارسال: فقط N کارفرمای تازه‌تر از نظر تاریخ (شامل صدرِ امانی خروجی) */
-  if(typeof trkShowRecent !== 'undefined' && trkShowRecent && trkRecentMode === 'count'){
+  if(typeof trkShowRecent !== 'undefined' && trkShowRecent && trkRecentMode === 'count' && !_trkSearchingNow){
     const n = Math.max(1, trkRecentCount|0);
     const byDate = (TRACKING_CUSTOMERS||[]).filter(function(c){
       if(!c || !(c.products||[]).length) return false;
@@ -20048,7 +20062,7 @@ function renderTracking(){
     }
   }
 
-  if(trkShowFullList || selectedNav.size === 0){
+  if(trkShowFullList || selectedNav.size === 0 || _trkSearchingNow){
     const significant = new Set(trkSignificantCustomers().map(c => c.name));
     const topLatestName = (typeof getTopLatestOutboundCustomerName === 'function') ? getTopLatestOutboundCustomerName() : '';
     const searching = !!((typeof getTrkSearchQ === 'function' ? getTrkSearchQ() : String((typeof trkSearchQ !== 'undefined' ? trkSearchQ : '')||'')).trim());
@@ -20056,8 +20070,8 @@ function renderTracking(){
       const cust = (typeof findCustForProduct==='function' ? findCustForProduct(p) : (TRACKING_CUSTOMERS.find(c => (c.products||[]).some(pp => pp.serial===p.serial)) || {name:p.customer}));
       const cName = cust.name || p.customer || '';
       const isTop = !searching && topLatestName && (cName === topLatestName || p.customer === topLatestName);
-      if(!isTop && !significant.has(cust.name) && !significant.has(p.customer)) return false;
-      if(selectedNav.size > 0 && !selectedNav.has(cust.name) && !selectedNav.has(p.customer)) return false;
+      if(!isTop && !searching && !significant.has(cust.name) && !significant.has(p.customer)) return false;
+      if(!searching && selectedNav.size > 0 && !selectedNav.has(cust.name) && !selectedNav.has(p.customer)) return false;
       if(!isTop && typeof productPassesReadyFilter === 'function' && !productPassesReadyFilter(p, cName)) return false;
       if(typeof productVisibleInCurrentMode === 'function' && !productVisibleInCurrentMode(p, cName)) return false;
       return productMatchesMulti(p, cust) && productMatchesSearch(p, cust) && productMatchesColFilters(p, cust)
@@ -20140,9 +20154,9 @@ function renderTracking(){
       }
     })();
 
-    /* حالت تعداد: فقط N کارفرمای آخر بر اساس تاریخ ارسال */
+    /* حالت تعداد: فقط N کارفرمای آخر — هنگام جستجو برش نزن تا همه شاخه‌ها دیده شوند */
     let groupsOut = groups;
-    if(trkShowRecent && trkRecentMode === 'count'){
+    if(trkShowRecent && trkRecentMode === 'count' && !searching){
       groupsOut = groups.slice(0, Math.max(1, trkRecentCount|0));
     }
 
