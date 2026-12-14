@@ -1,44 +1,51 @@
 {
-  "version": "2026-12-14-eq-photo",
+  "version": "2026-12-14-photo-by-link",
   "updatedAt": "1405/09/23",
-  "note_fa": "ستون عکس تب تجهیزات — byCode یا bySerial. لینک کامل GitHub raw.",
+  "note_fa": "فقط url یا path را عوض کنید. path نسبت به ریشهٔ ریپو است و به raw گیت‌هاب تبدیل می‌شود. byCode[کد اموال] اولویت دارد.",
+  "how_to_fa": [
+    "۱) عکس را در گیت‌هاب بگذارید: مثلاً images/equipment/NAME.jpg",
+    "۲) اینجا برای کد اموال، فیلد photo یا path را پر کنید",
+    "۳) فایل equipment-photos.json را در ریپو commit کنید",
+    "۴) در سایت اصلی بعد از همگام‌سازی، عکس ستون تجهیزات دیده می‌شود"
+  ],
+  "baseRaw": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/",
   "defaultPhoto": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/DR-RAEIS2.jpg",
   "byCode": {
     "03200312": {
+      "path": "images/equipment/DR-RAEIS2.jpg",
       "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/DR-RAEIS2.jpg",
       "title": "FLAME DETECTOR",
       "serial": "519306"
     },
     "03200313": {
+      "path": "images/equipment/DR-RAEIS2.jpg",
       "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/DR-RAEIS2.jpg",
       "title": "FLAME DETECTOR",
       "serial": "84528"
     },
     "03200314": {
+      "path": "images/equipment/DR-RAEIS2.jpg",
       "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/DR-RAEIS2.jpg",
       "title": "BGD IR RECEIVER ir5000",
       "serial": "10314-06"
     },
     "03200315": {
+      "path": "images/equipment/DR-RAEIS2.jpg",
       "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/DR-RAEIS2.jpg",
       "title": "BGD IR SOURCE ir5000",
       "serial": "10313-06"
     },
     "03200316": {
+      "path": "images/equipment/DR-RAEIS2.jpg",
       "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/DR-RAEIS2.jpg",
       "title": "BGD Bracket",
       "serial": ""
     },
     "03200317": {
+      "path": "images/equipment/DR-RAEIS2.jpg",
       "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/DR-RAEIS2.jpg",
       "title": "TORQUE METER",
       "serial": ""
     }
-  },
-  "groupPhoto": {
-    "id": "DR-RAEIS2",
-    "path": "images/equipment/DR-RAEIS2.jpg",
-    "url": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/DR-RAEIS2.jpg",
-    "label_fa": "عکس گروهی عودت تجهیزات از دکتر رییسی — فرم ۳۲"
   }
 }

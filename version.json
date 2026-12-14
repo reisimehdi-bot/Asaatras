@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-14-full-update",
+  "version": "2026-12-14-eq-photos-json",
   "updatedAt": "1405/09/23",
-  "note": "عکس انبار/هزینه جابجا شد؛ ستون عکس تجهیزات؛ عودت دکتر رییسی؛ منیجر به‌روز"
+  "note": "equipment-photos.json loader + cost left 400px"
 }
