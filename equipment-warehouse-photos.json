@@ -1,0 +1,3071 @@
+{
+  "version": "2026-12-14-eq-warehouse-photos",
+  "updatedAt": "1405/09/23",
+  "note_fa": "فایل مستقل عکس انبار تجهیزات — کلید: کد اموال. نام فایل عکس = کد.jpg | برای استفاده در کیت‌ها و فایل اصلی (index) کافی است همین JSON را در ریپو بگذارید.",
+  "how_to_fa": [
+    "۱) عکس را با نام دقیق کد ذخیره کنید (مثال: 03800701.jpg)",
+    "۲) در پوشه images/equipment/ روی گیت‌هاب آپلود کنید",
+    "۳) نیازی به تغییر path/photo نیست مگر فرمت یا نام فرق کند",
+    "۴) از تب «عکس انبار تجهیزات» در منیجر می‌توانید ویرایش و JSON خروجی بگیرید"
+  ],
+  "baseRaw": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/",
+  "imageFolder": "images/equipment/",
+  "namingRule": "{code}.jpg",
+  "defaultPhoto": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/DR-RAEIS2.jpg",
+  "total": 337,
+  "byCode": {
+    "03800701": {
+      "code": "03800701",
+      "path": "images/equipment/03800701.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03800701.jpg",
+      "title": "میز صبحانه",
+      "serial": "",
+      "unit": "آشپزخانه",
+      "city": "شیراز"
+    },
+    "03800721": {
+      "code": "03800721",
+      "path": "images/equipment/03800721.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03800721.jpg",
+      "title": "صندلی بدون دسته",
+      "serial": "چرم/چرخان",
+      "unit": "آشپزخانه",
+      "city": "شیراز"
+    },
+    "03800722": {
+      "code": "03800722",
+      "path": "images/equipment/03800722.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03800722.jpg",
+      "title": "صندلی صبحانه",
+      "serial": "150",
+      "unit": "آشپزخانه",
+      "city": "شیراز"
+    },
+    "03800723": {
+      "code": "03800723",
+      "path": "images/equipment/03800723.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03800723.jpg",
+      "title": "صندلی صبحانه",
+      "serial": "143",
+      "unit": "آشپزخانه",
+      "city": "شیراز"
+    },
+    "03800724": {
+      "code": "03800724",
+      "path": "images/equipment/03800724.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03800724.jpg",
+      "title": "صندلی صبحانه",
+      "serial": "144",
+      "unit": "آشپزخانه",
+      "city": "شیراز"
+    },
+    "03800725": {
+      "code": "03800725",
+      "path": "images/equipment/03800725.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03800725.jpg",
+      "title": "صندلی صبحانه",
+      "serial": "145",
+      "unit": "آشپزخانه",
+      "city": "شیراز"
+    },
+    "03800726": {
+      "code": "03800726",
+      "path": "images/equipment/03800726.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03800726.jpg",
+      "title": "صندلی صبحانه",
+      "serial": "146",
+      "unit": "آشپزخانه",
+      "city": "شیراز"
+    },
+    "03800727": {
+      "code": "03800727",
+      "path": "images/equipment/03800727.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03800727.jpg",
+      "title": "صندلی صبحانه",
+      "serial": "147",
+      "unit": "آشپزخانه",
+      "city": "شیراز"
+    },
+    "03800728": {
+      "code": "03800728",
+      "path": "images/equipment/03800728.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03800728.jpg",
+      "title": "صندلی صبحانه",
+      "serial": "148",
+      "unit": "آشپزخانه",
+      "city": "شیراز"
+    },
+    "03800729": {
+      "code": "03800729",
+      "path": "images/equipment/03800729.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03800729.jpg",
+      "title": "صندلی صبحانه",
+      "serial": "149",
+      "unit": "آشپزخانه",
+      "city": "شیراز"
+    },
+    "03800801": {
+      "code": "03800801",
+      "path": "images/equipment/03800801.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03800801.jpg",
+      "title": "آب‌سردکن",
+      "serial": "PEAE002B0E12375J4016",
+      "unit": "آشپزخانه",
+      "city": "شیراز"
+    },
+    "03800802": {
+      "code": "03800802",
+      "path": "images/equipment/03800802.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03800802.jpg",
+      "title": "یخچال",
+      "serial": "Gr-596",
+      "unit": "آشپزخانه",
+      "city": "شیراز"
+    },
+    "03800803": {
+      "code": "03800803",
+      "path": "images/equipment/03800803.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03800803.jpg",
+      "title": "کتری‌جوش / چای‌ساز",
+      "serial": "",
+      "unit": "آشپزخانه",
+      "city": "شیراز"
+    },
+    "03800804": {
+      "code": "03800804",
+      "path": "images/equipment/03800804.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03800804.jpg",
+      "title": "قهوه ساز",
+      "serial": "",
+      "unit": "آشپزخانه",
+      "city": "شیراز"
+    },
+    "03800805": {
+      "code": "03800805",
+      "path": "images/equipment/03800805.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03800805.jpg",
+      "title": "تصفیه آب",
+      "serial": "",
+      "unit": "آشپزخانه",
+      "city": "شیراز"
+    },
+    "03800806": {
+      "code": "03800806",
+      "path": "images/equipment/03800806.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03800806.jpg",
+      "title": "توستر",
+      "serial": "708501",
+      "unit": "آشپزخانه",
+      "city": "شیراز"
+    },
+    "03800807": {
+      "code": "03800807",
+      "path": "images/equipment/03800807.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03800807.jpg",
+      "title": "گاز دو شعله",
+      "serial": "",
+      "unit": "آشپزخانه",
+      "city": "شیراز"
+    },
+    "03800808": {
+      "code": "03800808",
+      "path": "images/equipment/03800808.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03800808.jpg",
+      "title": "فلاکس ۱.۵ لیتری",
+      "serial": "",
+      "unit": "آشپزخانه",
+      "city": "شیراز"
+    },
+    "03800809": {
+      "code": "03800809",
+      "path": "images/equipment/03800809.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03800809.jpg",
+      "title": "فلاکس ۱ لیتری",
+      "serial": "",
+      "unit": "آشپزخانه",
+      "city": "شیراز"
+    },
+    "03800901": {
+      "code": "03800901",
+      "path": "images/equipment/03800901.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03800901.jpg",
+      "title": "روشویی",
+      "serial": "",
+      "unit": "آشپزخانه",
+      "city": "شیراز"
+    },
+    "03800902": {
+      "code": "03800902",
+      "path": "images/equipment/03800902.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03800902.jpg",
+      "title": "کپسول آتش نشانی",
+      "serial": "",
+      "unit": "آشپزخانه",
+      "city": "شیراز"
+    },
+    "03800904": {
+      "code": "03800904",
+      "path": "images/equipment/03800904.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03800904.jpg",
+      "title": "آبگرمکن دیواری",
+      "serial": "2904152600034",
+      "unit": "آشپزخانه",
+      "city": "شیراز"
+    },
+    "03800906": {
+      "code": "03800906",
+      "path": "images/equipment/03800906.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03800906.jpg",
+      "title": "سطل زباله",
+      "serial": "",
+      "unit": "آشپزخانه",
+      "city": "شیراز"
+    },
+    "03800907": {
+      "code": "03800907",
+      "path": "images/equipment/03800907.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03800907.jpg",
+      "title": "سطل زباله",
+      "serial": "",
+      "unit": "آشپزخانه",
+      "city": "شیراز"
+    },
+    "03201001": {
+      "code": "03201001",
+      "path": "images/equipment/03201001.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03201001.jpg",
+      "title": "Power supply",
+      "serial": "",
+      "unit": "انبار ضایعات",
+      "city": "شیراز"
+    },
+    "03201002": {
+      "code": "03201002",
+      "path": "images/equipment/03201002.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03201002.jpg",
+      "title": "Power supply",
+      "serial": "",
+      "unit": "انبار ضایعات",
+      "city": "شیراز"
+    },
+    "03201003": {
+      "code": "03201003",
+      "path": "images/equipment/03201003.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03201003.jpg",
+      "title": "گیره فلزی",
+      "serial": "",
+      "unit": "انبار ضایعات",
+      "city": "شیراز"
+    },
+    "03200201": {
+      "code": "03200201",
+      "path": "images/equipment/03200201.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200201.jpg",
+      "title": "Hand Test Pump",
+      "serial": "1402070",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200202": {
+      "code": "03200202",
+      "path": "images/equipment/03200202.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200202.jpg",
+      "title": "OSCILLOSCOPE",
+      "serial": "DS 1ZE250501518",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200203": {
+      "code": "03200203",
+      "path": "images/equipment/03200203.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200203.jpg",
+      "title": "OSCILLOSCOPE",
+      "serial": "CN2145015000675",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200204": {
+      "code": "03200204",
+      "path": "images/equipment/03200204.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200204.jpg",
+      "title": "مولتی‌متر دیجیتال",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200205": {
+      "code": "03200205",
+      "path": "images/equipment/03200205.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200205.jpg",
+      "title": "DIGITAL PRESSURE GAUGE cpg 500",
+      "serial": "1272Kc2",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200206": {
+      "code": "03200206",
+      "path": "images/equipment/03200206.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200206.jpg",
+      "title": "PRESSURE GAUGE 700G",
+      "serial": "690 bar",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200207": {
+      "code": "03200207",
+      "path": "images/equipment/03200207.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200207.jpg",
+      "title": "TEST & CALIBRATION PUMP",
+      "serial": "7220502",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200208": {
+      "code": "03200208",
+      "path": "images/equipment/03200208.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200208.jpg",
+      "title": "OSCILLOSCOPE",
+      "serial": "DS 2D250300186",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200209": {
+      "code": "03200209",
+      "path": "images/equipment/03200209.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200209.jpg",
+      "title": "Function Arbitrary Generator",
+      "serial": "1ZA250300157",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200210": {
+      "code": "03200210",
+      "path": "images/equipment/03200210.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200210.jpg",
+      "title": "Digital Multimeter",
+      "serial": "0996601152",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200211": {
+      "code": "03200211",
+      "path": "images/equipment/03200211.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200211.jpg",
+      "title": "Analog Multimeter",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200212": {
+      "code": "03200212",
+      "path": "images/equipment/03200212.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200212.jpg",
+      "title": "هویه هوای گرم",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200213": {
+      "code": "03200213",
+      "path": "images/equipment/03200213.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200213.jpg",
+      "title": "Analog Multimeter",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200214": {
+      "code": "03200214",
+      "path": "images/equipment/03200214.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200214.jpg",
+      "title": "لوپ دیجیتال",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200215": {
+      "code": "03200215",
+      "path": "images/equipment/03200215.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200215.jpg",
+      "title": "لوپ رومیزی",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200216": {
+      "code": "03200216",
+      "path": "images/equipment/03200216.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200216.jpg",
+      "title": "ترازو دیجیتال",
+      "serial": "2000g*0.1g",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200301": {
+      "code": "03200301",
+      "path": "images/equipment/03200301.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200301.jpg",
+      "title": "Mounting Brackets BJD",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200302": {
+      "code": "03200302",
+      "path": "images/equipment/03200302.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200302.jpg",
+      "title": "Flame detector",
+      "serial": "P/N21170-☐ GRAY",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200303": {
+      "code": "03200303",
+      "path": "images/equipment/03200303.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200303.jpg",
+      "title": "Flame detector DET-TRONICS",
+      "serial": "04-1385",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200304": {
+      "code": "03200304",
+      "path": "images/equipment/03200304.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200304.jpg",
+      "title": "Flame detector GM / STEEL",
+      "serial": "P/N:71450-② 1930972/ ESTEEL",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200305": {
+      "code": "03200305",
+      "path": "images/equipment/03200305.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200305.jpg",
+      "title": "Flame detector Honeywell",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200306": {
+      "code": "03200306",
+      "path": "images/equipment/03200306.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200306.jpg",
+      "title": "Flame detector SPECTREX",
+      "serial": "29199",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200307": {
+      "code": "03200307",
+      "path": "images/equipment/03200307.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200307.jpg",
+      "title": "RELAY BOOSTER",
+      "serial": "NO SERIAL",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200308": {
+      "code": "03200308",
+      "path": "images/equipment/03200308.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200308.jpg",
+      "title": "AnalyticalOxygen Transmitter",
+      "serial": "HS N:9027900000",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200309": {
+      "code": "03200309",
+      "path": "images/equipment/03200309.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200309.jpg",
+      "title": "AnalyticalOxygen",
+      "serial": "parts(SH N:9027900000)",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200310": {
+      "code": "03200310",
+      "path": "images/equipment/03200310.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200310.jpg",
+      "title": "GAS DETECTION",
+      "serial": "SN1050480",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200311": {
+      "code": "03200311",
+      "path": "images/equipment/03200311.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200311.jpg",
+      "title": "Flame detector",
+      "serial": "P/N:71296-2",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200401": {
+      "code": "03200401",
+      "path": "images/equipment/03200401.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200401.jpg",
+      "title": "جعبه بکس ۲۴ پارچه",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200402": {
+      "code": "03200402",
+      "path": "images/equipment/03200402.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200402.jpg",
+      "title": "جعبه بکس ۲۴ پارچه",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200403": {
+      "code": "03200403",
+      "path": "images/equipment/03200403.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200403.jpg",
+      "title": "کمان اره",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200404": {
+      "code": "03200404",
+      "path": "images/equipment/03200404.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200404.jpg",
+      "title": "جعبه آچار ۱۶ پارچه",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200405": {
+      "code": "03200405",
+      "path": "images/equipment/03200405.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200405.jpg",
+      "title": "آچارکار ۲۲ پارچه",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200406": {
+      "code": "03200406",
+      "path": "images/equipment/03200406.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200406.jpg",
+      "title": "جعبه ابزار تمیزکاری",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200407": {
+      "code": "03200407",
+      "path": "images/equipment/03200407.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200407.jpg",
+      "title": "اره تا شو",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200408": {
+      "code": "03200408",
+      "path": "images/equipment/03200408.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200408.jpg",
+      "title": "کمان اره",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200409": {
+      "code": "03200409",
+      "path": "images/equipment/03200409.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200409.jpg",
+      "title": "کمان اره",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200410": {
+      "code": "03200410",
+      "path": "images/equipment/03200410.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200410.jpg",
+      "title": "گیره",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200501": {
+      "code": "03200501",
+      "path": "images/equipment/03200501.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200501.jpg",
+      "title": "دریل",
+      "serial": "885008399",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200502": {
+      "code": "03200502",
+      "path": "images/equipment/03200502.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200502.jpg",
+      "title": "دریل",
+      "serial": "0034-20-06-00728",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200503": {
+      "code": "03200503",
+      "path": "images/equipment/03200503.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200503.jpg",
+      "title": "مینی فرز",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200504": {
+      "code": "03200504",
+      "path": "images/equipment/03200504.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200504.jpg",
+      "title": "سنگ فرز",
+      "serial": "07988/06-2",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200505": {
+      "code": "03200505",
+      "path": "images/equipment/03200505.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200505.jpg",
+      "title": "دستگاه پانچ تسمه پلاستیکی",
+      "serial": "N1254053",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200506": {
+      "code": "03200506",
+      "path": "images/equipment/03200506.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200506.jpg",
+      "title": "سشوار صنعتی",
+      "serial": "946024010230",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200508": {
+      "code": "03200508",
+      "path": "images/equipment/03200508.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200508.jpg",
+      "title": "برد کامل",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200509": {
+      "code": "03200509",
+      "path": "images/equipment/03200509.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200509.jpg",
+      "title": "ADAPTER & BATTERY",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200601": {
+      "code": "03200601",
+      "path": "images/equipment/03200601.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200601.jpg",
+      "title": "All in one PC",
+      "serial": "180062-11",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200602": {
+      "code": "03200602",
+      "path": "images/equipment/03200602.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200602.jpg",
+      "title": "پورت سوئیچ ۴۸ کاناله DVR",
+      "serial": "dvr",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200603": {
+      "code": "03200603",
+      "path": "images/equipment/03200603.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200603.jpg",
+      "title": "موس",
+      "serial": "USB",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200605": {
+      "code": "03200605",
+      "path": "images/equipment/03200605.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200605.jpg",
+      "title": "ماشین حساب",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200606": {
+      "code": "03200606",
+      "path": "images/equipment/03200606.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200606.jpg",
+      "title": "منگنه",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200607": {
+      "code": "03200607",
+      "path": "images/equipment/03200607.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200607.jpg",
+      "title": "منگنه کوب",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200608": {
+      "code": "03200608",
+      "path": "images/equipment/03200608.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200608.jpg",
+      "title": "SWITCH HDMI",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200609": {
+      "code": "03200609",
+      "path": "images/equipment/03200609.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200609.jpg",
+      "title": "موس و کیبورد وای‌فای",
+      "serial": "WIFI",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200610": {
+      "code": "03200610",
+      "path": "images/equipment/03200610.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200610.jpg",
+      "title": "مانیتور",
+      "serial": "V1KCZ45",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200702": {
+      "code": "03200702",
+      "path": "images/equipment/03200702.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200702.jpg",
+      "title": "میز کامپیوتر",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200801": {
+      "code": "03200801",
+      "path": "images/equipment/03200801.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200801.jpg",
+      "title": "بخاری برقی فن‌دار",
+      "serial": "7897463026",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200802": {
+      "code": "03200802",
+      "path": "images/equipment/03200802.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200802.jpg",
+      "title": "بخاری برقی فن‌دار",
+      "serial": "2175260",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200803": {
+      "code": "03200803",
+      "path": "images/equipment/03200803.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200803.jpg",
+      "title": "بخاری برقی فن‌دار",
+      "serial": "1161270",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200804": {
+      "code": "03200804",
+      "path": "images/equipment/03200804.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200804.jpg",
+      "title": "پنکه رو میزی",
+      "serial": "31102218013650081",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200901": {
+      "code": "03200901",
+      "path": "images/equipment/03200901.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200901.jpg",
+      "title": "دستگاه آب مقطر",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200903": {
+      "code": "03200903",
+      "path": "images/equipment/03200903.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200903.jpg",
+      "title": "کپسول آتش نشانی",
+      "serial": "109871",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200904": {
+      "code": "03200904",
+      "path": "images/equipment/03200904.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200904.jpg",
+      "title": "محافظ الکترونیک",
+      "serial": "0535255",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200905": {
+      "code": "03200905",
+      "path": "images/equipment/03200905.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200905.jpg",
+      "title": "چهار پایه",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03500601": {
+      "code": "03500601",
+      "path": "images/equipment/03500601.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03500601.jpg",
+      "title": "کیس رومیزی",
+      "serial": "MXL78081NXL",
+      "unit": "حسابداری",
+      "city": "شیراز"
+    },
+    "03500602": {
+      "code": "03500602",
+      "path": "images/equipment/03500602.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03500602.jpg",
+      "title": "ماشین حساب",
+      "serial": "JS-5006",
+      "unit": "حسابداری",
+      "city": "شیراز"
+    },
+    "03500603": {
+      "code": "03500603",
+      "path": "images/equipment/03500603.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03500603.jpg",
+      "title": "Monitor",
+      "serial": "CN-0D59H2-74445-3AQ-AWSL",
+      "unit": "حسابداری",
+      "city": "شیراز"
+    },
+    "03500604": {
+      "code": "03500604",
+      "path": "images/equipment/03500604.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03500604.jpg",
+      "title": "Printer",
+      "serial": "E78114E3N801978",
+      "unit": "حسابداری",
+      "city": "شیراز"
+    },
+    "03500605": {
+      "code": "03500605",
+      "path": "images/equipment/03500605.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03500605.jpg",
+      "title": "All in one PC",
+      "serial": "",
+      "unit": "حسابداری",
+      "city": "شیراز"
+    },
+    "03500606": {
+      "code": "03500606",
+      "path": "images/equipment/03500606.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03500606.jpg",
+      "title": "کیبورد",
+      "serial": "TK805",
+      "unit": "حسابداری",
+      "city": "شیراز"
+    },
+    "03500607": {
+      "code": "03500607",
+      "path": "images/equipment/03500607.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03500607.jpg",
+      "title": "موس",
+      "serial": "70FXS",
+      "unit": "حسابداری",
+      "city": "شیراز"
+    },
+    "03500608": {
+      "code": "03500608",
+      "path": "images/equipment/03500608.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03500608.jpg",
+      "title": "موس و کیبورد وای‌فای",
+      "serial": "WIFI",
+      "unit": "حسابداری",
+      "city": "شیراز"
+    },
+    "03500609": {
+      "code": "03500609",
+      "path": "images/equipment/03500609.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03500609.jpg",
+      "title": "ماشین حساب",
+      "serial": "CT-140E",
+      "unit": "حسابداری",
+      "city": "شیراز"
+    },
+    "03500701": {
+      "code": "03500701",
+      "path": "images/equipment/03500701.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03500701.jpg",
+      "title": "دراور چوبی",
+      "serial": "",
+      "unit": "حسابداری",
+      "city": "شیراز"
+    },
+    "03500702": {
+      "code": "03500702",
+      "path": "images/equipment/03500702.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03500702.jpg",
+      "title": "میز اداری",
+      "serial": "160*80CM",
+      "unit": "حسابداری",
+      "city": "شیراز"
+    },
+    "03500703": {
+      "code": "03500703",
+      "path": "images/equipment/03500703.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03500703.jpg",
+      "title": "میز اداری",
+      "serial": "160*80CM",
+      "unit": "حسابداری",
+      "city": "شیراز"
+    },
+    "03500704": {
+      "code": "03500704",
+      "path": "images/equipment/03500704.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03500704.jpg",
+      "title": "کمد دو درب",
+      "serial": "",
+      "unit": "حسابداری",
+      "city": "شیراز"
+    },
+    "03500705": {
+      "code": "03500705",
+      "path": "images/equipment/03500705.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03500705.jpg",
+      "title": "دراور",
+      "serial": "",
+      "unit": "حسابداری",
+      "city": "شیراز"
+    },
+    "03500713": {
+      "code": "03500713",
+      "path": "images/equipment/03500713.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03500713.jpg",
+      "title": "صندلی اداری",
+      "serial": "",
+      "unit": "حسابداری",
+      "city": "شیراز"
+    },
+    "03500714": {
+      "code": "03500714",
+      "path": "images/equipment/03500714.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03500714.jpg",
+      "title": "صندلی اداری",
+      "serial": "",
+      "unit": "حسابداری",
+      "city": "شیراز"
+    },
+    "03500802": {
+      "code": "03500802",
+      "path": "images/equipment/03500802.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03500802.jpg",
+      "title": "کولر آبی",
+      "serial": "6048060945",
+      "unit": "حسابداری",
+      "city": "شیراز"
+    },
+    "03500904": {
+      "code": "03500904",
+      "path": "images/equipment/03500904.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03500904.jpg",
+      "title": "کپسول آتش نشانی",
+      "serial": "",
+      "unit": "حسابداری",
+      "city": "شیراز"
+    },
+    "03500910": {
+      "code": "03500910",
+      "path": "images/equipment/03500910.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03500910.jpg",
+      "title": "محافظ الکتریکی ۴ کانال",
+      "serial": "",
+      "unit": "حسابداری",
+      "city": "شیراز"
+    },
+    "03500911": {
+      "code": "03500911",
+      "path": "images/equipment/03500911.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03500911.jpg",
+      "title": "محافظ الکتریکی ۶ کانال",
+      "serial": "",
+      "unit": "حسابداری",
+      "city": "شیراز"
+    },
+    "03500912": {
+      "code": "03500912",
+      "path": "images/equipment/03500912.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03500912.jpg",
+      "title": "سطل زباله",
+      "serial": "",
+      "unit": "حسابداری",
+      "city": "شیراز"
+    },
+    "03700605": {
+      "code": "03700605",
+      "path": "images/equipment/03700605.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700605.jpg",
+      "title": "دوربین",
+      "serial": "",
+      "unit": "حیاط سوله",
+      "city": "شیراز"
+    },
+    "03700606": {
+      "code": "03700606",
+      "path": "images/equipment/03700606.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700606.jpg",
+      "title": "دوربین",
+      "serial": "",
+      "unit": "حیاط سوله",
+      "city": "شیراز"
+    },
+    "03700607": {
+      "code": "03700607",
+      "path": "images/equipment/03700607.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700607.jpg",
+      "title": "دوربین",
+      "serial": "",
+      "unit": "حیاط سوله",
+      "city": "شیراز"
+    },
+    "03700101": {
+      "code": "03700101",
+      "path": "images/equipment/03700101.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700101.jpg",
+      "title": "GENERATOR",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700401": {
+      "code": "03700401",
+      "path": "images/equipment/03700401.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700401.jpg",
+      "title": "فرغون",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700402": {
+      "code": "03700402",
+      "path": "images/equipment/03700402.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700402.jpg",
+      "title": "گاری دستی",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700501": {
+      "code": "03700501",
+      "path": "images/equipment/03700501.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700501.jpg",
+      "title": "کارواش",
+      "serial": "5112",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700502": {
+      "code": "03700502",
+      "path": "images/equipment/03700502.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700502.jpg",
+      "title": "دستگاه شستشوی برد",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700504": {
+      "code": "03700504",
+      "path": "images/equipment/03700504.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700504.jpg",
+      "title": "دستگاه ورود و خروج",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700608": {
+      "code": "03700608",
+      "path": "images/equipment/03700608.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700608.jpg",
+      "title": "دوربین",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700701": {
+      "code": "03700701",
+      "path": "images/equipment/03700701.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700701.jpg",
+      "title": "میز فلزی چرخ دار",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700702": {
+      "code": "03700702",
+      "path": "images/equipment/03700702.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700702.jpg",
+      "title": "میز کار چوب و فلز",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700703": {
+      "code": "03700703",
+      "path": "images/equipment/03700703.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700703.jpg",
+      "title": "گل میز",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700705": {
+      "code": "03700705",
+      "path": "images/equipment/03700705.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700705.jpg",
+      "title": "دراور فلزی",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700706": {
+      "code": "03700706",
+      "path": "images/equipment/03700706.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700706.jpg",
+      "title": "میز کار چوبی",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700715": {
+      "code": "03700715",
+      "path": "images/equipment/03700715.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700715.jpg",
+      "title": "صندلی بدون دسته",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700717": {
+      "code": "03700717",
+      "path": "images/equipment/03700717.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700717.jpg",
+      "title": "صندلی مهمان",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700718": {
+      "code": "03700718",
+      "path": "images/equipment/03700718.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700718.jpg",
+      "title": "صندلی مهمان",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700719": {
+      "code": "03700719",
+      "path": "images/equipment/03700719.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700719.jpg",
+      "title": "صندلی مهمان",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700720": {
+      "code": "03700720",
+      "path": "images/equipment/03700720.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700720.jpg",
+      "title": "صندلی مهمان",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700802": {
+      "code": "03700802",
+      "path": "images/equipment/03700802.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700802.jpg",
+      "title": "هیتر گازی",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700805": {
+      "code": "03700805",
+      "path": "images/equipment/03700805.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700805.jpg",
+      "title": "کولر آبی",
+      "serial": "809983",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700806": {
+      "code": "03700806",
+      "path": "images/equipment/03700806.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700806.jpg",
+      "title": "جارو برقی",
+      "serial": "2209M100715",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700902": {
+      "code": "03700902",
+      "path": "images/equipment/03700902.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700902.jpg",
+      "title": "تابلو اعلان",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700903": {
+      "code": "03700903",
+      "path": "images/equipment/03700903.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700903.jpg",
+      "title": "آبگرمکن",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700904": {
+      "code": "03700904",
+      "path": "images/equipment/03700904.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700904.jpg",
+      "title": "FAN 1700W",
+      "serial": "6619330886",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700905": {
+      "code": "03700905",
+      "path": "images/equipment/03700905.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700905.jpg",
+      "title": "سطل زباله",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700906": {
+      "code": "03700906",
+      "path": "images/equipment/03700906.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700906.jpg",
+      "title": "کپسول آتش نشانی(تخلیه)",
+      "serial": "109871",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700907": {
+      "code": "03700907",
+      "path": "images/equipment/03700907.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700907.jpg",
+      "title": "پمپ آب",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700908": {
+      "code": "03700908",
+      "path": "images/equipment/03700908.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700908.jpg",
+      "title": "اتوماتیک",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700909": {
+      "code": "03700909",
+      "path": "images/equipment/03700909.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700909.jpg",
+      "title": "جک پالت",
+      "serial": "705901",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700910": {
+      "code": "03700910",
+      "path": "images/equipment/03700910.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700910.jpg",
+      "title": "چهارپایه زیر هیتر گازی",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700911": {
+      "code": "03700911",
+      "path": "images/equipment/03700911.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700911.jpg",
+      "title": "مخزن پلی اتیلن 500 لیتر",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700912": {
+      "code": "03700912",
+      "path": "images/equipment/03700912.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700912.jpg",
+      "title": "دو عدد چهارپایه زیر کولر",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700913": {
+      "code": "03700913",
+      "path": "images/equipment/03700913.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700913.jpg",
+      "title": "تابلو اعلان",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700914": {
+      "code": "03700914",
+      "path": "images/equipment/03700914.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700914.jpg",
+      "title": "تابلو تست فلیم",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700915": {
+      "code": "03700915",
+      "path": "images/equipment/03700915.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700915.jpg",
+      "title": "نردبان آتش نشانی",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700916": {
+      "code": "03700916",
+      "path": "images/equipment/03700916.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700916.jpg",
+      "title": "نردبان تاشو",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700917": {
+      "code": "03700917",
+      "path": "images/equipment/03700917.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700917.jpg",
+      "title": "کپسول آتش نشانی",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03700918": {
+      "code": "03700918",
+      "path": "images/equipment/03700918.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700918.jpg",
+      "title": "کپسول گاز مایع",
+      "serial": "",
+      "unit": "داخل سوله",
+      "city": "شیراز"
+    },
+    "03100601": {
+      "code": "03100601",
+      "path": "images/equipment/03100601.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03100601.jpg",
+      "title": "تلویزیون",
+      "serial": "301vgy19814",
+      "unit": "سرپرستی",
+      "city": "شیراز"
+    },
+    "03100602": {
+      "code": "03100602",
+      "path": "images/equipment/03100602.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03100602.jpg",
+      "title": "Laptop",
+      "serial": "",
+      "unit": "سرپرستی",
+      "city": "شیراز"
+    },
+    "03100603": {
+      "code": "03100603",
+      "path": "images/equipment/03100603.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03100603.jpg",
+      "title": "کیس سرور",
+      "serial": "SGH717SR81",
+      "unit": "سرپرستی",
+      "city": "شیراز"
+    },
+    "03100604": {
+      "code": "03100604",
+      "path": "images/equipment/03100604.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03100604.jpg",
+      "title": "دستگاه ضبط دوربین‌ها",
+      "serial": "",
+      "unit": "سرپرستی",
+      "city": "شیراز"
+    },
+    "03100605": {
+      "code": "03100605",
+      "path": "images/equipment/03100605.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03100605.jpg",
+      "title": "سوئیچ سیسکو و متعلقات",
+      "serial": "",
+      "unit": "سرپرستی",
+      "city": "شیراز"
+    },
+    "03100606": {
+      "code": "03100606",
+      "path": "images/equipment/03100606.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03100606.jpg",
+      "title": "روتر",
+      "serial": "",
+      "unit": "سرپرستی",
+      "city": "شیراز"
+    },
+    "03100607": {
+      "code": "03100607",
+      "path": "images/equipment/03100607.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03100607.jpg",
+      "title": "وای فای",
+      "serial": "",
+      "unit": "سرپرستی",
+      "city": "شیراز"
+    },
+    "03100608": {
+      "code": "03100608",
+      "path": "images/equipment/03100608.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03100608.jpg",
+      "title": "ساعت دیواری",
+      "serial": "",
+      "unit": "سرپرستی",
+      "city": "شیراز"
+    },
+    "03100609": {
+      "code": "03100609",
+      "path": "images/equipment/03100609.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03100609.jpg",
+      "title": "دوربین",
+      "serial": "",
+      "unit": "سرپرستی",
+      "city": "شیراز"
+    },
+    "03100701": {
+      "code": "03100701",
+      "path": "images/equipment/03100701.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03100701.jpg",
+      "title": "دراور چوبی",
+      "serial": "",
+      "unit": "سرپرستی",
+      "city": "شیراز"
+    },
+    "03100702": {
+      "code": "03100702",
+      "path": "images/equipment/03100702.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03100702.jpg",
+      "title": "صندلی اداری",
+      "serial": "",
+      "unit": "سرپرستی",
+      "city": "شیراز"
+    },
+    "03100703": {
+      "code": "03100703",
+      "path": "images/equipment/03100703.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03100703.jpg",
+      "title": "صندلی اداری",
+      "serial": "",
+      "unit": "سرپرستی",
+      "city": "شیراز"
+    },
+    "03100704": {
+      "code": "03100704",
+      "path": "images/equipment/03100704.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03100704.jpg",
+      "title": "میز اداری",
+      "serial": "",
+      "unit": "سرپرستی",
+      "city": "شیراز"
+    },
+    "03100705": {
+      "code": "03100705",
+      "path": "images/equipment/03100705.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03100705.jpg",
+      "title": "میز کنفرانس",
+      "serial": "",
+      "unit": "سرپرستی",
+      "city": "شیراز"
+    },
+    "03100706": {
+      "code": "03100706",
+      "path": "images/equipment/03100706.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03100706.jpg",
+      "title": "صندلی اداری",
+      "serial": "",
+      "unit": "سرپرستی",
+      "city": "شیراز"
+    },
+    "03100801": {
+      "code": "03100801",
+      "path": "images/equipment/03100801.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03100801.jpg",
+      "title": "SPLIT",
+      "serial": "",
+      "unit": "سرپرستی",
+      "city": "شیراز"
+    },
+    "03100802": {
+      "code": "03100802",
+      "path": "images/equipment/03100802.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03100802.jpg",
+      "title": "بخاری",
+      "serial": "vkk0120219np2j40062",
+      "unit": "سرپرستی",
+      "city": "شیراز"
+    },
+    "03100901": {
+      "code": "03100901",
+      "path": "images/equipment/03100901.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03100901.jpg",
+      "title": "سطل زباله",
+      "serial": "",
+      "unit": "سرپرستی",
+      "city": "شیراز"
+    },
+    "03100803": {
+      "code": "03100803",
+      "path": "images/equipment/03100803.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03100803.jpg",
+      "title": "کولر آبی",
+      "serial": "",
+      "unit": "سقف سرپرستی",
+      "city": "شیراز"
+    },
+    "03100902": {
+      "code": "03100902",
+      "path": "images/equipment/03100902.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03100902.jpg",
+      "title": "مخزن پلی اتیلن 500 لیتر",
+      "serial": "",
+      "unit": "سقف سرپرستی",
+      "city": "شیراز"
+    },
+    "03700301": {
+      "code": "03700301",
+      "path": "images/equipment/03700301.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700301.jpg",
+      "title": "VOLUME BOOSTER 1/4/ VB250700001",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03700302": {
+      "code": "03700302",
+      "path": "images/equipment/03700302.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700302.jpg",
+      "title": "VOLUME BOOSTER 3/4",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03700303": {
+      "code": "03700303",
+      "path": "images/equipment/03700303.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700303.jpg",
+      "title": "Air filter regulator 1/4 FL250700001",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03700403": {
+      "code": "03700403",
+      "path": "images/equipment/03700403.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700403.jpg",
+      "title": "فلانچ مکانیکی(KHAVAND)",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03700408": {
+      "code": "03700408",
+      "path": "images/equipment/03700408.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700408.jpg",
+      "title": "راد آلومینیوم ۱×۰.۲۵",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03700409": {
+      "code": "03700409",
+      "path": "images/equipment/03700409.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700409.jpg",
+      "title": "راد آلومینیوم ۱×۰.۱",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03700410": {
+      "code": "03700410",
+      "path": "images/equipment/03700410.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700410.jpg",
+      "title": "راد آلومینیوم ۲×۰.۱",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03700411": {
+      "code": "03700411",
+      "path": "images/equipment/03700411.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700411.jpg",
+      "title": "بسته سیم جوش برنجی",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03700506": {
+      "code": "03700506",
+      "path": "images/equipment/03700506.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700506.jpg",
+      "title": "رگولاتور فشار گاز",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03700509": {
+      "code": "03700509",
+      "path": "images/equipment/03700509.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700509.jpg",
+      "title": "دستگاه حضور و غیاب",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03700601": {
+      "code": "03700601",
+      "path": "images/equipment/03700601.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700601.jpg",
+      "title": "کیس ROK",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03700603": {
+      "code": "03700603",
+      "path": "images/equipment/03700603.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700603.jpg",
+      "title": "کیس",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03700610": {
+      "code": "03700610",
+      "path": "images/equipment/03700610.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700610.jpg",
+      "title": "مانیتور LG E1942CA",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03700612": {
+      "code": "03700612",
+      "path": "images/equipment/03700612.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700612.jpg",
+      "title": "کیبورد و موس خراب",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03700614": {
+      "code": "03700614",
+      "path": "images/equipment/03700614.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700614.jpg",
+      "title": "دوربین و آداپتور دو عدد",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03700922": {
+      "code": "03700922",
+      "path": "images/equipment/03700922.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700922.jpg",
+      "title": "جعبه برق قدیمی سوله",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03701001": {
+      "code": "03701001",
+      "path": "images/equipment/03701001.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03701001.jpg",
+      "title": "Air filter regulator 3/4 RS-FL3100H-001-1U-0205",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03701002": {
+      "code": "03701002",
+      "path": "images/equipment/03701002.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03701002.jpg",
+      "title": "اتصالات و لوازم آبگرمکن",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03701003": {
+      "code": "03701003",
+      "path": "images/equipment/03701003.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03701003.jpg",
+      "title": "اتوماتیک پمپ iCAR",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03701004": {
+      "code": "03701004",
+      "path": "images/equipment/03701004.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03701004.jpg",
+      "title": "باکس و بلندگو+باکس خالی",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03701005": {
+      "code": "03701005",
+      "path": "images/equipment/03701005.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03701005.jpg",
+      "title": "دستگاه bohrstander DS53 TVU",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03701006": {
+      "code": "03701006",
+      "path": "images/equipment/03701006.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03701006.jpg",
+      "title": "قرص آلومینیوم",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03701007": {
+      "code": "03701007",
+      "path": "images/equipment/03701007.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03701007.jpg",
+      "title": "قفل حیاطی",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03701008": {
+      "code": "03701008",
+      "path": "images/equipment/03701008.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03701008.jpg",
+      "title": "مانیتور HP L1906",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03701009": {
+      "code": "03701009",
+      "path": "images/equipment/03701009.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03701009.jpg",
+      "title": "مانیتور LG E1942CA",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03701011": {
+      "code": "03701011",
+      "path": "images/equipment/03701011.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03701011.jpg",
+      "title": "موس خراب",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03701012": {
+      "code": "03701012",
+      "path": "images/equipment/03701012.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03701012.jpg",
+      "title": "هارد خراب",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03701013": {
+      "code": "03701013",
+      "path": "images/equipment/03701013.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03701013.jpg",
+      "title": "پلاک فلزی قدیمی",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03701014": {
+      "code": "03701014",
+      "path": "images/equipment/03701014.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03701014.jpg",
+      "title": "پمپ آب",
+      "serial": "",
+      "unit": "سقف کانکس",
+      "city": "شیراز"
+    },
+    "03700704": {
+      "code": "03700704",
+      "path": "images/equipment/03700704.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700704.jpg",
+      "title": "میز کار فلزی",
+      "serial": "",
+      "unit": "سوله ایزدی",
+      "city": "شیراز"
+    },
+    "03700716": {
+      "code": "03700716",
+      "path": "images/equipment/03700716.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700716.jpg",
+      "title": "صندلی بدون دسته",
+      "serial": "",
+      "unit": "سوله ایزدی",
+      "city": "شیراز"
+    },
+    "03600703": {
+      "code": "03600703",
+      "path": "images/equipment/03600703.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03600703.jpg",
+      "title": "میز کار فلزی",
+      "serial": "",
+      "unit": "قسمت نقاشی",
+      "city": "شیراز"
+    },
+    "03200704": {
+      "code": "03200704",
+      "path": "images/equipment/03200704.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200704.jpg",
+      "title": "صندلی چرخان",
+      "serial": "",
+      "unit": "محوطه",
+      "city": "شیراز"
+    },
+    "03700901": {
+      "code": "03700901",
+      "path": "images/equipment/03700901.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700901.jpg",
+      "title": "آبگرمکن دیواری",
+      "serial": "",
+      "unit": "محوطه",
+      "city": "شیراز"
+    },
+    "03600101": {
+      "code": "03600101",
+      "path": "images/equipment/03600101.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03600101.jpg",
+      "title": "SMT PICK AND PLACE MACHINE",
+      "serial": "",
+      "unit": "واحد الکترونیک(p&p)",
+      "city": "شیراز"
+    },
+    "03600102": {
+      "code": "03600102",
+      "path": "images/equipment/03600102.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03600102.jpg",
+      "title": "SMT REFLOW OVEN P&P",
+      "serial": "3.252160810557e+16",
+      "unit": "واحد الکترونیک(p&p)",
+      "city": "شیراز"
+    },
+    "03600103": {
+      "code": "03600103",
+      "path": "images/equipment/03600103.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03600103.jpg",
+      "title": "SCHABLONE PICK AND PLACE",
+      "serial": "",
+      "unit": "واحد الکترونیک(p&p)",
+      "city": "شیراز"
+    },
+    "03600205": {
+      "code": "03600205",
+      "path": "images/equipment/03600205.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03600205.jpg",
+      "title": "هیتر و هویه هوای گرم",
+      "serial": "3000900104406",
+      "unit": "واحد الکترونیک(p&p)",
+      "city": "شیراز"
+    },
+    "03600401": {
+      "code": "03600401",
+      "path": "images/equipment/03600401.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03600401.jpg",
+      "title": "جا کفشی فلزی",
+      "serial": "",
+      "unit": "واحد الکترونیک(p&p)",
+      "city": "شیراز"
+    },
+    "03600604": {
+      "code": "03600604",
+      "path": "images/equipment/03600604.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03600604.jpg",
+      "title": "دوربین",
+      "serial": "",
+      "unit": "واحد الکترونیک(p&p)",
+      "city": "شیراز"
+    },
+    "03600702": {
+      "code": "03600702",
+      "path": "images/equipment/03600702.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03600702.jpg",
+      "title": "میز چوبی",
+      "serial": "",
+      "unit": "واحد الکترونیک(p&p)",
+      "city": "شیراز"
+    },
+    "03600704": {
+      "code": "03600704",
+      "path": "images/equipment/03600704.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03600704.jpg",
+      "title": "دراور فلزی",
+      "serial": "",
+      "unit": "واحد الکترونیک(p&p)",
+      "city": "شیراز"
+    },
+    "03600705": {
+      "code": "03600705",
+      "path": "images/equipment/03600705.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03600705.jpg",
+      "title": "کمد فلزی",
+      "serial": "دو درب",
+      "unit": "واحد الکترونیک(p&p)",
+      "city": "شیراز"
+    },
+    "03600803": {
+      "code": "03600803",
+      "path": "images/equipment/03600803.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03600803.jpg",
+      "title": "SPLIT",
+      "serial": "VKK01202119NPOPCR2J40486",
+      "unit": "واحد الکترونیک(p&p)",
+      "city": "شیراز"
+    },
+    "03600904": {
+      "code": "03600904",
+      "path": "images/equipment/03600904.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03600904.jpg",
+      "title": "سطل زباله",
+      "serial": "",
+      "unit": "واحد الکترونیک(p&p)",
+      "city": "شیراز"
+    },
+    "03300201": {
+      "code": "03300201",
+      "path": "images/equipment/03300201.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300201.jpg",
+      "title": "Micrometer",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300202": {
+      "code": "03300202",
+      "path": "images/equipment/03300202.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300202.jpg",
+      "title": "هیتر و هویه هوای گرم",
+      "serial": "3000900105048",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300203": {
+      "code": "03300203",
+      "path": "images/equipment/03300203.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300203.jpg",
+      "title": "Power supply",
+      "serial": "cn2220034000195",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300204": {
+      "code": "03300204",
+      "path": "images/equipment/03300204.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300204.jpg",
+      "title": "Power supply",
+      "serial": "503D0301554",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300205": {
+      "code": "03300205",
+      "path": "images/equipment/03300205.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300205.jpg",
+      "title": "Multimeter",
+      "serial": "30n2116030000348",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300206": {
+      "code": "03300206",
+      "path": "images/equipment/03300206.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300206.jpg",
+      "title": "Multimeter",
+      "serial": "xdm20412210184",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300207": {
+      "code": "03300207",
+      "path": "images/equipment/03300207.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300207.jpg",
+      "title": "Multimeter",
+      "serial": "231201549",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300208": {
+      "code": "03300208",
+      "path": "images/equipment/03300208.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300208.jpg",
+      "title": "Multimeter",
+      "serial": "XDM20412210180",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300209": {
+      "code": "03300209",
+      "path": "images/equipment/03300209.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300209.jpg",
+      "title": "Multimeter",
+      "serial": "4/940/204",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300210": {
+      "code": "03300210",
+      "path": "images/equipment/03300210.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300210.jpg",
+      "title": "LCR Meter",
+      "serial": "CN2448021006424",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300211": {
+      "code": "03300211",
+      "path": "images/equipment/03300211.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300211.jpg",
+      "title": "Microscope",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300212": {
+      "code": "03300212",
+      "path": "images/equipment/03300212.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300212.jpg",
+      "title": "هیتر و هویه هوای گرم",
+      "serial": "8786D",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300213": {
+      "code": "03300213",
+      "path": "images/equipment/03300213.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300213.jpg",
+      "title": "OSCILLOSCOPE",
+      "serial": "DS1ZE250301491",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300214": {
+      "code": "03300214",
+      "path": "images/equipment/03300214.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300214.jpg",
+      "title": "هیتر و هویه هوای گرم",
+      "serial": "3000900104841",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300401": {
+      "code": "03300401",
+      "path": "images/equipment/03300401.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300401.jpg",
+      "title": "کولیس عقربه‌ای",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300402": {
+      "code": "03300402",
+      "path": "images/equipment/03300402.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300402.jpg",
+      "title": "کولیس عقربه‌ای",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300403": {
+      "code": "03300403",
+      "path": "images/equipment/03300403.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300403.jpg",
+      "title": "Clamp",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300404": {
+      "code": "03300404",
+      "path": "images/equipment/03300404.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300404.jpg",
+      "title": "Clamp",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300405": {
+      "code": "03300405",
+      "path": "images/equipment/03300405.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300405.jpg",
+      "title": "Clamp",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300406": {
+      "code": "03300406",
+      "path": "images/equipment/03300406.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300406.jpg",
+      "title": "ذره بین",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300407": {
+      "code": "03300407",
+      "path": "images/equipment/03300407.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300407.jpg",
+      "title": "جعبه بکس ۱۶ پارچه",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300408": {
+      "code": "03300408",
+      "path": "images/equipment/03300408.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300408.jpg",
+      "title": "جعبه قلاویز ۶ پارچه",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300409": {
+      "code": "03300409",
+      "path": "images/equipment/03300409.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300409.jpg",
+      "title": "جعبه قلاویز ۳۲ پارچه",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300410": {
+      "code": "03300410",
+      "path": "images/equipment/03300410.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300410.jpg",
+      "title": "جعبه آچار ساعت",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300411": {
+      "code": "03300411",
+      "path": "images/equipment/03300411.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300411.jpg",
+      "title": "جعبه آچار ساعت",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300412": {
+      "code": "03300412",
+      "path": "images/equipment/03300412.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300412.jpg",
+      "title": "جعبه پیچ‌گوشتی ۸ پارچه",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300413": {
+      "code": "03300413",
+      "path": "images/equipment/03300413.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300413.jpg",
+      "title": "ذره بین",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300501": {
+      "code": "03300501",
+      "path": "images/equipment/03300501.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300501.jpg",
+      "title": "تفنگ چسب حرارتی",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300502": {
+      "code": "03300502",
+      "path": "images/equipment/03300502.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300502.jpg",
+      "title": "پانچ کاغذ",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300503": {
+      "code": "03300503",
+      "path": "images/equipment/03300503.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300503.jpg",
+      "title": "دریل شارژی12v",
+      "serial": "77156164",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300504": {
+      "code": "03300504",
+      "path": "images/equipment/03300504.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300504.jpg",
+      "title": "فرز انگشتی",
+      "serial": "20061500353",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300505": {
+      "code": "03300505",
+      "path": "images/equipment/03300505.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300505.jpg",
+      "title": "بارکدخوان",
+      "serial": "G22B71141",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300506": {
+      "code": "03300506",
+      "path": "images/equipment/03300506.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300506.jpg",
+      "title": "FAN 12V",
+      "serial": "PF120138HSL",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300507": {
+      "code": "03300507",
+      "path": "images/equipment/03300507.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300507.jpg",
+      "title": "ترانس پیچ",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300601": {
+      "code": "03300601",
+      "path": "images/equipment/03300601.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300601.jpg",
+      "title": "Thermal Camera",
+      "serial": "639060992",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300602": {
+      "code": "03300602",
+      "path": "images/equipment/03300602.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300602.jpg",
+      "title": "منگنه کوب",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300603": {
+      "code": "03300603",
+      "path": "images/equipment/03300603.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300603.jpg",
+      "title": "Printer",
+      "serial": "E73803dD1N788073",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300604": {
+      "code": "03300604",
+      "path": "images/equipment/03300604.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300604.jpg",
+      "title": "3D Printer",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300605": {
+      "code": "03300605",
+      "path": "images/equipment/03300605.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300605.jpg",
+      "title": "Label Printer",
+      "serial": "254tue219010749",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300606": {
+      "code": "03300606",
+      "path": "images/equipment/03300606.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300606.jpg",
+      "title": "Modem",
+      "serial": "TKW110300211",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300607": {
+      "code": "03300607",
+      "path": "images/equipment/03300607.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300607.jpg",
+      "title": "وایت برد",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300608": {
+      "code": "03300608",
+      "path": "images/equipment/03300608.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300608.jpg",
+      "title": "دوربین",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300609": {
+      "code": "03300609",
+      "path": "images/equipment/03300609.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300609.jpg",
+      "title": "دوربین",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300610": {
+      "code": "03300610",
+      "path": "images/equipment/03300610.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300610.jpg",
+      "title": "Laptop",
+      "serial": "7RL3XY1",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300611": {
+      "code": "03300611",
+      "path": "images/equipment/03300611.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300611.jpg",
+      "title": "کیبورد بی‌سیم",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300612": {
+      "code": "03300612",
+      "path": "images/equipment/03300612.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300612.jpg",
+      "title": "All in one PC",
+      "serial": "Green GAiO24-H432520930105570002",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300613": {
+      "code": "03300613",
+      "path": "images/equipment/03300613.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300613.jpg",
+      "title": "موس و کیبورد بی‌سیم",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300614": {
+      "code": "03300614",
+      "path": "images/equipment/03300614.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300614.jpg",
+      "title": "All in one PC",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300615": {
+      "code": "03300615",
+      "path": "images/equipment/03300615.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300615.jpg",
+      "title": "پانچ کاغذ",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300616": {
+      "code": "03300616",
+      "path": "images/equipment/03300616.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300616.jpg",
+      "title": "پانچ کاغذ",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300701": {
+      "code": "03300701",
+      "path": "images/equipment/03300701.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300701.jpg",
+      "title": "کمد فلزی",
+      "serial": "دو درب",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300702": {
+      "code": "03300702",
+      "path": "images/equipment/03300702.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300702.jpg",
+      "title": "کمد فلزی",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300703": {
+      "code": "03300703",
+      "path": "images/equipment/03300703.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300703.jpg",
+      "title": "میز کار چوبی",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300704": {
+      "code": "03300704",
+      "path": "images/equipment/03300704.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300704.jpg",
+      "title": "میز کار چوبی",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300705": {
+      "code": "03300705",
+      "path": "images/equipment/03300705.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300705.jpg",
+      "title": "صندلی اداری",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300706": {
+      "code": "03300706",
+      "path": "images/equipment/03300706.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300706.jpg",
+      "title": "صندلی اداری",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300707": {
+      "code": "03300707",
+      "path": "images/equipment/03300707.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300707.jpg",
+      "title": "صندلی اداری",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300709": {
+      "code": "03300709",
+      "path": "images/equipment/03300709.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300709.jpg",
+      "title": "میز کار چوبی",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300802": {
+      "code": "03300802",
+      "path": "images/equipment/03300802.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300802.jpg",
+      "title": "SPLIT",
+      "serial": "VKK024 015VNP 0BCR4J2 0011",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300901": {
+      "code": "03300901",
+      "path": "images/equipment/03300901.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300901.jpg",
+      "title": "جعبه کمک اولیه",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300902": {
+      "code": "03300902",
+      "path": "images/equipment/03300902.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300902.jpg",
+      "title": "سطل زباله",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300903": {
+      "code": "03300903",
+      "path": "images/equipment/03300903.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300903.jpg",
+      "title": "محافظ برق",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300904": {
+      "code": "03300904",
+      "path": "images/equipment/03300904.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300904.jpg",
+      "title": "محافظ برق",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300905": {
+      "code": "03300905",
+      "path": "images/equipment/03300905.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300905.jpg",
+      "title": "کپسول آتش نشانی",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03300906": {
+      "code": "03300906",
+      "path": "images/equipment/03300906.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03300906.jpg",
+      "title": "محافظ برق",
+      "serial": "",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز"
+    },
+    "03400102": {
+      "code": "03400102",
+      "path": "images/equipment/03400102.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400102.jpg",
+      "title": "دستگاه تست گردوخاک",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400103": {
+      "code": "03400103",
+      "path": "images/equipment/03400103.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400103.jpg",
+      "title": "دستگاه تست ضربه",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400104": {
+      "code": "03400104",
+      "path": "images/equipment/03400104.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400104.jpg",
+      "title": "دستگاه غوطه وری",
+      "serial": "2023031403",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400105": {
+      "code": "03400105",
+      "path": "images/equipment/03400105.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400105.jpg",
+      "title": "دستگاه تست پاشش آب",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400201": {
+      "code": "03400201",
+      "path": "images/equipment/03400201.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400201.jpg",
+      "title": "Elcometer",
+      "serial": "6TS8202.V3",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400202": {
+      "code": "03400202",
+      "path": "images/equipment/03400202.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400202.jpg",
+      "title": "Micrometer",
+      "serial": "201003760",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400203": {
+      "code": "03400203",
+      "path": "images/equipment/03400203.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400203.jpg",
+      "title": "Micrometer",
+      "serial": "170353664",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400204": {
+      "code": "03400204",
+      "path": "images/equipment/03400204.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400204.jpg",
+      "title": "Micrometer",
+      "serial": "231123241",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400401": {
+      "code": "03400401",
+      "path": "images/equipment/03400401.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400401.jpg",
+      "title": "Torque meter",
+      "serial": "450566",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400402": {
+      "code": "03400402",
+      "path": "images/equipment/03400402.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400402.jpg",
+      "title": "متر",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400403": {
+      "code": "03400403",
+      "path": "images/equipment/03400403.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400403.jpg",
+      "title": "کولیس عقربه‌ای",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400404": {
+      "code": "03400404",
+      "path": "images/equipment/03400404.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400404.jpg",
+      "title": "تراز گونیا",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400405": {
+      "code": "03400405",
+      "path": "images/equipment/03400405.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400405.jpg",
+      "title": "گیره رومیزی",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400406": {
+      "code": "03400406",
+      "path": "images/equipment/03400406.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400406.jpg",
+      "title": "تراز",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400407": {
+      "code": "03400407",
+      "path": "images/equipment/03400407.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400407.jpg",
+      "title": "آچار پرچ",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400408": {
+      "code": "03400408",
+      "path": "images/equipment/03400408.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400408.jpg",
+      "title": "آچار فرانسه بزرگ",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400409": {
+      "code": "03400409",
+      "path": "images/equipment/03400409.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400409.jpg",
+      "title": "آچار فرانسه کوچک",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400410": {
+      "code": "03400410",
+      "path": "images/equipment/03400410.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400410.jpg",
+      "title": "آچار برش",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400411": {
+      "code": "03400411",
+      "path": "images/equipment/03400411.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400411.jpg",
+      "title": "آچار لوله‌گیر",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400412": {
+      "code": "03400412",
+      "path": "images/equipment/03400412.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400412.jpg",
+      "title": "انبر قفلی",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400420": {
+      "code": "03400420",
+      "path": "images/equipment/03400420.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400420.jpg",
+      "title": "جعبه ابزار مهندس امیدی",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400421": {
+      "code": "03400421",
+      "path": "images/equipment/03400421.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400421.jpg",
+      "title": "جعبه ابزار مهندس افروخ",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400501": {
+      "code": "03400501",
+      "path": "images/equipment/03400501.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400501.jpg",
+      "title": "BENCH GRINDER",
+      "serial": "550W",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400502": {
+      "code": "03400502",
+      "path": "images/equipment/03400502.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400502.jpg",
+      "title": "کمپرسور باد",
+      "serial": "GMYL 90l1-2",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400504": {
+      "code": "03400504",
+      "path": "images/equipment/03400504.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400504.jpg",
+      "title": "دریل شارژی18v",
+      "serial": "Psr18li-2",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400601": {
+      "code": "03400601",
+      "path": "images/equipment/03400601.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400601.jpg",
+      "title": "کیس رومیزی",
+      "serial": "2UAV36231P",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400602": {
+      "code": "03400602",
+      "path": "images/equipment/03400602.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400602.jpg",
+      "title": "مانیتور",
+      "serial": "CN-05N1THQDCOO",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400603": {
+      "code": "03400603",
+      "path": "images/equipment/03400603.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400603.jpg",
+      "title": "Laptop",
+      "serial": "ST:FXP92F3",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400604": {
+      "code": "03400604",
+      "path": "images/equipment/03400604.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400604.jpg",
+      "title": "کیبورد",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400605": {
+      "code": "03400605",
+      "path": "images/equipment/03400605.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400605.jpg",
+      "title": "موس",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400606": {
+      "code": "03400606",
+      "path": "images/equipment/03400606.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400606.jpg",
+      "title": "منگنه",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400607": {
+      "code": "03400607",
+      "path": "images/equipment/03400607.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400607.jpg",
+      "title": "منگنه",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400701": {
+      "code": "03400701",
+      "path": "images/equipment/03400701.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400701.jpg",
+      "title": "میز چوبی",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400702": {
+      "code": "03400702",
+      "path": "images/equipment/03400702.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400702.jpg",
+      "title": "میز کار فلزی",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400703": {
+      "code": "03400703",
+      "path": "images/equipment/03400703.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400703.jpg",
+      "title": "کمد چوبی",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400704": {
+      "code": "03400704",
+      "path": "images/equipment/03400704.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400704.jpg",
+      "title": "میز کار فلزی",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400709": {
+      "code": "03400709",
+      "path": "images/equipment/03400709.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400709.jpg",
+      "title": "صندلی بدون دسته",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400710": {
+      "code": "03400710",
+      "path": "images/equipment/03400710.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400710.jpg",
+      "title": "صندلی اداری",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400711": {
+      "code": "03400711",
+      "path": "images/equipment/03400711.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400711.jpg",
+      "title": "صندلی اداری",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400901": {
+      "code": "03400901",
+      "path": "images/equipment/03400901.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400901.jpg",
+      "title": "راه پله فلزی",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400902": {
+      "code": "03400902",
+      "path": "images/equipment/03400902.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400902.jpg",
+      "title": "مخزن پلی اتیلن 500 لیتر",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400903": {
+      "code": "03400903",
+      "path": "images/equipment/03400903.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400903.jpg",
+      "title": "کپسول آتش نشانی",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400904": {
+      "code": "03400904",
+      "path": "images/equipment/03400904.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400904.jpg",
+      "title": "مخزن پلی اتیلن 1000 لیتر",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400905": {
+      "code": "03400905",
+      "path": "images/equipment/03400905.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400905.jpg",
+      "title": "تابلو اعلان",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400906": {
+      "code": "03400906",
+      "path": "images/equipment/03400906.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400906.jpg",
+      "title": "محافظ الکتریکی",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03400907": {
+      "code": "03400907",
+      "path": "images/equipment/03400907.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03400907.jpg",
+      "title": "سطل زباله",
+      "serial": "",
+      "unit": "واحد مکانیک",
+      "city": "شیراز"
+    },
+    "03700602": {
+      "code": "03700602",
+      "path": "images/equipment/03700602.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700602.jpg",
+      "title": "تلویزیون",
+      "serial": "4105796",
+      "unit": "کانکس",
+      "city": "شیراز"
+    },
+    "03700801": {
+      "code": "03700801",
+      "path": "images/equipment/03700801.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700801.jpg",
+      "title": "یخچال دو درب",
+      "serial": "",
+      "unit": "کانکس",
+      "city": "شیراز"
+    },
+    "03700803": {
+      "code": "03700803",
+      "path": "images/equipment/03700803.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700803.jpg",
+      "title": "تخت خواب",
+      "serial": "",
+      "unit": "کانکس",
+      "city": "شیراز"
+    },
+    "03700804": {
+      "code": "03700804",
+      "path": "images/equipment/03700804.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03700804.jpg",
+      "title": "کولر آبی",
+      "serial": "",
+      "unit": "کانکس",
+      "city": "شیراز"
+    },
+    "03200312": {
+      "code": "03200312",
+      "path": "images/equipment/03200312.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200312.jpg",
+      "title": "FLAME DETECTOR",
+      "serial": "519306",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200313": {
+      "code": "03200313",
+      "path": "images/equipment/03200313.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200313.jpg",
+      "title": "FLAME DETECTOR",
+      "serial": "84528",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200314": {
+      "code": "03200314",
+      "path": "images/equipment/03200314.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200314.jpg",
+      "title": "BGD IR RECEIVER ir5000",
+      "serial": "10314-06",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200315": {
+      "code": "03200315",
+      "path": "images/equipment/03200315.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200315.jpg",
+      "title": "BGD IR SOURCE ir5000",
+      "serial": "10313-06",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200316": {
+      "code": "03200316",
+      "path": "images/equipment/03200316.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200316.jpg",
+      "title": "BGD Bracket",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    },
+    "03200317": {
+      "code": "03200317",
+      "path": "images/equipment/03200317.jpg",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/03200317.jpg",
+      "title": "TORQUE METER",
+      "serial": "",
+      "unit": "انبار مرکزی",
+      "city": "شیراز"
+    }
+  },
+  "isolation_fa": "این فایل جدا از equipment.json است. ذخیره آن ردیف‌های تجهیزات (عنوان/وضعیت/holder و ...) را پاک یا جایگزین نمی‌کند.",
+  "loader": {
+    "version": "2026-12-14-loader",
+    "note_fa": "تنظیمات لودر مشترک — فایل اصلی و کیت‌ها از همین JSON می‌خوانند. ویرایش فقط از منیجر.",
+    "files": [
+      "equipment-warehouse-photos.json",
+      "equipment-photos.json"
+    ],
+    "mirrors": [
+      "https://cdn.jsdelivr.net/gh/reisimehdi-bot/Asaatras@main/",
+      "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/",
+      "https://cdn.jsdelivr.net/gh/reisimehdidw-2/Asaatras@main/",
+      "https://raw.githubusercontent.com/reisimehdidw-2/Asaatras/main/",
+      "https://raw.githack.com/reisimehdi-bot/Asaatras/main/"
+    ],
+    "timeoutMs": 12000,
+    "pollMs": 60000,
+    "localFirst": true,
+    "cacheKey": "asa_eq_photos_json_v2"
+  }
+}

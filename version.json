@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-14-eq-photos-json",
+  "version": "2026-12-14-inventory-media",
   "updatedAt": "1405/09/23",
-  "note": "equipment-photos.json loader + cost left 400px"
+  "note": "inventory-media.json + manager tab (photo+datasheet)"
 }

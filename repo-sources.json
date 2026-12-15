@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-12-ui-sync-products",
-  "updatedAt": "1405/09/21",
+  "version": "2026-12-14-loader-in-json",
+  "updatedAt": "1405/09/23",
   "note_fa": "⭐ ریپوی اصلی: reisimehdi-bot/Asaatras | شاخه: main | هماهنگ با UI v15 تب محصولات (خدمات/تایپ/تاریخ ارسالها).",
   "how_to_fa": [
     "اگر آدرس گیت‌هاب عوض شد: فقط repos را عوض کنید.",
@@ -167,6 +167,28 @@
       "remote": [
         "product-returns.json"
       ]
+    },
+    {
+      "id": "equipmentWarehousePhotos",
+      "local": [
+        "./equipment-warehouse-photos.json",
+        "./equipment-photos.json",
+        "./عکس-انبار-تجهیزات.json"
+      ],
+      "remote": [
+        "equipment-warehouse-photos.json",
+        "equipment-photos.json"
+      ]
+    },
+    {
+      "id": "inventoryMedia",
+      "local": [
+        "./inventory-media.json",
+        "./عکس-دیتاشیت-انبار.json"
+      ],
+      "remote": [
+        "inventory-media.json"
+      ]
     }
   ],
   "loader": {
@@ -176,5 +198,24 @@
     "pollMs": 45000,
     "cachePrefix": "asa_cfg_",
     "allowToast": false
+  },
+  "loaderDefaults": {
+    "note_fa": "آینه‌های پیش‌فرض لودر — در JSONهای مدیا فیلد loader اولویت دارد",
+    "mirrors": [
+      "https://cdn.jsdelivr.net/gh/reisimehdi-bot/Asaatras@main/",
+      "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/",
+      "https://cdn.jsdelivr.net/gh/reisimehdidw-2/Asaatras@main/",
+      "https://raw.githubusercontent.com/reisimehdidw-2/Asaatras/main/",
+      "https://raw.githack.com/reisimehdi-bot/Asaatras/main/"
+    ],
+    "mediaFiles": {
+      "equipmentPhotos": [
+        "equipment-warehouse-photos.json",
+        "equipment-photos.json"
+      ],
+      "inventoryMedia": [
+        "inventory-media.json"
+      ]
+    }
   }
 }

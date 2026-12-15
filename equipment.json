@@ -1,9 +1,9 @@
 {
-  "version": "2026-12-14-raisi-photo-fix",
+  "version": "2026-12-14-photo-by-code-clean",
   "updatedAt": "1405/09/23",
   "mode": "patch",
   "totalItems": 337,
-  "note": "Full equipment. Key: code. mode=patch add/update. | status چپویی→خرید از چپویی; strip S/N serial | +6 عودت دکتر رییسی فرم۳۲ + photo DR-RAEIS2",
+  "note": "Full equipment. Key: code. mode=patch add/update. | status چپویی→خرید از چپویی; strip S/N serial | +6 عودت دکتر رییسی فرم۳۲ + photo DR-RAEIS2 | photo fields removed → managed by equipment-photos.json (code.jpg)",
   "items": [
     {
       "eqCat": "furniture",
@@ -4988,7 +4988,6 @@
       "sortOrder": 20,
       "typeSeq": 12,
       "typ": "flame detector",
-      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/DR-RAEIS2.jpg",
       "buyDate": "1405/09/23"
     },
     {
@@ -5005,7 +5004,6 @@
       "sortOrder": 21,
       "typeSeq": 13,
       "typ": "flame detector",
-      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/DR-RAEIS2.jpg",
       "buyDate": "1405/09/23"
     },
     {
@@ -5022,7 +5020,6 @@
       "sortOrder": 22,
       "typeSeq": 14,
       "typ": "bgd ir receiver ir5000",
-      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/DR-RAEIS2.jpg",
       "buyDate": "1405/09/23"
     },
     {
@@ -5039,7 +5036,6 @@
       "sortOrder": 23,
       "typeSeq": 15,
       "typ": "bgd ir source ir5000",
-      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/DR-RAEIS2.jpg",
       "buyDate": "1405/09/23"
     },
     {
@@ -5056,7 +5052,6 @@
       "sortOrder": 24,
       "typeSeq": 16,
       "typ": "bgd bracket",
-      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/DR-RAEIS2.jpg",
       "buyDate": "1405/09/23"
     },
     {
@@ -5073,7 +5068,6 @@
       "sortOrder": 25,
       "typeSeq": 17,
       "typ": "torque meter",
-      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/equipment/DR-RAEIS2.jpg",
       "buyDate": "1405/09/23"
     }
   ]
