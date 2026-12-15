@@ -26704,6 +26704,15 @@ body.tab-customer .cost-branch-bar{ background:#2a1530 !important; margin:0 !imp
 (function(){
   if(window.__ASA_GLOBAL_ERROR_HANDLER__) return;
   window.__ASA_GLOBAL_ERROR_HANDLER__ = true;
+  // پاک‌سازی بنر خالی باقی‌مانده از نسخه‌های قبلی یا خطاهای زمان راه‌اندازی.
+  try{
+    var staleBanner = document.getElementById('asaGlobalErrorBanner');
+    if(staleBanner && !String(staleBanner.textContent || '').trim()){
+      staleBanner.remove();
+    }
+  }catch(cleanupError){
+    console.warn('[ASA] پاک‌سازی بنر قدیمی انجام نشد', cleanupError);
+  }
   function showFaError(msg, tech){
     try{
       // ابتدا خطاهای قابل چشم‌پوشی را فیلتر کن؛ قبل از این مرحله هیچ عنصری به صفحه اضافه نشود.
