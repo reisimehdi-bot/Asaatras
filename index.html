@@ -26706,30 +26706,56 @@ body.tab-customer .cost-branch-bar{ background:#2a1530 !important; margin:0 !imp
   window.__ASA_GLOBAL_ERROR_HANDLER__ = true;
   function showFaError(msg, tech){
     try{
-      console.error('[ASA]', tech || msg);
+      // ابتدا خطاهای قابل چشم‌پوشی را فیلتر کن؛ قبل از این مرحله هیچ عنصری به صفحه اضافه نشود.
+      var message = String(msg || 'خطای ناشناخته');
+      var technicalMessage = String(tech && tech.message || '');
+      console.error('[ASA]', tech || message);
+
+      // خطاهای گذرای زمان راه‌اندازی نباید بنر خالی ایجاد کنند.
+      if (window.__ASA_BOOT_TS && (Date.now() - window.__ASA_BOOT_TS) < 5000) {
+        console.warn('[ASA boot]', message, tech);
+        return;
+      }
+
+      // پیام‌های بی‌ضرر / شناخته‌شده را نادیده بگیر.
+      var ignore = /ResizeObserver|Script error|Loading chunk|Failed to fetch|NetworkError|AbortError|chunk/i;
+      if (ignore.test(message) || ignore.test(technicalMessage)) {
+        console.warn('[ASA ignored]', message);
+        return;
+      }
+
+      // فقط پس از عبور از فیلترها، بنر خطا را ایجاد یا به‌روزرسانی کن.
       var el = document.getElementById('asaGlobalErrorBanner');
       if(!el){
         el = document.createElement('div');
         el.id = 'asaGlobalErrorBanner';
         el.setAttribute('role','alert');
         el.style.cssText = 'position:fixed;bottom:12px;right:12px;left:12px;max-width:480px;margin:auto;z-index:99999;background:#742a2a;color:#fff;padding:12px 14px;border-radius:10px;font-family:Tahoma,sans-serif;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.25);direction:rtl;line-height:1.6';
-        document.body.appendChild(el);
       }
-      // فقط خطاهای واقعی کاربر را نشان بده؛ در ۵ ثانیه اول بعد از بارگذاری نمایش نده (خطاهای گذرای راه‌اندازی)
-      if (window.__ASA_BOOT_TS && (Date.now() - window.__ASA_BOOT_TS) < 5000) {
-        console.warn('[ASA boot]', msg, tech);
-        return;
-      }
-      // پیام‌های بی‌ضرر / شناخته‌شده را نادیده بگیر
-      var ignore = /ResizeObserver|Script error|Loading chunk|Failed to fetch|NetworkError|AbortError|chunk/i;
-      if (ignore.test(String(msg||'')) || ignore.test(String(tech&&tech.message||''))) {
-        console.warn('[ASA ignored]', msg);
-        return;
-      }
-      el.innerHTML = '<strong>خطا</strong>: ' + msg +
-        '<div style="opacity:.85;font-size:11px;margin-top:6px">در صورت تکرار، صفحه را تازه‌سازی کنید. داده‌های ذخیره‌شده پاک نمی‌شوند.</div>' +
-        '<button type="button" onclick="this.parentNode.remove()" style="margin-top:8px;background:#fff;color:#742a2a;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;font-family:inherit">بستن</button>';
-    }catch(e){}
+
+      // متن خطا به‌صورت text درج می‌شود تا محتوای خطا به‌عنوان HTML اجرا نشود.
+      el.replaceChildren();
+      var title = document.createElement('strong');
+      title.textContent = 'خطا: ';
+      el.appendChild(title);
+      el.appendChild(document.createTextNode(message.slice(0, 160)));
+
+      var note = document.createElement('div');
+      note.style.cssText = 'opacity:.85;font-size:11px;margin-top:6px';
+      note.textContent = 'در صورت تکرار، صفحه را تازه‌سازی کنید. داده‌های ذخیره‌شده پاک نمی‌شوند.';
+      el.appendChild(note);
+
+      var close = document.createElement('button');
+      close.type = 'button';
+      close.textContent = 'بستن';
+      close.style.cssText = 'margin-top:8px;background:#fff;color:#742a2a;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;font-family:inherit';
+      close.addEventListener('click', function(){ el.remove(); });
+      el.appendChild(close);
+
+      if (!el.isConnected) document.body.appendChild(el);
+    }catch(e){
+      console.warn('[ASA error handler failed]', e);
+    }
   }
   window.addEventListener('error', function(ev){
     var m = (ev && ev.message) ? String(ev.message) : 'خطای ناشناخته';
