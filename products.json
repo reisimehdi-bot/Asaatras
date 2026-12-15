@@ -1,9 +1,9 @@
 {
-  "version": "2026-12-12-ui-sync-products",
-  "updatedAt": "1405/09/21",
+  "version": "2026-12-15-v16-fix-serial003",
+  "updatedAt": "1405/09/24",
   "mode": "patch",
   "totalItems": 382,
-  "note": "هماهنگ با UI تب محصولات: فیلتر تایپ فقط I/U و U/I در رابط؛ دکمه خدمات محصولات supportReceived/پشتیبانی را با تفکیک کارفرما نشان می‌دهد. برگشت تعمیر از آمار فروش کسر نمی‌شود. originalSendDate + countsAsSale.",
+  "note": "هماهنگ با UI تب محصولات: فیلتر تایپ فقط I/U و U/I در رابط؛ دکمه خدمات محصولات supportReceived/پشتیبانی را با تفکیک کارفرما نشان می‌دهد. برگشت تعمیر از آمار فروش کسر نمی‌شود. originalSendDate + countsAsSale. | fixed 003 serial order (series before type) and type U/I SINK",
   "items": [
     {
       "serial": "RS-FL3100H-002-UI-0200",
@@ -8975,7 +8975,7 @@
       "supportReceived": true
     },
     {
-      "serial": "RS-FL3100H-U-003-0004",
+      "serial": "RS-FL3100H-003-U-0004",
       "model": "آشکارساز",
       "type": "UV/ONLY H",
       "series": "003",
@@ -8999,7 +8999,7 @@
       "supportReceived": false
     },
     {
-      "serial": "RS-FL3100H-U-003-0005",
+      "serial": "RS-FL3100H-003-U-0005",
       "model": "آشکارساز",
       "type": "UV/ONLY H",
       "series": "003",
@@ -9433,9 +9433,9 @@
       "supportReceived": false
     },
     {
-      "serial": "RS-FL3100H-UI-003-0001",
+      "serial": "RS-FL3100H-003-UIS-0001",
       "model": "آشکارساز",
-      "type": "U/I 003 SINK",
+      "type": "U/I SINK",
       "series": "003",
       "partNo": "B-BL-1122A00",
       "svc": "تولید جدید-سینک",
@@ -9457,9 +9457,9 @@
       "supportReceived": false
     },
     {
-      "serial": "RS-FL3100H-UI-003-0002",
+      "serial": "RS-FL3100H-003-UIS-0002",
       "series": "003",
-      "type": "U/I 003 SINK",
+      "type": "U/I SINK",
       "partNo": "B-BL-1122A00",
       "model": "آشکارساز",
       "svcLabel": "تولید جدید-سینک",
@@ -9479,9 +9479,9 @@
       "supportReceived": false
     },
     {
-      "serial": "RS-FL3100H-UI-003-0003",
+      "serial": "RS-FL3100H-003-UIS-0003",
       "model": "آشکارساز",
-      "type": "U/I 003 SINK",
+      "type": "U/I SINK",
       "series": "003",
       "partNo": "B-BL-1122A00",
       "svc": "تولید جدید-سینک",
@@ -9503,9 +9503,9 @@
       "supportReceived": false
     },
     {
-      "serial": "RS-FL3100H-UI-003-0004",
+      "serial": "RS-FL3100H-003-UIS-0004",
       "model": "آشکارساز",
-      "type": "U/I 003 SINK",
+      "type": "U/I SINK",
       "series": "003",
       "partNo": "B-BL-1122A00",
       "svc": "تولید جدید-سینک",
@@ -9527,9 +9527,9 @@
       "supportReceived": false
     },
     {
-      "serial": "RS-FL3100H-UI-003-0005",
+      "serial": "RS-FL3100H-003-UIS-0005",
       "model": "آشکارساز",
-      "type": "U/I 003 SINK",
+      "type": "U/I SINK",
       "series": "003",
       "partNo": "B-BL-1122A00",
       "svc": "تولید جدید-سینک",
@@ -9599,7 +9599,7 @@
       "supportReceived": false
     },
     {
-      "serial": "RS-FL3100H-UI-003-0002",
+      "serial": "RS-FL3100H-003-UI-0002",
       "model": "آشکارساز",
       "type": "U/I",
       "series": "003",

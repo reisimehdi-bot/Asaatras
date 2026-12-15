@@ -1,0 +1,52 @@
+{
+  "version": "2026-12-15-inventory-links",
+  "updatedAt": "1405/09/24",
+  "note_fa": "فقط لینک عکس و دیتاشیت تب انبار. مستقل از inventory.json — موجودی/قیمت را تغییر نمی‌دهد. اولویت بالاتر از inventory-media.json دارد.",
+  "how_to_fa": [
+    "۱) کد کالای انبار را کلید قرار دهید (مثلاً 2000-ICS-0001).",
+    "۲) photo: لینک مستقیم عکس (jpg/webp/png).",
+    "۳) sheet: لینک مستقیم فایل دیتاشیت — PDF یا Excel (xlsx/xls) یا CSV یا ZIP.",
+    "۴) لینک باید raw/jsDelivr باشد نه صفحه blob گیت‌هاب.",
+    "۵) این فایل را در ریشه ریپو با نام inventory-links.json بگذارید؛ از تب «لینک عکس/دیتاشیت» منیجر هم قابل ویرایش است.",
+    "۶) با inventory.json و inventory-media.json تداخل ندارد؛ فقط img/sheet حافظه برنامه را عوض می‌کند."
+  ],
+  "url_help_fa": {
+    "github_correct": "https://raw.githubusercontent.com/USER/REPO/main/path/to/file.jpg",
+    "github_wrong": "https://github.com/USER/REPO/blob/main/path/to/file.jpg  ← این کار نمی‌کند (صفحه وب است نه فایل)",
+    "jsdelivr_ok": "https://cdn.jsdelivr.net/gh/USER/REPO@main/path/to/file.jpg",
+    "allowed_photo": [
+      ".jpg",
+      ".jpeg",
+      ".png",
+      ".webp",
+      ".gif",
+      ".svg"
+    ],
+    "allowed_sheet": [
+      ".pdf"
+    ]
+  },
+  "items": {
+    "_EXAMPLE_DELETE_ME": {
+      "code": "2000-ICS-0001",
+      "title": "نمونه — این کلید را پاک کنید",
+      "photo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/inventory/2000-ICS-0001.jpg",
+      "sheet": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/images/inventory/datasheets/2000-ICS-0001.pdf"
+    }
+  },
+  "sheet_formats_fa": {
+    "supported": [
+      ".pdf",
+      ".xlsx",
+      ".xls",
+      ".xlsm",
+      ".csv",
+      ".doc",
+      ".docx",
+      ".zip",
+      ".txt"
+    ],
+    "note": "در تب انبار دکمه «دانلود دیتاشیت» فایل را دانلود می‌کند. لینک جستجوی گوگل فقط در تب جدید باز می‌شود."
+  },
+  "isolation_fa": "جدا از تب موجودی (inventory.json) و جدا از inventory-media.json. اولویت با inventory-links.json است."
+}

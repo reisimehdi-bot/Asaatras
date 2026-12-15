@@ -213,6 +213,26 @@
     } catch (e) { return null; }
   }
 
+  /* P1-4: اعتبارسنجی سبک قبل از اعمال دادهٔ دریافتی */
+  function validateRemoteData(name, data) {
+    if (data == null || typeof data !== 'object') return false;
+    var keys = Object.keys(data);
+    if (!keys.length) return false;
+    if (Array.isArray(data)) return data.length === 0 || (data[0] != null && typeof data[0] === 'object');
+    if (Array.isArray(data.items)) {
+      if (data.items.length && (data.items[0] == null || typeof data.items[0] !== 'object')) return false;
+      return true;
+    }
+    if (data.byCode && typeof data.byCode === 'object') return true;
+    if (name === 'version' || data.version != null) return true;
+    if (name === 'costs') return true;
+    for (var i = 0; i < keys.length; i++) {
+      var v = data[keys[i]];
+      if (Array.isArray(v) || (v && typeof v === 'object')) return true;
+    }
+    return false;
+  }
+
   function fingerprint(data) {
     try {
       var s = JSON.stringify(data);
@@ -770,6 +790,10 @@
     var to = isLargeSource(src.name) ? LARGE_TIMEOUT_MS : FETCH_TIMEOUT_MS;
     return tryUrls(urls, to)
       .then(function (data) {
+        /* P1-4: اعتبارسنجی قبل از اعمال — دادهٔ خراب نباید جایگزین نسخهٔ سالم شود */
+        if (!validateRemoteData(src.name, data)) {
+          throw new Error('دادهٔ نامعتبر از منبع: ' + src.name);
+        }
         var fp = fingerprint(data);
         var fps = loadFp();
         if (!fromBtn && fps[src.name] === fp) return;
@@ -778,6 +802,7 @@
         })(data) || { n: 0 };
         fps[src.name] = fp;
         saveFp(fps);
+        /* P1-8: last-known-good فقط پس از اعمال موفق */
         saveLastGood(src.name, data);
         results.push({ name: src.name, label: src.label, n: res.n || 0 });
       })
