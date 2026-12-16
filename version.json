@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-15-v16-bom-tabs",
-  "updatedAt": "1405/09/24",
-  "note": "BOM separated: bom-flame.json + bom-torch.json; inventory.json without BOM fields; DM tabs بوم فلیم/تورچ"
+  "version": "2026-12-16-photo-fix",
+  "updatedAt": "1405/09/25",
+  "note": "photo-fix: cleared broken image URLs in equipment-photos/inventory-media; only verified files keep photo links. Upload images/equipment/{code}.jpg and images/inventory/{code}.jpg to restore."
 }
