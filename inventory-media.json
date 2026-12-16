@@ -1,0 +1,38 @@
+{
+  "version": "2026-12-16-photo-fix",
+  "updatedAt": "1405/09/25",
+  "note_fa": "فقط لینک عکس و دیتاشیت تب انبار. در حال حاضر 0 عکس واقعی روی گیت‌هاب موجود است؛ لینک عکس‌های ناموجود خالی شد تا تصویر شکسته نشان داده نشود. پس از آپلود images/inventory/{کد}.jpg لینک را دوباره پر کنید.",
+  "how_to_fa": [
+    "۱) کد کالای انبار را کلید قرار دهید (مثلاً 2000-ICS-0001).",
+    "۲) عکس: images/inventory/{کد}.jpg روی گیت‌هاب آپلود شود.",
+    "۳) دیتاشیت: images/inventory/datasheets/{کد}.pdf",
+    "۴) لینک باید raw/jsDelivr باشد نه صفحه blob.",
+    "۵) از تب «عکس و دیتاشیت انبار» منیجر هم قابل ویرایش است."
+  ],
+  "baseRaw": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/",
+  "photoFolder": "images/inventory/",
+  "sheetFolder": "images/inventory/datasheets/",
+  "photoNaming": "{code}.jpg",
+  "sheetNaming": "{code}.pdf",
+  "defaultPhoto": "",
+  "total": 693,
+  "verifiedCount": 0,
+  "missingCount": 693,
+  "byCode": {},
+  "loader": {
+    "version": "2026-12-14-loader",
+    "note_fa": "تنظیمات لودر مشترک",
+    "files": ["inventory-media.json", "inventory-links.json"],
+    "mirrors": [
+      "https://cdn.jsdelivr.net/gh/reisimehdi-bot/Asaatras@main/",
+      "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/",
+      "https://cdn.jsdelivr.net/gh/reisimehdidw-2/Asaatras@main/",
+      "https://raw.githubusercontent.com/reisimehdidw-2/Asaatras/main/"
+    ],
+    "timeoutMs": 12000,
+    "pollMs": 60000,
+    "localFirst": true,
+    "cacheKey": "asa_inv_media_json_v2"
+  },
+  "isolation_fa": "این فایل فقط لینک عکس/دیتاشیت است و inventory.json (موجودی/قیمت) را تغییر نمی‌دهد."
+}
