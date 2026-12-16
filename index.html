@@ -156,7 +156,7 @@
 html,body{height:100%;font-family:'Vazirmatn',Tahoma,sans-serif;background:var(--page-bg);color:var(--text-dark);font-size:14px;direction:rtl;overflow-x:hidden;}
 button{font-family:inherit;cursor:pointer;border:none;background:none;}
 input{font-family:inherit;}
-.header{height:20mm;min-height:78px;background:linear-gradient(145deg,#5a4030 0%,var(--hdr-1) 42%,var(--hdr-2) 100%);display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:5000;box-shadow:0 2px 10px rgba(90,64,48,0.28),inset 0 1px 0 rgba(255,255,255,0.12);}
+.header{height:20mm;min-height:78px;background:linear-gradient(145deg,#5a4030 0%,var(--hdr-1) 42%,var(--hdr-2) 100%);display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:5000;box-shadow:inset 0 1px 0 rgba(255,255,255,0.12);border-bottom:none;}
 .header-left{display:flex;align-items:center;gap:5px;flex-shrink:0;}
 .header-center{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;}
 
@@ -5141,7 +5141,7 @@ tr.trk-row-repair-company td.trk-sticky-col{
 
 /* —— هدر فیلتر‌دار تب محصولات (دسکتاپ) + موبایل اسکرول افقی —— */
 body.tab-bom .trk-filter-zone,
-#trkFilterZone.trk-filter-zone{
+body.tab-bom #trkFilterZone.trk-filter-zone{
   display:block !important;
   visibility:visible !important;
   opacity:1 !important;
@@ -5155,6 +5155,18 @@ body.tab-bom .trk-filter-zone,
   border-radius:0 !important;
   border-bottom:2px solid color-mix(in srgb, var(--hdr-1) 70%, #000) !important;
   box-shadow:0 3px 10px rgba(60,40,30,0.18) !important;
+}
+/* خارج از تب محصولات: نوار فیلتر قهوه‌ای دیده نشود */
+body:not(.tab-bom) #trkFilterZone,
+body:not(.tab-bom) .trk-filter-zone{
+  display:none !important;
+  height:0 !important;
+  min-height:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:none !important;
+  box-shadow:none !important;
+  overflow:hidden !important;
 }
 .trk-filter-title{display:none !important;height:0 !important;padding:0 !important;margin:0 !important;overflow:hidden !important;}
 body.tab-bom .trk-filter-row{
@@ -26707,14 +26719,6 @@ body.tab-customer .cost-branch-bar{ background:#2a1530 !important; margin:0 !imp
   function showFaError(msg, tech){
     try{
       console.error('[ASA]', tech || msg);
-      var el = document.getElementById('asaGlobalErrorBanner');
-      if(!el){
-        el = document.createElement('div');
-        el.id = 'asaGlobalErrorBanner';
-        el.setAttribute('role','alert');
-        el.style.cssText = 'position:fixed;bottom:12px;right:12px;left:12px;max-width:480px;margin:auto;z-index:99999;background:#742a2a;color:#fff;padding:12px 14px;border-radius:10px;font-family:Tahoma,sans-serif;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.25);direction:rtl;line-height:1.6';
-        document.body.appendChild(el);
-      }
       // فقط خطاهای واقعی کاربر را نشان بده؛ در ۵ ثانیه اول بعد از بارگذاری نمایش نده (خطاهای گذرای راه‌اندازی)
       if (window.__ASA_BOOT_TS && (Date.now() - window.__ASA_BOOT_TS) < 5000) {
         console.warn('[ASA boot]', msg, tech);
@@ -26725,6 +26729,14 @@ body.tab-customer .cost-branch-bar{ background:#2a1530 !important; margin:0 !imp
       if (ignore.test(String(msg||'')) || ignore.test(String(tech&&tech.message||''))) {
         console.warn('[ASA ignored]', msg);
         return;
+      }
+      var el = document.getElementById('asaGlobalErrorBanner');
+      if(!el){
+        el = document.createElement('div');
+        el.id = 'asaGlobalErrorBanner';
+        el.setAttribute('role','alert');
+        el.style.cssText = 'position:fixed;bottom:12px;right:12px;left:12px;max-width:480px;margin:auto;z-index:99999;background:#742a2a;color:#fff;padding:12px 14px;border-radius:10px;font-family:Tahoma,sans-serif;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.25);direction:rtl;line-height:1.6';
+        document.body.appendChild(el);
       }
       el.innerHTML = '<strong>خطا</strong>: ' + msg +
         '<div style="opacity:.85;font-size:11px;margin-top:6px">در صورت تکرار، صفحه را تازه‌سازی کنید. داده‌های ذخیره‌شده پاک نمی‌شوند.</div>' +
@@ -33363,12 +33375,15 @@ body.tab-equip #equipPanel tbody tr td{
   background: var(--row-bg, #fffefb) !important;
 }
 body.tab-equip #equipPanel #eqTable tbody tr:not(.eq-unit-sep):not(.eq-cat-sep):hover td,
-body.tab-equip #equipPanel tbody tr:hover td{
+body.tab-equip #equipPanel tbody tr:not(.eq-unit-sep):not(.eq-cat-sep):hover td{
   background: var(--row-hover, #f7f0e6) !important;
 }
 body.tab-equip #equipPanel #eqTable tbody tr.eq-unit-sep td,
 body.tab-equip #equipPanel #eqTable tbody tr.eq-cat-sep td{
-  background: inherit !important;
+  /* قبلاً inherit خط قهوه‌ای را حذف می‌کرد — رنگ هدر اجباری است */
+  background: linear-gradient(135deg, var(--hdr-1, #5c4a3a), var(--hdr-2, #7a6550)) !important;
+  background-color: var(--hdr-1, #5c4a3a) !important;
+  color: #fff !important;
 }
 
 /* —— فونت تب تجهیزات: پررنگ بدون بزرگ‌تر شدن سایز —— */
@@ -34719,5 +34734,172 @@ body.tab-equip #equipPanel #eqTable tbody tr.eq-cat-sep .eq-unit-sep-n{
   margin-right: 4px !important;
 }
 </style>
+
+
+
+
+
+
+
+
+<style id="asa-eq-sep-force-visible">
+/* خط قهوه‌ای جداکننده شاخه/واحد — اجباری و قابل‌دیدن */
+body.tab-equip #equipPanel #eqTable tbody tr.eq-unit-sep,
+body.tab-equip #equipPanel #eqTable tbody tr.eq-cat-sep{
+  display: table-row !important;
+  visibility: visible !important;
+  height: 12px !important;
+  max-height: 12px !important;
+  min-height: 12px !important;
+}
+body.tab-equip #equipPanel #eqTable tbody tr.eq-unit-sep > td,
+body.tab-equip #equipPanel #eqTable tbody tr.eq-cat-sep > td{
+  display: table-cell !important;
+  visibility: visible !important;
+  height: 12px !important;
+  max-height: 12px !important;
+  min-height: 12px !important;
+  line-height: 12px !important;
+  padding: 0 12px !important;
+  border: none !important;
+  background: linear-gradient(135deg, var(--hdr-1, #5c4a3a), var(--hdr-2, #7a6550)) !important;
+  background-color: var(--hdr-1, #5c4a3a) !important;
+  color: #fff !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  vertical-align: middle !important;
+  opacity: 1 !important;
+}
+body.tab-equip #equipPanel #eqTable tbody tr.eq-unit-sep:hover > td,
+body.tab-equip #equipPanel #eqTable tbody tr.eq-cat-sep:hover > td{
+  background: linear-gradient(135deg, var(--hdr-1, #5c4a3a), var(--hdr-2, #7a6550)) !important;
+  background-color: var(--hdr-1, #5c4a3a) !important;
+}
+body.tab-equip #equipPanel #eqTable tbody tr.eq-unit-sep .eq-unit-sep-lab,
+body.tab-equip #equipPanel #eqTable tbody tr.eq-cat-sep .eq-unit-sep-lab,
+body.tab-equip #equipPanel #eqTable tbody tr.eq-unit-sep .eq-unit-sep-n,
+body.tab-equip #equipPanel #eqTable tbody tr.eq-cat-sep .eq-unit-sep-n{
+  color: #fff !important;
+  display: inline !important;
+  visibility: visible !important;
+  font-weight: 900 !important;
+  font-size: 10px !important;
+  line-height: 12px !important;
+}
+</style>
+
+
+<style id="asa-kill-global-bottom-brown-line">
+/* خط/نوار قهوه‌ای سراسری پایین — حذف در همه تب‌ها */
+html, body{
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+html::before, html::after, body::before, body::after{
+  content: none !important;
+  display: none !important;
+}
+/* هدر: بدون سایه/خط زیرین که شبیه نوار قهوه‌ای شود */
+.header{
+  border-bottom: none !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12) !important;
+}
+/* پنل‌های تب‌های غیرفعال هیچ فضای قهوه‌ای نگذارند */
+body:not(.tab-bom) #trackingPanel,
+body:not(.tab-bom) #trkFilterZone,
+body:not(.tab-bom) .trk-filter-zone,
+body:not(.tab-bom) .trk-list-header{
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  background: transparent !important;
+}
+body:not(.tab-equip) #equipPanel,
+body:not(.tab-equip) #equipPanel .eq-side-filters,
+body:not(.tab-equip) #equipPanel .eq-hscroll-top{
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  overflow: hidden !important;
+  background: transparent !important;
+}
+body:not(.tab-customer) #customerPanel,
+body:not(.tab-customer) #customerPanel .cost-branch-bar{
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  overflow: hidden !important;
+  background: transparent !important;
+}
+/* نوار انتخاب/ارسال وقتی مخفی است فضا نگیرد */
+.selection-panel:not(.show),
+.floating-send-wrap:not(.show),
+.floating-send:not(.show){
+  display: none !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+/* table-wrap بدون حاشیه قهوه‌ای اضافه در پایین */
+.table-wrap{
+  border-bottom-color: var(--border-soft, #d2c2ae) !important;
+  box-shadow: 0 2px 8px rgba(107,88,71,0.06) !important;
+}
+</style>
+
+
+<style id="asa-hide-empty-error-banner">
+/* نوار قهوه‌ای خالی پایین (باگ بنر خطا) — محو کامل */
+#asaGlobalErrorBanner:empty,
+#asaGlobalErrorBanner:not(:has(*)):not(:has(strong)){
+  display: none !important;
+  height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+/* اگر هنوز خالی/بدون متن است */
+#asaGlobalErrorBanner{
+  /* فقط وقتی محتوا دارد دیده شود */
+}
+</style>
+<script id="asa-remove-empty-error-banner">
+(function(){
+  function scrub(){
+    try{
+      var el = document.getElementById('asaGlobalErrorBanner');
+      if(!el) return;
+      var t = (el.textContent || '').replace(/\s+/g,'').trim();
+      if(!t || t.length < 3){
+        el.remove();
+      }
+    }catch(e){}
+  }
+  scrub();
+  setTimeout(scrub, 200);
+  setTimeout(scrub, 1000);
+  setTimeout(scrub, 3000);
+  document.addEventListener('DOMContentLoaded', scrub);
+})();
+</script>
 
 </html>
