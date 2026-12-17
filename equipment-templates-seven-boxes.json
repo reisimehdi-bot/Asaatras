@@ -1,0 +1,154 @@
+{
+  "version": "2026-12-17-equipment-templates-v1",
+  "updatedAt": "2026-12-17",
+  "note": "قلم مادر برای مشخصات مشترک تجهیزات؛ اطلاعات اختصاصی و تاریخچه در هر کد اموال باقی می‌ماند.",
+  "items": [
+    {
+      "id": "ET-E37C60801D",
+      "eqCat": "furniture",
+      "title": "صندلی بدون دسته",
+      "brand": "",
+      "status": "صندلی بار"
+    },
+    {
+      "id": "ET-4996033238",
+      "eqCat": "furniture",
+      "title": "صندلی صبحانه",
+      "brand": "پلاستیکی",
+      "status": ""
+    },
+    {
+      "id": "ET-C3EAB93DF5",
+      "eqCat": "electrical",
+      "title": "OSCILLOSCOPE",
+      "brand": "RIGOL DS1102",
+      "status": ""
+    },
+    {
+      "id": "ET-077FC1AAA7",
+      "eqCat": "office",
+      "title": "منگنه",
+      "brand": "KANGRO B9",
+      "status": ""
+    },
+    {
+      "id": "ET-212EC67610",
+      "eqCat": "office",
+      "title": "موس و کیبورد وای‌فای",
+      "brand": "KAISER KMW-494",
+      "status": ""
+    },
+    {
+      "id": "ET-036066540F",
+      "eqCat": "welfare",
+      "title": "بخاری برقی فن‌دار",
+      "brand": "PARS KHAZAR CH200TM",
+      "status": ""
+    },
+    {
+      "id": "ET-A3D466C1A5",
+      "eqCat": "furniture",
+      "title": "میز اداری",
+      "brand": "MDF",
+      "status": ""
+    },
+    {
+      "id": "ET-D957FB109C",
+      "eqCat": "furniture",
+      "title": "صندلی اداری",
+      "brand": "چرمی",
+      "status": ""
+    },
+    {
+      "id": "ET-2A03D93A47",
+      "eqCat": "facility",
+      "title": "سطل زباله",
+      "brand": "",
+      "status": ""
+    },
+    {
+      "id": "ET-86182895C3",
+      "eqCat": "office",
+      "title": "دوربین",
+      "brand": "sayax",
+      "status": ""
+    },
+    {
+      "id": "ET-8CA18D89FB",
+      "eqCat": "furniture",
+      "title": "صندلی بدون دسته",
+      "brand": "",
+      "status": "چرم/چرخان"
+    },
+    {
+      "id": "ET-7749023FC1",
+      "eqCat": "furniture",
+      "title": "صندلی مهمان",
+      "brand": "",
+      "status": ""
+    },
+    {
+      "id": "ET-7232EA2EC2",
+      "eqCat": "furniture",
+      "title": "صندلی اداری",
+      "brand": "",
+      "status": ""
+    },
+    {
+      "id": "ET-A16F44BFAC",
+      "eqCat": "furniture",
+      "title": "میز کار فلزی",
+      "brand": "palet car",
+      "status": "200*80cm"
+    },
+    {
+      "id": "ET-9AA7D6799E",
+      "eqCat": "electrical",
+      "title": "هیتر و هویه هوای گرم",
+      "brand": "Bakon Bk701d",
+      "status": ""
+    },
+    {
+      "id": "ET-F06D65FED4",
+      "eqCat": "mechanical",
+      "title": "Clamp",
+      "brand": "Somo SM109",
+      "status": "گیره نگه دارنده"
+    },
+    {
+      "id": "ET-A1E2D54335",
+      "eqCat": "mechanical",
+      "title": "ذره بین",
+      "brand": "somo",
+      "status": ""
+    },
+    {
+      "id": "ET-0218AC9610",
+      "eqCat": "office",
+      "title": "پانچ کاغذ",
+      "brand": "Kangoro",
+      "status": ""
+    },
+    {
+      "id": "ET-A3F5046722",
+      "eqCat": "furniture",
+      "title": "میز کار چوبی",
+      "brand": "100*255 CM",
+      "status": "همراه دو دراور 4 کشو 100*50"
+    },
+    {
+      "id": "ET-99E0D8201F",
+      "eqCat": "facility",
+      "title": "محافظ برق",
+      "brand": "BEHDAD 4CH",
+      "status": ""
+    },
+    {
+      "id": "ET-2F2060D73E",
+      "eqCat": "furniture",
+      "title": "باکس تجهیزات",
+      "brand": "MDF 2*1",
+      "status": "جنس: چوب MDF؛ دو طبقه؛ رنگ: سفید؛ توضیح: باکس نظم تجهیزات"
+    }
+  ]
+}
