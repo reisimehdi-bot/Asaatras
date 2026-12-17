@@ -368,6 +368,34 @@
     return isNaN(n) ? null : n;
   }
 
+  /* بازکردن ساختار «قلم مادر + اقلام وابسته» پیش از ورود داده به رابط کاربری */
+  function expandTemplateData(data) {
+    if (!data || !Array.isArray(data.items) || !Array.isArray(data.templates) || !data.templates.length) return data;
+    var byId = Object.create(null);
+    data.templates.forEach(function (tpl) {
+      if (!tpl || !tpl.id) return;
+      var fields = tpl.fields && typeof tpl.fields === 'object' ? tpl.fields : null;
+      if (!fields) {
+        fields = {};
+        Object.keys(tpl).forEach(function (k) { if (k !== 'id') fields[k] = tpl[k]; });
+      }
+      byId[String(tpl.id)] = fields;
+    });
+    var out = Object.assign({}, data);
+    out.items = data.items.map(function (raw) {
+      if (!raw || !raw.templateId) return raw;
+      var inherited = byId[String(raw.templateId)];
+      if (!inherited) return raw;
+      var row = Object.assign({}, inherited, raw);
+      delete row.templateId;
+      return row;
+    });
+    delete out.templates;
+    delete out.templateMode;
+    out.totalItems = out.items.length;
+    return out;
+  }
+
   function getItemArrays() {
     var list = [];
     function push(a) {
@@ -393,6 +421,7 @@
 
   /* —— انبار: موجودی و قیمت (افزودن ردیف جدید هم) —— */
   function applyInventory(data) {
+    data = expandTemplateData(data);
     if (!data || !Array.isArray(data.items) || !data.items.length) return { n: 0 };
     var map = {};
     data.items.forEach(function (it) {
@@ -424,12 +453,14 @@
             ch = true;
           }
         }
-        ['title', 'faName', 'group', 'family', 'unit', 'maker', 'commercial', 'spec'].forEach(function (f) {
+        ['title', 'faName', 'group', 'family', 'unit', 'maker', 'commercial', 'spec', 'keywords', 'desc', 'material', 'img', 'sheet'].forEach(function (f) {
           if (src[f] != null && src[f] !== '' && item[f] !== src[f]) {
             item[f] = src[f];
             ch = true;
           }
         });
+        if (src.faName && item.name !== src.faName) { item.name = src.faName; ch = true; }
+        if (src.commercial && !item.partNo) { item.partNo = src.commercial; ch = true; }
         if (ch) n++;
       });
     });
@@ -490,8 +521,10 @@
 
   function applyProducts(data) {
     if (!data || !Array.isArray(data.items) || !data.items.length) return { n: 0 };
+    var packedData = data;
+    data = expandTemplateData(data);
     try {
-      localStorage.setItem(PROD_KEY, JSON.stringify(data));
+      localStorage.setItem(PROD_KEY, JSON.stringify(packedData));
     } catch (e) {}
     window.__ASA_REMOTE_PRODUCTS = data;
 
@@ -507,7 +540,7 @@
     var fields = [
       'serial', 'sendDate', 'returnDate', 'enterDate', 'svcLabel', 'svc', 'dest', 'customer',
       'model', 'partNo', 'status', 'expert', 'phone', 'requestNo', 'address', 'note', 'qty',
-      'initSerial', 'finalSerial'
+      'initSerial', 'finalSerial', 'packBatch', 'packLabel', 'sold'
     ];
     var mode = String(data.mode || 'patch');
 

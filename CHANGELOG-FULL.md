@@ -116,3 +116,33 @@
 - index.html
 - products.json
 - version.json
+
+
+## 1405/09/01 — ثبت تجهیزات جدید
+- ثبت ۷ باکس تجهیزات MDF 2*1، چوبی، دوطبقه و سفید در واحد مونتاژ و تولید؛ تحویل خانم بنایی؛ قیمت هر عدد ۲٬۵۰۰٬۰۰۰ تومان؛ علت خرید: نظم‌دهی به تجهیزات اندازه‌گیری.
+- ثبت یک مجموعه موس و کیبورد در واحد مکانیک / شاخه اداری؛ تحویل آقای رضا پور؛ بهای خرید ۱٬۸۰۰٬۰۰۰ تومان.
+- ثبت یک فن ۱۲ ولت در واحد مکانیک / شاخه ابزار برقی؛ جهت تهویه اتاق تولید.
+- همگام‌سازی equipment.json، equipment-passports.json، passports.json، index.html و فرم شناسنامه فایل‌منیجر.
+
+
+## 2026-12-17 — ساختار مشخصات مادر تجهیزات
+- ایجاد `equipment-templates.json` برای نگهداری یک‌باره مشخصات مشترک کالاهای تکراری.
+- افزودن `templateId` به اقلام وابسته؛ اطلاعات اختصاصی، کد اموال و شناسنامه/تاریخچه هر قلم مستقل باقی می‌ماند.
+- انتقال مشخصات تکراری ۲۱ گروه شامل ۷۱ قلم به الگوهای مادر (از جمله ۷ باکس MDF و گروه‌های میز و صندلی).
+- افزودن پشتیبانی از الگوها در بارگذاری انبار، فایل‌منیجر و Service Worker.
+
+
+### 2026-12-17 — Inventory & Production template references
+Added reversible parent-template references to `inventory.json` and `products.json`. Runtime loaders expand rows before rendering and the data manager compacts data on export/push. Per-item stock, price, code, serial, destinations and histories remain on individual records.
+
+
+## 2026-12-17 — فشرده‌سازی ارجاعی انبار، تولید و BOM
+- `inventory.json` و `products.json` از ساختار مادر/وابسته استفاده می‌کنند؛ موجودی، قیمت، کد کالا، سریال، مقصد و تاریخچه در هر ردیف مستقل می‌مانند.
+- `bom-flame.json` و `bom-torch.json` مشخصات مشترک کالا (عنوان، نام فارسی، گروه، خانواده، کد تجاری، قیمت و واحد) را با `code` از `inventory.json` می‌خوانند؛ فقط مقادیر اختصاصی BOM در هر ردیف ذخیره می‌شوند.
+- فایل‌منیجر داده‌های دو تب BOM را پیش از نمایش از روی موجودی باز می‌کند و هنگام خروجی دوباره به قالب فشرده `code-v1` تبدیل می‌کند.
+- ردیف‌های BOM، کدهای کالا، تعداد، لایه، موقعیت، دیزایناتور و پرچم‌ها حذف یا ادغام نشده‌اند.
+
+## 2026-12-17 — Equipment search duplicate-title fix
+- Fixed supplemental equipment hydration to deduplicate by unique asset code / source row ID, never by shared title.
+- All seven MDF equipment boxes (03300710–03300716) now remain separate searchable rows.
+- Equipment search uses character normalization only; synonym expansion was removed.

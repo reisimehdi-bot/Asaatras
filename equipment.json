@@ -1,9 +1,9 @@
 {
-  "version": "2026-12-14-photo-by-code-clean",
-  "updatedAt": "1405/09/23",
+  "version": "2026-12-17-equipment-templates-v1",
+  "updatedAt": "2026-12-17",
   "mode": "patch",
-  "totalItems": 337,
-  "note": "Full equipment. Key: code. mode=patch add/update. | status چپویی→خرید از چپویی; strip S/N serial | +6 عودت دکتر رییسی فرم۳۲ + photo DR-RAEIS2 | photo fields removed → managed by equipment-photos.json (code.jpg)",
+  "totalItems": 346,
+  "note": "مشخصات تکراری تجهیزات در equipment-templates.json نگهداری می‌شود؛ هر قلم دارای کد و تاریخچه مستقل است.",
   "items": [
     {
       "eqCat": "furniture",
@@ -21,139 +21,112 @@
       "typ": "میز صبحانه"
     },
     {
-      "eqCat": "furniture",
       "code": "03800721",
       "asset": "03800721",
-      "title": "صندلی بدون دسته",
-      "brand": "",
       "serial": "چرم/چرخان",
-      "status": "صندلی بار",
       "holder": "آقای کرمی",
       "unit": "آشپزخانه",
       "city": "شیراز",
       "sortOrder": 25,
       "typeSeq": 21,
-      "typ": "صندلی"
+      "typ": "صندلی",
+      "templateId": "ET-E37C60801D"
     },
     {
-      "eqCat": "furniture",
       "code": "03800722",
       "asset": "03800722",
-      "title": "صندلی صبحانه",
-      "brand": "پلاستیکی",
       "serial": "150",
-      "status": "",
       "holder": "آقای کرمی",
       "unit": "آشپزخانه",
       "city": "شیراز",
       "sortOrder": 26,
       "typeSeq": 22,
-      "typ": "صندلی"
+      "typ": "صندلی",
+      "templateId": "ET-4996033238"
     },
     {
-      "eqCat": "furniture",
       "code": "03800723",
       "asset": "03800723",
-      "title": "صندلی صبحانه",
-      "brand": "پلاستیکی",
       "serial": "143",
-      "status": "",
       "holder": "آقای کرمی",
       "unit": "آشپزخانه",
       "city": "شیراز",
       "sortOrder": 27,
       "typeSeq": 23,
-      "typ": "صندلی"
+      "typ": "صندلی",
+      "templateId": "ET-4996033238"
     },
     {
-      "eqCat": "furniture",
       "code": "03800724",
       "asset": "03800724",
-      "title": "صندلی صبحانه",
-      "brand": "پلاستیکی",
       "serial": "144",
-      "status": "",
       "holder": "آقای کرمی",
       "unit": "آشپزخانه",
       "city": "شیراز",
       "sortOrder": 28,
       "typeSeq": 24,
-      "typ": "صندلی"
+      "typ": "صندلی",
+      "templateId": "ET-4996033238"
     },
     {
-      "eqCat": "furniture",
       "code": "03800725",
       "asset": "03800725",
-      "title": "صندلی صبحانه",
-      "brand": "پلاستیکی",
       "serial": "145",
-      "status": "",
       "holder": "آقای کرمی",
       "unit": "آشپزخانه",
       "city": "شیراز",
       "sortOrder": 29,
       "typeSeq": 25,
-      "typ": "صندلی"
+      "typ": "صندلی",
+      "templateId": "ET-4996033238"
     },
     {
-      "eqCat": "furniture",
       "code": "03800726",
       "asset": "03800726",
-      "title": "صندلی صبحانه",
-      "brand": "پلاستیکی",
       "serial": "146",
-      "status": "",
       "holder": "آقای کرمی",
       "unit": "آشپزخانه",
       "city": "شیراز",
       "sortOrder": 30,
       "typeSeq": 26,
-      "typ": "صندلی"
+      "typ": "صندلی",
+      "templateId": "ET-4996033238"
     },
     {
-      "eqCat": "furniture",
       "code": "03800727",
       "asset": "03800727",
-      "title": "صندلی صبحانه",
-      "brand": "پلاستیکی",
       "serial": "147",
-      "status": "",
       "holder": "آقای کرمی",
       "unit": "آشپزخانه",
       "city": "شیراز",
       "sortOrder": 31,
       "typeSeq": 27,
-      "typ": "صندلی"
+      "typ": "صندلی",
+      "templateId": "ET-4996033238"
     },
     {
-      "eqCat": "furniture",
       "code": "03800728",
       "asset": "03800728",
-      "title": "صندلی صبحانه",
-      "brand": "پلاستیکی",
       "serial": "148",
-      "status": "",
       "holder": "آقای کرمی",
       "unit": "آشپزخانه",
       "city": "شیراز",
       "sortOrder": 32,
       "typeSeq": 28,
-      "typ": "صندلی"
+      "typ": "صندلی",
+      "templateId": "ET-4996033238"
     },
     {
-      "eqCat": "furniture",
       "code": "03800729",
       "asset": "03800729",
-      "title": "صندلی صبحانه",
-      "brand": "پلاستیکی",
       "serial": "149",
-      "status": "",
       "holder": "آقای کرمی",
       "unit": "آشپزخانه",
       "city": "شیراز",
       "sortOrder": 33,
       "typeSeq": 29,
-      "typ": "صندلی"
+      "typ": "صندلی",
+      "templateId": "ET-4996033238"
     },
     {
       "eqCat": "welfare",
@@ -426,19 +399,16 @@
       "typ": "hand test pump"
     },
     {
-      "eqCat": "electrical",
       "code": "03200202",
       "asset": "03200202",
-      "title": "OSCILLOSCOPE",
-      "brand": "RIGOL DS1102",
       "serial": "DS 1ZE250501518",
-      "status": "",
       "holder": "مهدی رییسی",
       "unit": "انبار مرکزی",
       "city": "شیراز",
       "sortOrder": 9,
       "typeSeq": 2,
-      "typ": "اسیلوسکوپ"
+      "typ": "اسیلوسکوپ",
+      "templateId": "ET-C3EAB93DF5"
     },
     {
       "eqCat": "electrical",
@@ -1146,19 +1116,16 @@
       "typ": "ماشین حساب"
     },
     {
-      "eqCat": "office",
       "code": "03200606",
       "asset": "03200606",
-      "title": "منگنه",
-      "brand": "KANGRO B9",
       "serial": "",
-      "status": "",
       "holder": "مهدی رییسی",
       "unit": "انبار مرکزی",
       "city": "شیراز",
       "sortOrder": 35,
       "typeSeq": 1,
-      "typ": "منگنه"
+      "typ": "منگنه",
+      "templateId": "ET-077FC1AAA7"
     },
     {
       "eqCat": "office",
@@ -1191,19 +1158,16 @@
       "typ": "switch hdmi"
     },
     {
-      "eqCat": "office",
       "code": "03200609",
       "asset": "03200609",
-      "title": "موس و کیبورد وای‌فای",
-      "brand": "KAISER KMW-494",
       "serial": "WIFI",
-      "status": "",
       "holder": "مهدی رییسی",
       "unit": "انبار مرکزی",
       "city": "شیراز",
       "sortOrder": 45,
       "typeSeq": 1,
-      "typ": "موس و کیبورد"
+      "typ": "موس و کیبورد",
+      "templateId": "ET-212EC67610"
     },
     {
       "eqCat": "office",
@@ -1251,34 +1215,28 @@
       "typ": "بخاری برقی"
     },
     {
-      "eqCat": "welfare",
       "code": "03200802",
       "asset": "03200802",
-      "title": "بخاری برقی فن‌دار",
-      "brand": "PARS KHAZAR CH200TM",
       "serial": "2175260",
-      "status": "",
       "holder": "مهدی رییسی",
       "unit": "انبار مرکزی",
       "city": "شیراز",
       "sortOrder": 7,
       "typeSeq": 2,
-      "typ": "بخاری برقی"
+      "typ": "بخاری برقی",
+      "templateId": "ET-036066540F"
     },
     {
-      "eqCat": "welfare",
       "code": "03200803",
       "asset": "03200803",
-      "title": "بخاری برقی فن‌دار",
-      "brand": "PARS KHAZAR CH200TM",
       "serial": "1161270",
-      "status": "",
       "holder": "مهدی رییسی",
       "unit": "انبار مرکزی",
       "city": "شیراز",
       "sortOrder": 8,
       "typeSeq": 3,
-      "typ": "بخاری برقی"
+      "typ": "بخاری برقی",
+      "templateId": "ET-036066540F"
     },
     {
       "eqCat": "welfare",
@@ -1461,19 +1419,16 @@
       "typ": "موس"
     },
     {
-      "eqCat": "office",
       "code": "03500608",
       "asset": "03500608",
-      "title": "موس و کیبورد وای‌فای",
-      "brand": "KAISER KMW-494",
       "serial": "WIFI",
-      "status": "",
       "holder": "خانم حسینی",
       "unit": "حسابداری",
       "city": "شیراز",
       "sortOrder": 46,
       "typeSeq": 2,
-      "typ": "موس و کیبورد"
+      "typ": "موس و کیبورد",
+      "templateId": "ET-212EC67610"
     },
     {
       "eqCat": "office",
@@ -1506,34 +1461,28 @@
       "typ": "دراور"
     },
     {
-      "eqCat": "furniture",
       "code": "03500702",
       "asset": "03500702",
-      "title": "میز اداری",
-      "brand": "MDF",
       "serial": "160*80CM",
-      "status": "",
       "holder": "خانم سلمان پور",
       "unit": "حسابداری",
       "city": "شیراز",
       "sortOrder": 35,
       "typeSeq": 2,
-      "typ": "میز اداری"
+      "typ": "میز اداری",
+      "templateId": "ET-A3D466C1A5"
     },
     {
-      "eqCat": "furniture",
       "code": "03500703",
       "asset": "03500703",
-      "title": "میز اداری",
-      "brand": "MDF",
       "serial": "160*80CM",
-      "status": "",
       "holder": "خانم حسینی",
       "unit": "حسابداری",
       "city": "شیراز",
       "sortOrder": 36,
       "typeSeq": 3,
-      "typ": "میز اداری"
+      "typ": "میز اداری",
+      "templateId": "ET-A3D466C1A5"
     },
     {
       "eqCat": "furniture",
@@ -1566,34 +1515,28 @@
       "typ": "دراور"
     },
     {
-      "eqCat": "furniture",
       "code": "03500713",
       "asset": "03500713",
-      "title": "صندلی اداری",
-      "brand": "چرمی",
       "serial": "",
-      "status": "",
       "holder": "خانم حسینی",
       "unit": "حسابداری",
       "city": "شیراز",
       "sortOrder": 17,
       "typeSeq": 13,
-      "typ": "صندلی"
+      "typ": "صندلی",
+      "templateId": "ET-D957FB109C"
     },
     {
-      "eqCat": "furniture",
       "code": "03500714",
       "asset": "03500714",
-      "title": "صندلی اداری",
-      "brand": "چرمی",
       "serial": "",
-      "status": "",
       "holder": "خانم سلمان پور",
       "unit": "حسابداری",
       "city": "شیراز",
       "sortOrder": 18,
       "typeSeq": 14,
-      "typ": "صندلی"
+      "typ": "صندلی",
+      "templateId": "ET-D957FB109C"
     },
     {
       "eqCat": "welfare",
@@ -1656,64 +1599,52 @@
       "sortOrder": 0
     },
     {
-      "eqCat": "facility",
       "code": "03500912",
       "asset": "03500912",
-      "title": "سطل زباله",
-      "brand": "",
       "serial": "",
-      "status": "",
       "holder": "",
       "unit": "حسابداری",
       "city": "شیراز",
       "typ": "سطل زباله",
       "typeSeq": 1,
-      "sortOrder": 0
+      "sortOrder": 0,
+      "templateId": "ET-2A03D93A47"
     },
     {
-      "eqCat": "office",
       "code": "03700605",
       "asset": "03700605",
-      "title": "دوربین",
-      "brand": "sayax",
       "serial": "",
-      "status": "",
       "holder": "عمومی",
       "unit": "حیاط سوله",
       "city": "شیراز",
       "sortOrder": 18,
       "typeSeq": 5,
-      "typ": "دوربین"
+      "typ": "دوربین",
+      "templateId": "ET-86182895C3"
     },
     {
-      "eqCat": "office",
       "code": "03700606",
       "asset": "03700606",
-      "title": "دوربین",
-      "brand": "sayax",
       "serial": "",
-      "status": "",
       "holder": "عمومی",
       "unit": "حیاط سوله",
       "city": "شیراز",
       "sortOrder": 19,
       "typeSeq": 6,
-      "typ": "دوربین"
+      "typ": "دوربین",
+      "templateId": "ET-86182895C3"
     },
     {
-      "eqCat": "office",
       "code": "03700607",
       "asset": "03700607",
-      "title": "دوربین",
-      "brand": "sayax",
       "serial": "",
-      "status": "",
       "holder": "عمومی",
       "unit": "حیاط سوله",
       "city": "شیراز",
       "sortOrder": 20,
       "typeSeq": 7,
-      "typ": "دوربین"
+      "typ": "دوربین",
+      "templateId": "ET-86182895C3"
     },
     {
       "eqCat": "devices",
@@ -1806,19 +1737,16 @@
       "typ": "دستگاه ورود و خروج"
     },
     {
-      "eqCat": "office",
       "code": "03700608",
       "asset": "03700608",
-      "title": "دوربین",
-      "brand": "sayax",
       "serial": "",
-      "status": "",
       "holder": "عمومی",
       "unit": "داخل سوله",
       "city": "شیراز",
       "sortOrder": 21,
       "typeSeq": 8,
-      "typ": "دوربین"
+      "typ": "دوربین",
+      "templateId": "ET-86182895C3"
     },
     {
       "eqCat": "furniture",
@@ -1896,79 +1824,64 @@
       "typ": "میز کار"
     },
     {
-      "eqCat": "furniture",
       "code": "03700715",
       "asset": "03700715",
-      "title": "صندلی بدون دسته",
-      "brand": "",
       "serial": "",
-      "status": "چرم/چرخان",
       "holder": "خانم قرقانی",
       "unit": "داخل سوله",
       "city": "شیراز",
       "sortOrder": 19,
       "typeSeq": 15,
-      "typ": "صندلی"
+      "typ": "صندلی",
+      "templateId": "ET-8CA18D89FB"
     },
     {
-      "eqCat": "furniture",
       "code": "03700717",
       "asset": "03700717",
-      "title": "صندلی مهمان",
-      "brand": "",
       "serial": "",
-      "status": "",
       "holder": "عمومی",
       "unit": "داخل سوله",
       "city": "شیراز",
       "sortOrder": 21,
       "typeSeq": 17,
-      "typ": "صندلی"
+      "typ": "صندلی",
+      "templateId": "ET-7749023FC1"
     },
     {
-      "eqCat": "furniture",
       "code": "03700718",
       "asset": "03700718",
-      "title": "صندلی مهمان",
-      "brand": "",
       "serial": "",
-      "status": "",
       "holder": "عمومی",
       "unit": "داخل سوله",
       "city": "شیراز",
       "sortOrder": 22,
       "typeSeq": 18,
-      "typ": "صندلی"
+      "typ": "صندلی",
+      "templateId": "ET-7749023FC1"
     },
     {
-      "eqCat": "furniture",
       "code": "03700719",
       "asset": "03700719",
-      "title": "صندلی مهمان",
-      "brand": "",
       "serial": "",
-      "status": "",
       "holder": "عمومی",
       "unit": "داخل سوله",
       "city": "شیراز",
       "sortOrder": 23,
       "typeSeq": 19,
-      "typ": "صندلی"
+      "typ": "صندلی",
+      "templateId": "ET-7749023FC1"
     },
     {
-      "eqCat": "furniture",
       "code": "03700720",
       "asset": "03700720",
-      "title": "صندلی مهمان",
-      "brand": "",
       "serial": "",
-      "status": "",
       "holder": "عمومی",
       "unit": "داخل سوله",
       "city": "شیراز",
       "sortOrder": 24,
       "typeSeq": 20,
-      "typ": "صندلی"
+      "typ": "صندلی",
+      "templateId": "ET-7749023FC1"
     },
     {
       "eqCat": "welfare",
@@ -2391,19 +2304,16 @@
       "typ": "ساعت دیواری"
     },
     {
-      "eqCat": "office",
       "code": "03100609",
       "asset": "03100609",
-      "title": "دوربین",
-      "brand": "sayax",
       "serial": "",
-      "status": "",
       "holder": "آقای کرمی",
       "unit": "سرپرستی",
       "city": "شیراز",
       "sortOrder": 14,
       "typeSeq": 1,
-      "typ": "دوربین"
+      "typ": "دوربین",
+      "templateId": "ET-86182895C3"
     },
     {
       "eqCat": "furniture",
@@ -2421,34 +2331,28 @@
       "typ": "دراور"
     },
     {
-      "eqCat": "furniture",
       "code": "03100702",
       "asset": "03100702",
-      "title": "صندلی اداری",
-      "brand": "",
       "serial": "",
-      "status": "",
       "holder": "آقای کرمی",
       "unit": "سرپرستی",
       "city": "شیراز",
       "sortOrder": 6,
       "typeSeq": 2,
-      "typ": "صندلی"
+      "typ": "صندلی",
+      "templateId": "ET-7232EA2EC2"
     },
     {
-      "eqCat": "furniture",
       "code": "03100703",
       "asset": "03100703",
-      "title": "صندلی اداری",
-      "brand": "",
       "serial": "",
-      "status": "",
       "holder": "آقای کرمی",
       "unit": "سرپرستی",
       "city": "شیراز",
       "sortOrder": 7,
       "typeSeq": 3,
-      "typ": "صندلی"
+      "typ": "صندلی",
+      "templateId": "ET-7232EA2EC2"
     },
     {
       "eqCat": "furniture",
@@ -2481,19 +2385,16 @@
       "typ": "میز کنفرانس"
     },
     {
-      "eqCat": "furniture",
       "code": "03100706",
       "asset": "03100706",
-      "title": "صندلی اداری",
-      "brand": "",
       "serial": "",
-      "status": "",
       "holder": "آقای کرمی",
       "unit": "سرپرستی",
       "city": "شیراز",
       "sortOrder": 5,
       "typeSeq": 1,
-      "typ": "صندلی"
+      "typ": "صندلی",
+      "templateId": "ET-7232EA2EC2"
     },
     {
       "eqCat": "welfare",
@@ -3006,34 +2907,28 @@
       "typ": "پمپ آب"
     },
     {
-      "eqCat": "furniture",
       "code": "03700704",
       "asset": "03700704",
-      "title": "میز کار فلزی",
-      "brand": "palet car",
       "serial": "",
-      "status": "200*80cm",
       "holder": "آقای رضا پور",
       "unit": "سوله ایزدی",
       "city": "شیراز",
       "sortOrder": 49,
       "typeSeq": 4,
-      "typ": "میز کار فلزی"
+      "typ": "میز کار فلزی",
+      "templateId": "ET-A16F44BFAC"
     },
     {
-      "eqCat": "furniture",
       "code": "03700716",
       "asset": "03700716",
-      "title": "صندلی بدون دسته",
-      "brand": "",
       "serial": "",
-      "status": "چرم/چرخان",
       "holder": "آقای رضا پور",
       "unit": "سوله ایزدی",
       "city": "شیراز",
       "sortOrder": 20,
       "typeSeq": 16,
-      "typ": "صندلی"
+      "typ": "صندلی",
+      "templateId": "ET-8CA18D89FB"
     },
     {
       "eqCat": "furniture",
@@ -3126,19 +3021,16 @@
       "typ": "schablone pick and place"
     },
     {
-      "eqCat": "electrical",
       "code": "03600205",
       "asset": "03600205",
-      "title": "هیتر و هویه هوای گرم",
-      "brand": "Bakon Bk701d",
       "serial": "3000900104406",
-      "status": "",
       "holder": "خانم قرقانی",
       "unit": "واحد الکترونیک(p&p)",
       "city": "شیراز",
       "sortOrder": 35,
       "typeSeq": 5,
-      "typ": "هیتر و هویه"
+      "typ": "هیتر و هویه",
+      "templateId": "ET-9AA7D6799E"
     },
     {
       "eqCat": "mechanical",
@@ -3156,19 +3048,16 @@
       "typ": "جا کفشی فلزی"
     },
     {
-      "eqCat": "office",
       "code": "03600604",
       "asset": "03600604",
-      "title": "دوربین",
-      "brand": "sayax",
       "serial": "",
-      "status": "",
       "holder": "خانم قرقانی",
       "unit": "واحد الکترونیک(p&p)",
       "city": "شیراز",
       "sortOrder": 17,
       "typeSeq": 4,
-      "typ": "دوربین"
+      "typ": "دوربین",
+      "templateId": "ET-86182895C3"
     },
     {
       "eqCat": "furniture",
@@ -3231,19 +3120,16 @@
       "typ": "اسپلیت"
     },
     {
-      "eqCat": "facility",
       "code": "03600904",
       "asset": "03600904",
-      "title": "سطل زباله",
-      "brand": "",
       "serial": "",
-      "status": "",
       "holder": "خانم قرقانی",
       "unit": "واحد الکترونیک(p&p)",
       "city": "شیراز",
       "sortOrder": 22,
       "typeSeq": 4,
-      "typ": "سطل زباله"
+      "typ": "سطل زباله",
+      "templateId": "ET-2A03D93A47"
     },
     {
       "eqCat": "electrical",
@@ -3261,19 +3147,16 @@
       "typ": "میکرومتر"
     },
     {
-      "eqCat": "electrical",
       "code": "03300202",
       "asset": "03300202",
-      "title": "هیتر و هویه هوای گرم",
-      "brand": "Bakon Bk701d",
       "serial": "3000900105048",
-      "status": "",
       "holder": "خانم قرقانی",
       "unit": "واحد مونتاژ و تولید",
       "city": "شیراز",
       "sortOrder": 32,
       "typeSeq": 2,
-      "typ": "هیتر و هویه"
+      "typ": "هیتر و هویه",
+      "templateId": "ET-9AA7D6799E"
     },
     {
       "eqCat": "electrical",
@@ -3426,34 +3309,28 @@
       "typ": "هیتر و هویه"
     },
     {
-      "eqCat": "electrical",
       "code": "03300213",
       "asset": "03300213",
-      "title": "OSCILLOSCOPE",
-      "brand": "RIGOL DS1102",
       "serial": "DS1ZE250301491",
-      "status": "",
       "holder": "خانم بنایی",
       "unit": "واحد مونتاژ و تولید",
       "city": "شیراز",
       "sortOrder": 11,
       "typeSeq": 4,
-      "typ": "اسیلوسکوپ"
+      "typ": "اسیلوسکوپ",
+      "templateId": "ET-C3EAB93DF5"
     },
     {
-      "eqCat": "electrical",
       "code": "03300214",
       "asset": "03300214",
-      "title": "هیتر و هویه هوای گرم",
-      "brand": "Bakon Bk701d",
       "serial": "3000900104841",
-      "status": "",
       "holder": "خانم بنایی",
       "unit": "واحد مونتاژ و تولید",
       "city": "شیراز",
       "sortOrder": 34,
       "typeSeq": 4,
-      "typ": "هیتر و هویه"
+      "typ": "هیتر و هویه",
+      "templateId": "ET-9AA7D6799E"
     },
     {
       "eqCat": "mechanical",
@@ -3486,64 +3363,52 @@
       "typ": "کولیس"
     },
     {
-      "eqCat": "mechanical",
       "code": "03300403",
       "asset": "03300403",
-      "title": "Clamp",
-      "brand": "Somo SM109",
       "serial": "",
-      "status": "گیره نگه دارنده",
       "holder": "خانم قرقانی",
       "unit": "واحد مونتاژ و تولید",
       "city": "شیراز",
       "sortOrder": 45,
       "typeSeq": 3,
-      "typ": "گیره"
+      "typ": "گیره",
+      "templateId": "ET-F06D65FED4"
     },
     {
-      "eqCat": "mechanical",
       "code": "03300404",
       "asset": "03300404",
-      "title": "Clamp",
-      "brand": "Somo SM109",
       "serial": "",
-      "status": "گیره نگه دارنده",
       "holder": "خانم بنایی",
       "unit": "واحد مونتاژ و تولید",
       "city": "شیراز",
       "sortOrder": 46,
       "typeSeq": 4,
-      "typ": "گیره"
+      "typ": "گیره",
+      "templateId": "ET-F06D65FED4"
     },
     {
-      "eqCat": "mechanical",
       "code": "03300405",
       "asset": "03300405",
-      "title": "Clamp",
-      "brand": "Somo SM109",
       "serial": "",
-      "status": "گیره نگه دارنده",
       "holder": "خانم قرقانی",
       "unit": "واحد مونتاژ و تولید",
       "city": "شیراز",
       "sortOrder": 44,
       "typeSeq": 2,
-      "typ": "گیره"
+      "typ": "گیره",
+      "templateId": "ET-F06D65FED4"
     },
     {
-      "eqCat": "mechanical",
       "code": "03300406",
       "asset": "03300406",
-      "title": "ذره بین",
-      "brand": "somo",
       "serial": "",
-      "status": "",
       "holder": "خانم قرقانی",
       "unit": "واحد مونتاژ و تولید",
       "city": "شیراز",
       "sortOrder": 24,
       "typeSeq": 1,
-      "typ": "ذره بین"
+      "typ": "ذره بین",
+      "templateId": "ET-A1E2D54335"
     },
     {
       "eqCat": "mechanical",
@@ -3636,19 +3501,16 @@
       "typ": "جعبه پیچ‌گوشتی ۸ پارچه"
     },
     {
-      "eqCat": "mechanical",
       "code": "03300413",
       "asset": "03300413",
-      "title": "ذره بین",
-      "brand": "somo",
       "serial": "",
-      "status": "",
       "holder": "خانم بنایی",
       "unit": "واحد مونتاژ و تولید",
       "city": "شیراز",
       "sortOrder": 25,
       "typeSeq": 2,
-      "typ": "ذره بین"
+      "typ": "ذره بین",
+      "templateId": "ET-A1E2D54335"
     },
     {
       "eqCat": "tools",
@@ -3666,19 +3528,16 @@
       "typ": "تفنگ چسب حرارتی"
     },
     {
-      "eqCat": "office",
       "code": "03300502",
       "asset": "03300502",
-      "title": "پانچ کاغذ",
-      "brand": "Kangoro",
       "serial": "",
-      "status": "",
       "holder": "خانم انصاری",
       "unit": "واحد مونتاژ و تولید",
       "city": "شیراز",
       "sortOrder": 25,
       "typeSeq": 2,
-      "typ": "پانچ کاغذ"
+      "typ": "پانچ کاغذ",
+      "templateId": "ET-0218AC9610"
     },
     {
       "eqCat": "tools",
@@ -3861,34 +3720,28 @@
       "typ": "وایت برد"
     },
     {
-      "eqCat": "office",
       "code": "03300608",
       "asset": "03300608",
-      "title": "دوربین",
-      "brand": "sayax",
       "serial": "",
-      "status": "",
       "holder": "خانم قرقانی",
       "unit": "واحد مونتاژ و تولید",
       "city": "شیراز",
       "sortOrder": 15,
       "typeSeq": 2,
-      "typ": "دوربین"
+      "typ": "دوربین",
+      "templateId": "ET-86182895C3"
     },
     {
-      "eqCat": "office",
       "code": "03300609",
       "asset": "03300609",
-      "title": "دوربین",
-      "brand": "sayax",
       "serial": "",
-      "status": "",
       "holder": "خانم قرقانی",
       "unit": "واحد مونتاژ و تولید",
       "city": "شیراز",
       "sortOrder": 16,
       "typeSeq": 3,
-      "typ": "دوربین"
+      "typ": "دوربین",
+      "templateId": "ET-86182895C3"
     },
     {
       "eqCat": "office",
@@ -3966,34 +3819,28 @@
       "typ": "all in one pc"
     },
     {
-      "eqCat": "office",
       "code": "03300615",
       "asset": "03300615",
-      "title": "پانچ کاغذ",
-      "brand": "Kangoro",
       "serial": "",
-      "status": "",
       "holder": "خانم انصاری",
       "unit": "واحد مونتاژ و تولید",
       "city": "شیراز",
       "sortOrder": 50,
       "typeSeq": 1,
-      "typ": "پانچ کاغذ"
+      "typ": "پانچ کاغذ",
+      "templateId": "ET-0218AC9610"
     },
     {
-      "eqCat": "office",
       "code": "03300616",
       "asset": "03300616",
-      "title": "پانچ کاغذ",
-      "brand": "Kangoro",
       "serial": "",
-      "status": "",
       "holder": "خانم انصاری",
       "unit": "واحد مونتاژ و تولید",
       "city": "شیراز",
       "sortOrder": 51,
       "typeSeq": 3,
-      "typ": "پانچ کاغذ"
+      "typ": "پانچ کاغذ",
+      "templateId": "ET-0218AC9610"
     },
     {
       "eqCat": "furniture",
@@ -4026,79 +3873,64 @@
       "typ": "کمد"
     },
     {
-      "eqCat": "furniture",
       "code": "03300703",
       "asset": "03300703",
-      "title": "میز کار چوبی",
-      "brand": "100*255 CM",
       "serial": "",
-      "status": "همراه دو دراور 4 کشو 100*50",
       "holder": "خانم قرقانی",
       "unit": "واحد مونتاژ و تولید",
       "city": "شیراز",
       "sortOrder": 42,
       "typeSeq": 3,
-      "typ": "میز کار"
+      "typ": "میز کار",
+      "templateId": "ET-A3F5046722"
     },
     {
-      "eqCat": "furniture",
       "code": "03300704",
       "asset": "03300704",
-      "title": "میز کار چوبی",
-      "brand": "100*255 CM",
       "serial": "",
-      "status": "همراه دو دراور 4 کشو 100*50",
       "holder": "خانم بنایی",
       "unit": "واحد مونتاژ و تولید",
       "city": "شیراز",
       "sortOrder": 43,
       "typeSeq": 4,
-      "typ": "میز کار"
+      "typ": "میز کار",
+      "templateId": "ET-A3F5046722"
     },
     {
-      "eqCat": "furniture",
       "code": "03300705",
       "asset": "03300705",
-      "title": "صندلی اداری",
-      "brand": "",
       "serial": "",
-      "status": "",
       "holder": "خانم بنایی",
       "unit": "واحد مونتاژ و تولید",
       "city": "شیراز",
       "sortOrder": 9,
       "typeSeq": 5,
-      "typ": "صندلی"
+      "typ": "صندلی",
+      "templateId": "ET-7232EA2EC2"
     },
     {
-      "eqCat": "furniture",
       "code": "03300706",
       "asset": "03300706",
-      "title": "صندلی اداری",
-      "brand": "",
       "serial": "",
-      "status": "",
       "holder": "خانم قرقانی",
       "unit": "واحد مونتاژ و تولید",
       "city": "شیراز",
       "sortOrder": 10,
       "typeSeq": 6,
-      "typ": "صندلی"
+      "typ": "صندلی",
+      "templateId": "ET-7232EA2EC2"
     },
     {
-      "eqCat": "furniture",
       "code": "03300707",
       "asset": "03300707",
-      "title": "صندلی اداری",
-      "brand": "",
       "serial": "",
-      "status": "",
       "holder": "خانم انصاری",
       "unit": "واحد مونتاژ و تولید",
       "city": "شیراز",
       "sortOrder": 11,
       "typeSeq": 7,
-      "typ": "صندلی"
+      "typ": "صندلی",
+      "templateId": "ET-7232EA2EC2"
     },
     {
       "eqCat": "furniture",
@@ -4176,19 +4008,16 @@
       "typ": "محافظ برق"
     },
     {
-      "eqCat": "facility",
       "code": "03300904",
       "asset": "03300904",
-      "title": "محافظ برق",
-      "brand": "BEHDAD 4CH",
       "serial": "",
-      "status": "",
       "holder": "خانم قرقانی",
       "unit": "واحد مونتاژ و تولید",
       "city": "شیراز",
       "sortOrder": 28,
       "typeSeq": 1,
-      "typ": "محافظ برق"
+      "typ": "محافظ برق",
+      "templateId": "ET-99E0D8201F"
     },
     {
       "eqCat": "facility",
@@ -4206,19 +4035,16 @@
       "typ": "کپسول آتش نشانی"
     },
     {
-      "eqCat": "facility",
       "code": "03300906",
       "asset": "03300906",
-      "title": "محافظ برق",
-      "brand": "BEHDAD 4CH",
       "serial": "",
-      "status": "",
       "holder": "خانم بنایی",
       "unit": "واحد مونتاژ و تولید",
       "city": "شیراز",
       "sortOrder": 29,
       "typeSeq": 2,
-      "typ": "محافظ برق"
+      "typ": "محافظ برق",
+      "templateId": "ET-99E0D8201F"
     },
     {
       "eqCat": "devices",
@@ -4675,19 +4501,16 @@
       "typ": "موس"
     },
     {
-      "eqCat": "office",
       "code": "03400606",
       "asset": "03400606",
-      "title": "منگنه",
-      "brand": "KANGRO B9",
       "serial": "",
-      "status": "",
       "holder": "آقای رضا پور",
       "unit": "واحد مکانیک",
       "city": "شیراز",
       "sortOrder": 36,
       "typeSeq": 2,
-      "typ": "منگنه"
+      "typ": "منگنه",
+      "templateId": "ET-077FC1AAA7"
     },
     {
       "eqCat": "office",
@@ -4720,19 +4543,16 @@
       "typ": "میز چوبی"
     },
     {
-      "eqCat": "furniture",
       "code": "03400702",
       "asset": "03400702",
-      "title": "میز کار فلزی",
-      "brand": "palet car",
       "serial": "",
-      "status": "200*80cm",
       "holder": "آقای رضا پور",
       "unit": "واحد مکانیک",
       "city": "شیراز",
       "sortOrder": 47,
       "typeSeq": 2,
-      "typ": "میز کار فلزی"
+      "typ": "میز کار فلزی",
+      "templateId": "ET-A16F44BFAC"
     },
     {
       "eqCat": "furniture",
@@ -4750,64 +4570,52 @@
       "typ": "کمد"
     },
     {
-      "eqCat": "furniture",
       "code": "03400704",
       "asset": "03400704",
-      "title": "میز کار فلزی",
-      "brand": "palet car",
       "serial": "",
-      "status": "200*80cm",
       "holder": "آقای رضا پور",
       "unit": "واحد مکانیک",
       "city": "شیراز",
       "sortOrder": 46,
       "typeSeq": 1,
-      "typ": "میز کار فلزی"
+      "typ": "میز کار فلزی",
+      "templateId": "ET-A16F44BFAC"
     },
     {
-      "eqCat": "furniture",
       "code": "03400709",
       "asset": "03400709",
-      "title": "صندلی بدون دسته",
-      "brand": "",
       "serial": "",
-      "status": "صندلی بار",
       "holder": "آقای رضا پور",
       "unit": "واحد مکانیک",
       "city": "شیراز",
       "sortOrder": 13,
       "typeSeq": 9,
-      "typ": "صندلی"
+      "typ": "صندلی",
+      "templateId": "ET-E37C60801D"
     },
     {
-      "eqCat": "furniture",
       "code": "03400710",
       "asset": "03400710",
-      "title": "صندلی اداری",
-      "brand": "",
       "serial": "",
-      "status": "",
       "holder": "آقای رضا پور",
       "unit": "واحد مکانیک",
       "city": "شیراز",
       "sortOrder": 14,
       "typeSeq": 10,
-      "typ": "صندلی"
+      "typ": "صندلی",
+      "templateId": "ET-7232EA2EC2"
     },
     {
-      "eqCat": "furniture",
       "code": "03400711",
       "asset": "03400711",
-      "title": "صندلی اداری",
-      "brand": "",
       "serial": "",
-      "status": "",
       "holder": "آقای رضا پور",
       "unit": "واحد مکانیک",
       "city": "شیراز",
       "sortOrder": 15,
       "typeSeq": 11,
-      "typ": "صندلی"
+      "typ": "صندلی",
+      "templateId": "ET-7232EA2EC2"
     },
     {
       "eqCat": "facility",
@@ -5069,6 +4877,129 @@
       "typeSeq": 17,
       "typ": "torque meter",
       "buyDate": "1405/09/23"
+    },
+    {
+      "code": "03300710",
+      "asset": "03300710",
+      "serial": "",
+      "holder": "خانم بنایی",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز",
+      "sortOrder": 0,
+      "typeSeq": 10,
+      "typ": "باکس تجهیزات",
+      "buyDate": "1405/09/01",
+      "templateId": "ET-2F2060D73E"
+    },
+    {
+      "code": "03300711",
+      "asset": "03300711",
+      "serial": "",
+      "holder": "خانم بنایی",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز",
+      "sortOrder": 0,
+      "typeSeq": 11,
+      "typ": "باکس تجهیزات",
+      "buyDate": "1405/09/01",
+      "templateId": "ET-2F2060D73E"
+    },
+    {
+      "code": "03300712",
+      "asset": "03300712",
+      "serial": "",
+      "holder": "خانم بنایی",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز",
+      "sortOrder": 0,
+      "typeSeq": 12,
+      "typ": "باکس تجهیزات",
+      "buyDate": "1405/09/01",
+      "templateId": "ET-2F2060D73E"
+    },
+    {
+      "code": "03300713",
+      "asset": "03300713",
+      "serial": "",
+      "holder": "خانم بنایی",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز",
+      "sortOrder": 0,
+      "typeSeq": 13,
+      "typ": "باکس تجهیزات",
+      "buyDate": "1405/09/01",
+      "templateId": "ET-2F2060D73E"
+    },
+    {
+      "code": "03300714",
+      "asset": "03300714",
+      "serial": "",
+      "holder": "خانم بنایی",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز",
+      "sortOrder": 0,
+      "typeSeq": 14,
+      "typ": "باکس تجهیزات",
+      "buyDate": "1405/09/01",
+      "templateId": "ET-2F2060D73E"
+    },
+    {
+      "code": "03300715",
+      "asset": "03300715",
+      "serial": "",
+      "holder": "خانم بنایی",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز",
+      "sortOrder": 0,
+      "typeSeq": 15,
+      "typ": "باکس تجهیزات",
+      "buyDate": "1405/09/01",
+      "templateId": "ET-2F2060D73E"
+    },
+    {
+      "code": "03300716",
+      "asset": "03300716",
+      "serial": "",
+      "holder": "خانم بنایی",
+      "unit": "واحد مونتاژ و تولید",
+      "city": "شیراز",
+      "sortOrder": 0,
+      "typeSeq": 16,
+      "typ": "باکس تجهیزات",
+      "buyDate": "1405/09/01",
+      "templateId": "ET-2F2060D73E"
+    },
+    {
+      "eqCat": "office",
+      "code": "03400608",
+      "asset": "03400608",
+      "title": "موس و کیبورد",
+      "brand": "",
+      "serial": "",
+      "status": "مجموعه موس و کیبورد",
+      "holder": "آقای رضا پور",
+      "unit": "واحد مکانیک",
+      "city": "شیراز",
+      "sortOrder": 0,
+      "typeSeq": 8,
+      "typ": "موس و کیبورد",
+      "buyDate": "1405/09/01"
+    },
+    {
+      "eqCat": "tools",
+      "code": "03400505",
+      "asset": "03400505",
+      "title": "فن ۱۲ ولت",
+      "brand": "12V",
+      "serial": "",
+      "status": "جهت تهویه اتاق تولید",
+      "holder": "واحد مکانیک",
+      "unit": "واحد مکانیک",
+      "city": "شیراز",
+      "sortOrder": 0,
+      "typeSeq": 5,
+      "typ": "fan 12v",
+      "buyDate": "1405/09/01"
     }
   ]
 }
