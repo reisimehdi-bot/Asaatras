@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#c47820">
 
 <!-- کش توسط Service Worker و هدرهای HTTP مدیریت می‌شود (meta Pragma/Expires حذف شد) -->
-<meta id="asa-cache-control-meta" data-asa-ui="2026-12-15-p0p1fix">
+<meta id="asa-cache-control-meta" data-asa-ui="2026-12-16-admin-quality-01">
 <meta name="asa-cache-policy" content="sw-primary">
 <script id="asa-stage-a-bootstrap">
 /* ASA_STAGE_A: zlib-compressed data + pako_inflate (offline) */
@@ -6112,6 +6112,97 @@ body:not(.trk-show-adv) .trk-fbox-adv{display:none !important;}
 .trk-fbox[data-box="lastsend"]{ display: none !important; }
 </style>
 
+
+<style id="asa-mobile-tabs-234-polish">
+@media (min-width:1000px){
+  .header-center.header-tabs{max-width:1240px}
+  #customerPanel,#equipPanel,#trackingPanel{max-width:1240px;margin-left:auto;margin-right:auto}
+}
+@media (max-width:768px){
+  .header-center.header-tabs .hdr-tab:nth-child(2),
+  .header-center.header-tabs .hdr-tab:nth-child(3),
+  .header-center.header-tabs .hdr-tab:nth-child(4){min-height:44px;padding:9px 10px;white-space:nowrap}
+  #customerPanel,#equipPanel,#trackingPanel{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+  #customerPanel .cost-table-wrap,#equipPanel .eq-table-wrap,#trackingPanel #trkCustomerList{max-width:100%;overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+  #equipPanel .eq-table-wrap table{min-width:620px}
+  #trackingPanel #trkCustomerList table{min-width:640px}
+  #trackingPanel .trk-filter-row{overflow-x:auto!important;flex-wrap:nowrap!important;-webkit-overflow-scrolling:touch}
+  #trackingPanel .trk-filter-row>*{flex:0 0 auto}
+  #reportsModal .reports-box{width:96vw!important;max-width:96vw!important;max-height:92dvh;overflow:auto}
+}
+</style>
+
+<style id="asa-desktop-cell-alignment-v1">
+/* هم‌ترازی محدود برای ویندوز؛ بدون تغییر ترتیب ستون‌ها یا ساختار تب‌ها */
+@media (min-width: 1000px){
+  #tableBody td, #tableBody .cell-box{box-sizing:border-box;vertical-align:middle;}
+  #tableBody .cell-box{min-height:30px;display:flex;align-items:center;justify-content:center;line-height:1.3;}
+  #tableBody .title-box, #tableBody .spec-box{white-space:normal;overflow-wrap:anywhere;}
+  #tableBody .code-box{direction:ltr;text-align:center;font-variant-numeric:tabular-nums;}
+  .trk-table-wrap table td{vertical-align:middle;}
+  .trk-c2-box,.trk-c1-box{box-sizing:border-box;line-height:1.3;}
+  .trk-recon-table td[dir="ltr"]{white-space:nowrap;text-align:center;font-variant-numeric:tabular-nums;}
+}
+</style>
+
+<style id="asa-mobile-fixes-20261216">
+/* اصلاحات اختصاصی موبایل؛ هیچ قانون دسکتاپ/ویندوزی را تغییر نمی‌دهد */
+@media (max-width:768px){
+  /* جستجوی سراسری: فقط آیکن کنار ماشین‌حساب؛ فیلد به‌صورت پنجره شناور باز می‌شود */
+  #asaMobileGlobalSearchBtn{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;
+    padding:0!important;margin:0 2px!important;border:1px solid rgba(255,255,255,.55)!important;
+    border-radius:9px!important;background:rgba(255,255,255,.14)!important;color:#fff!important;
+    font-size:18px!important;line-height:1!important;flex:0 0 34px!important;cursor:pointer!important;
+  }
+  #asaMobileGlobalSearchBtn[aria-expanded="true"]{background:rgba(255,210,122,.32)!important;border-color:#ffd27a!important;}
+  .header-center.header-tabs > .hdr-gsearch{display:none!important;}
+  .hdr-gsearch.asa-mobile-search-open{
+    display:block!important;position:fixed!important;top:8px!important;right:8px!important;left:8px!important;
+    width:auto!important;max-width:none!important;min-width:0!important;margin:0!important;z-index:1000000!important;
+  }
+  .hdr-gsearch.asa-mobile-search-open .hdr-gsearch-box{
+    min-height:44px!important;padding:5px 10px!important;background:#fff!important;
+    box-shadow:0 8px 28px rgba(0,0,0,.28)!important;
+  }
+  .hdr-gsearch.asa-mobile-search-open .hdr-gsearch-box input{font-size:16px!important;min-height:32px!important;}
+  .hdr-gsearch.asa-mobile-search-open .hdr-gsearch-drop{max-width:none!important;min-width:0!important;max-height:65dvh!important;}
+  /* هدر کارفرماها: کوتاه و افقی؛ نام‌ها تک‌خطی و قابل پیمایش */
+  body.tab-bom .trk-cust-nav{max-height:88px!important;height:auto!important;min-height:0!important;overflow:hidden!important;}
+  body.tab-bom .trk-cust-nav-title{min-height:30px!important;height:30px!important;padding:2px 7px!important;gap:4px!important;flex:0 0 30px!important;}
+  body.tab-bom .trk-cust-nav-title .cn-title-label{font-size:10.5px!important;line-height:1.2!important;white-space:nowrap!important;}
+  body.tab-bom .trk-cust-nav-title .cn-sort-seg{gap:3px!important;}
+  body.tab-bom .trk-cust-nav-title .cn-sort-btn{height:24px!important;min-height:24px!important;padding:0 6px!important;font-size:9.5px!important;}
+  body.tab-bom .trk-cust-nav-title #trkBtnResinReset{width:25px!important;height:25px!important;min-width:25px!important;min-height:25px!important;}
+  body.tab-bom .trk-cust-nav-list{height:52px!important;max-height:52px!important;min-height:0!important;padding:4px 3px!important;gap:4px!important;}
+  body.tab-bom .trk-cust-nav-item{min-width:96px!important;max-width:126px!important;min-height:38px!important;height:38px!important;padding:4px 6px!important;}
+  body.tab-bom .trk-cust-nav-item .cn-name{font-size:10px!important;line-height:1.2!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;}
+  body.tab-bom .trk-cust-nav-item .cn-meta,body.tab-bom .trk-cust-nav-item small{font-size:9px!important;line-height:1.1!important;white-space:nowrap!important;}
+  /* فضای فهرست محصولات پس از انتخاب فیلتر حفظ شود؛ زیرشاخه‌ها اسکرول مستقل داشته باشند */
+  html:has(body.tab-bom),html.tab-bom,body.tab-bom{height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;}
+  body.tab-bom #trackingPanel{
+    height:calc(100dvh - 118px)!important;max-height:calc(100dvh - 118px)!important;
+    min-height:0!important;flex:0 1 auto!important;overflow:hidden!important;
+  }
+  body.tab-bom .trk-filter-zone{flex:0 0 auto!important;max-height:19dvh!important;overflow:visible!important;}
+  body.tab-bom .trk-sub-area{flex:0 1 auto!important;max-height:15dvh!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important;}
+  body.tab-bom .trk-fbox-subs.open{max-height:15dvh!important;overflow-y:auto!important;overscroll-behavior:contain!important;}
+  body.tab-bom .trk-active-chips{flex:0 0 auto!important;max-height:34px!important;overflow-x:auto!important;overflow-y:hidden!important;}
+  body.tab-bom .trk-body-layout{flex:1 1 0!important;min-height:0!important;height:auto!important;overflow:hidden!important;}
+  body.tab-bom .trk-main-list{flex:1 1 0!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:auto!important;-webkit-overflow-scrolling:touch!important;}
+  body.tab-bom .trk-main-list .trk-list-header{position:sticky!important;top:0!important;z-index:60!important;flex:0 0 auto!important;}
+  body.tab-bom .trk-main-list .trk-fixed-head-wrap{position:sticky!important;top:0!important;z-index:55!important;}
+  /* هزینه تقریبی: تصویر تزئینی کوچک باشد و ارتفاع بنر را تحمیل نکند */
+  #customerPanel.cost-branch-host .cost-branch-frame-wrap{min-height:0!important;}
+}
+@media (max-width:420px){
+  body.tab-bom .trk-cust-nav{max-height:80px!important;}
+  body.tab-bom .trk-cust-nav-title{height:28px!important;min-height:28px!important;flex-basis:28px!important;}
+  body.tab-bom .trk-cust-nav-list{height:48px!important;max-height:48px!important;}
+}
+@media (min-width:769px){#asaMobileGlobalSearchBtn{display:none!important;}}
+</style>
 </head>
 <body>
 <script>window.__ASA_BOOT_TS=Date.now();</script>
@@ -12651,7 +12742,7 @@ function runSearch(){
     try{ renderTable(getCatalogFilteredItems(), false); }catch(e){}
     return;
   }
-  /* منبع داده: کل فهرست (نه فیلتر گروه) تا چیزی مثل «پیچ» گم نشود */
+  /* جستجو همیشه روی کل موجودی انجام می‌شود؛ ترتیب اصلی فهرست حفظ می‌شود. */
   var base;
   try{
     if(typeof SORTED_ITEMS!=='undefined' && SORTED_ITEMS && SORTED_ITEMS.length) base = SORTED_ITEMS;
@@ -12663,70 +12754,62 @@ function runSearch(){
   const nq = (typeof normalize==='function') ? normalize(qRaw) : qRaw.toLowerCase();
   const nqC = nq.replace(/\s+/g,'');
   const toks = nq.split(/\s+/).filter(function(t){ return t && !STOP[t]; });
+  const variants = (typeof searchVariants==='function') ? searchVariants(qRaw) : [nq];
+  const termSets = variants.map(function(v){
+    return String(v||'').split(' ').filter(function(t){ return t && !STOP[t]; });
+  }).filter(function(ts){ return ts.length>0; });
 
-  /* کش نرمال‌شده — یک‌بار ساخته می‌شود */
-  if(!window.__ASA_SEARCH_CACHE || window.__ASA_SEARCH_CACHE_LEN !== base.length){
-    var cache = new Array(base.length);
-    for(var i=0;i<base.length;i++){
-      var it = base[i];
-      if(!it){ cache[i]=''; continue; }
-      var parts = [it.title, it.faName, it.group, it.code, it.family, it.spec, it.keywords, it.desc, it.material, it.maker, it.commercial];
-      var blob = (typeof normalize==='function') ? normalize(parts.join(' ')) : parts.join(' ').toLowerCase();
-      cache[i] = blob;
-    }
-    window.__ASA_SEARCH_CACHE = cache;
-    window.__ASA_SEARCH_CACHE_LEN = base.length;
-    window.__ASA_SEARCH_CACHE_BASE = base;
+  /* ایندکس هر کالا فقط هنگام تغییر فیلدهای مؤثر بازسازی می‌شود. */
+  var idx = window.__ASA_WH_INDEX;
+  if(!idx || idx.base !== base || idx.length !== base.length){
+    idx = {base:base, length:base.length, rows:new WeakMap()};
+    window.__ASA_WH_INDEX = idx;
   }
-  var cache = window.__ASA_SEARCH_CACHE;
-  var cacheBase = window.__ASA_SEARCH_CACHE_BASE || base;
-
-  function fastHit(idx){
-    var blob = cache[idx] || '';
-    if(nq && blob.indexOf(nq)>=0) return true;
-    if(nqC && blob.replace(/\s+/g,'').indexOf(nqC)>=0) return true;
-    if(toks.length>1){
-      for(var t=0;t<toks.length;t++){ if(blob.indexOf(toks[t])<0) return false; }
-      return true;
+  function indexed(it){
+    if(!it || (typeof it!=='object' && typeof it!=='function')) return {blob:'',compact:''};
+    var sig = [it.title,it.faName,it.group,it.code,it.family,it.spec,it.keywords,it.desc,it.material,it.maker,it.commercial,it.designator,it.board,it.boardQty,it.layerQty].map(function(v){return v==null?'':String(v)}).join('\u001f');
+    var row = idx.rows.get(it);
+    if(!row || row.sig !== sig){
+      var h = (typeof haystackForItem==='function') ? haystackForItem(it) : normalize(sig);
+      row = {sig:sig, blob:h||'', compact:String(h||'').replace(/\s+/g,'')};
+      idx.rows.set(it,row);
     }
-    return false;
+    return row;
   }
-
   var filtered = [];
-  var seen = {};
-  function pushHit(it){
-    if(!it) return;
-    var key = String(it.code || '') + '|' + String(it.title || '');
-    if(seen[key]) return;
-    seen[key] = 1;
-    filtered.push(it);
-  }
-  for(var i=0;i<cacheBase.length;i++){
-    if(fastHit(i)) pushHit(cacheBase[i]);
-  }
-
-  /* همیشه مسیر مترادف را هم اجرا کن (مثل «پیچ» → screw) تا نتیجه ناقص نماند */
-  if(typeof searchVariants==='function' && typeof haystackForItem==='function'){
-    var variants = searchVariants(qRaw);
-    var termSets = variants.map(function(v){
-      return String(v||'').split(' ').filter(function(t){ return t && !STOP[t]; });
-    }).filter(function(ts){ return ts.length>0; });
-    for(var j=0;j<cacheBase.length;j++){
-      var it2 = cacheBase[j];
-      var h = haystackForItem(it2);
-      var ok = false;
-      if(nq && h && h.indexOf(nq)>=0) ok = true;
-      if(!ok && termSets.some(function(terms){
-        return terms.every(function(t){
-          return (typeof termMatchesHaystack==='function') ? termMatchesHaystack(t,h) : (h.indexOf(t)>=0);
+  var seen = new Set();
+  for(var i=0;i<base.length;i++){
+    var it = base[i];
+    if(!it) continue;
+    var row = indexed(it), h = row.blob, ok = false;
+    if(nq && h.indexOf(nq)>=0) ok = true;
+    if(!ok && nqC && row.compact.indexOf(nqC)>=0) ok = true;
+    if(!ok && toks.length>1){
+      ok = toks.every(function(t){ return h.indexOf(t)>=0 || row.compact.indexOf(t.replace(/\s+/g,''))>=0; });
+    }
+    if(!ok){
+      for(var j=0;j<termSets.length && !ok;j++){
+        var terms = termSets[j];
+        ok = terms.every(function(t){
+          return (typeof termMatchesHaystack==='function') ? termMatchesHaystack(t,h) : h.indexOf(t)>=0;
         });
-      })) ok = true;
-      if(ok) pushHit(it2);
+      }
+    }
+    if(ok){
+      var key = String(it.code||'')+'|'+String(it.title||'');
+      if(!seen.has(key)){ seen.add(key); filtered.push(it); }
     }
   }
-
   try{ renderTable(filtered, true); }catch(e){ console.warn('runSearch render', e); }
 }
+/* تغییرات داده از هاب/فایل‌های محلی ایندکس را باطل می‌کند. */
+(function(){
+  if(window.__ASA_WH_INDEX_INVALIDATION_BOUND__) return;
+  window.__ASA_WH_INDEX_INVALIDATION_BOUND__ = true;
+  ['asa-data-updated','asa-products-updated','asa-inventory-updated','asa-branch-transfers-updated','asa-consignment-sends-updated','asa-product-dispatch-updated','asa-product-returns-updated'].forEach(function(name){
+    window.addEventListener(name,function(){ window.__ASA_WH_INDEX = null; });
+  });
+})();
 
 document.getElementById('btnAll').addEventListener('click',()=>{
   searchInput.value='';
@@ -15090,6 +15173,21 @@ const THEME_DEFAULTS = {
     lineBorder:'#a0b078', lineText:'#4a5630',
     trkC1_1:'#f0f4e6', trkC1_2:'#e4ecd4', trkC1Text:'#2a3218',
     trkC2_1:'#eef2e0', trkC2_2:'#e0e8c8', trkC2Text:'#2a3218',
+  },
+  couture: {
+    /* هدیهٔ ویژه: مخمل آلویی، عاجی و شامپاینی — لوکس و دکوراتیو */
+    hdr1:'#382238', hdr2:'#70445f',
+    pageBg:'#f7f1f4', rowBg:'#fffdfd', rowHover:'#f4e8ef', rowSelected:'#ead8e3', rowSearch:'#f0dce8',
+    menuBg:'#f0e5ec', cardActive:'#70445f',
+    textDark:'#382638', textMid:'#684d61', textSoft:'#92798b',
+    borderSoft:'#ddc9d6', borderStrong:'#b894aa', accent:'#bd9658',
+    titleBox1:'#f1e5ed', titleBox2:'#e7d6e2', titleText:'#382638',
+    codeBox1:'#68435f', codeBox2:'#4a2d47', codeText:'#fff8fc',
+    stockBox1:'#c7a36b', stockBox2:'#a9824e', stockText:'#2d2030',
+    stockZero1:'#eee4eb', stockZero2:'#e2d4df', stockZeroText:'#806c7b',
+    lineBorder:'#c7a36b', lineText:'#684d61',
+    trkC1_1:'#f5eaf1', trkC1_2:'#ecdeea', trkC1Text:'#382638',
+    trkC2_1:'#f1e6ee', trkC2_2:'#e6d8e4', trkC2Text:'#382638',
   }
 };
 
@@ -15098,9 +15196,10 @@ const THEME_META = {
   mint:        {name:'رایحه یاس و نعناع', desc:'ملیح و تازه — یاس بنفش + نعناع', s1:'#5b7c6e', s2:'#b8a8d0'},
   rose:        {name:'خاکستری گل‌سرخ', desc:'خاکستری مشهود + صورتی ملایم', s1:'#4a4648', s2:'#a86878'},
   aurorapearl: {name:'آبی نقره‌ای', desc:'آبی هدر + نقره‌ای سرد — آرام و مدرن', s1:'#2f3e5c', s2:'#9aa8b8'},
-  ambersky:    {name:'تازگی', desc:'سبز خردلی کمرنگ و پررنگ — شاداب و مدرن', s1:'#556b2f', s2:'#b89a28'}
+  ambersky:    {name:'تازگی', desc:'سبز خردلی کمرنگ و پررنگ — شاداب و مدرن', s1:'#556b2f', s2:'#b89a28'},
+  couture:     {name:'مخمل و شامپاین', desc:'پوستهٔ ویژهٔ لوکس — آلویی مخملی، عاجی و طلایی شامپاینی', s1:'#382238', s2:'#c7a36b'}
 };
-const THEME_CLASSES = ['theme-mint','theme-rose','theme-aurorapearl','theme-ambersky'];
+const THEME_CLASSES = ['theme-mint','theme-rose','theme-aurorapearl','theme-ambersky','theme-couture'];
 
 function applyThemeToDOM(theme){
   const d = THEME_DEFAULTS[theme] || THEME_DEFAULTS.classic;
@@ -15894,6 +15993,7 @@ function setTheme(theme, silent){
   /* اعمال استایل در فریم بعدی تا UI فوراً پاسخ دهد */
   const run = () => {
     applyThemeToDOM(theme);
+    try{ if(typeof window.__ASA_APPLY_COST_THEME__ === 'function') window.__ASA_APPLY_COST_THEME__(theme); }catch(e){}
     document.querySelectorAll('.theme-pick-btn').forEach(btn=>{
       btn.classList.toggle('active', btn.dataset.theme === theme);
     });
@@ -17408,21 +17508,39 @@ function typeFilterMatches(p, selected){
   });
 }
 
-function getAllTrackingProducts(){
-  const list = [];
+/* منبع واحد شاخه‌ها، آمار، تحلیل و گزارش: فقط وضعیت جاری رکوردهای کارفرماها.
+   نام کارفرمای جاری (customer) بر مقصد/تاریخچه مقدم است؛ dest فقط fallback داده‌های قدیمی است. */
+function getTrackingProductSnapshot(){
+  if(typeof TRACKING_CUSTOMERS === 'undefined' || !Array.isArray(TRACKING_CUSTOMERS)) return [];
+  const rows = [];
   TRACKING_CUSTOMERS.forEach(c => {
-    (c.products||[]).forEach(p => list.push({
-      ...p,
-      customer: c.name,
-      address: c.address,
-      requestNo: c.requestNo,
-      expert: c.expert,
-      phone: c.phone,
-      nationalId: c.nationalId,
-      _custId: c.id
-    }));
+    (c && Array.isArray(c.products) ? c.products : []).forEach(p => {
+      if(!p || typeof p !== 'object') return;
+      rows.push(Object.assign({}, p, {
+        customer: String(c.name || p.customer || '').trim(),
+        address: c.address || p.address || '', requestNo: c.requestNo || p.requestNo || '',
+        expert: c.expert || p.expert || '', phone: c.phone || p.phone || '',
+        nationalId: c.nationalId || p.nationalId || '', _custId: c.id || p._custId || ''
+      }));
+    });
   });
-  return list;
+  return rows;
+}
+function trackingCurrentLocation(p){
+  return String((p && (p.customer || p.dest)) || '').trim();
+}
+function isTrackingReadyProduct(p){
+  const loc = trackingCurrentLocation(p);
+  return typeof isReadyCustomer === 'function' ? isReadyCustomer(loc) : /آماده\s*ارسال/.test(loc);
+}
+function isTrackingAmaniProduct(p){
+  try { if(typeof isAmaniProduct === 'function') return !!isAmaniProduct(p); } catch(e){}
+  try { if(typeof isOutboundAmaniProduct === 'function') return !!isOutboundAmaniProduct(p, trackingCurrentLocation(p)); } catch(e){}
+  return /امانی/.test(String((p && (p.svcLabel || p.svc)) || '') + ' ' + trackingCurrentLocation(p));
+}
+
+function getAllTrackingProducts(){
+  return getTrackingProductSnapshot();
 }
 
 function uniqueSorted(arr){
@@ -17762,6 +17880,23 @@ function refreshConnectedStats(){
     }
   } catch(e) {}
 }
+
+/* همگام‌سازی فوری همه نماهای وابسته پس از تغییر داده/به‌روزرسانی آنلاین */
+(function bindConnectedBranchRefresh(){
+  if(window.__ASA_CONNECTED_BRANCH_REFRESH_V2__) return;
+  window.__ASA_CONNECTED_BRANCH_REFRESH_V2__ = true;
+  const refresh = function(){
+    try {
+      if(document.body && document.body.classList.contains('tab-bom') && typeof renderTracking === 'function') renderTracking();
+    } catch(e){}
+    try { refreshConnectedStats(); } catch(e){}
+    try { if(typeof window.__ASA_REFRESH_REPORTS__ === 'function') window.__ASA_REFRESH_REPORTS__(); } catch(e){}
+  };
+  ['asa-products-updated','asa-data-updated','asa-strong-sync-done','asa-bootstrap-done'].forEach(ev => {
+    window.addEventListener(ev, refresh);
+  });
+  window.__ASA_REFRESH_CONNECTED_BRANCHES__ = refresh;
+})();
 
 function fillDynamicFilterSubs(){
   const all = getAllTrackingProducts();
@@ -18364,7 +18499,7 @@ function isDetectorProduct(p){
  */
 function getSeriesStats(code){
   const codeS = String(code || '').replace(/[^0-9]/g, '').padStart(3, '0').slice(-3);
-  const all = (typeof getAllTrackingProducts === 'function' ? getAllTrackingProducts() : [])
+  const all = (typeof getTrackingProductSnapshot === 'function' ? getTrackingProductSnapshot() : [])
     .filter(p => typeof isDetectorProduct === 'function' ? isDetectorProduct(p) : true);
 
   const inSeries = all.filter(p => seriesCodeOfProduct(p) === codeS);
@@ -18877,7 +19012,7 @@ function buildAllSeriesStatsHtml(compact){
 function renderAnalysisPanel(){
   const el = document.getElementById('trkAnalysisPanel');
   if(!el) return;
-  const all = (typeof getAllTrackingProducts === 'function') ? getAllTrackingProducts() : [];
+  const all = (typeof getTrackingProductSnapshot === 'function') ? getTrackingProductSnapshot() : [];
   const _normModel = (m) => String(m||'').replace(/[\u200c\u200b\uFEFF]/g,'').trim();
   const isDet = (p) => (typeof isDetectorProduct === 'function') ? isDetectorProduct(p) : true;
   const isReady = (p) => {
@@ -19165,6 +19300,27 @@ function productMatchesSearch(p, cust){
         if(_hayC.indexOf(_tp) === -1){ _allInC = false; break; }
       }
       if(_allInC) return true;
+    }
+  }catch(e){}
+  /* جستجوی تب محصولات: چیدمان وارونه و مترادف‌ها نیز مانند انبار پشتیبانی شوند. */
+  try{
+    var extraQueries = [];
+    if(typeof invertKeyboard === 'function'){
+      var invQ = asaNormSearch(invertKeyboard(qRaw));
+      if(invQ && invQ !== qN) extraQueries.push(invQ);
+    }
+    if(typeof asaExpandSynonyms === 'function'){
+      var qTokens = qN.split(' ').filter(Boolean);
+      qTokens.forEach(function(tok){
+        asaExpandSynonyms(tok).forEach(function(syn){ if(syn && syn !== tok) extraQueries.push(syn); });
+      });
+    }
+    for(var qi=0; qi<extraQueries.length; qi++){
+      var eq = extraQueries[qi];
+      var eqC = eq.replace(/\s+/g,'');
+      if((eq && blobN.indexOf(eq)>=0) || (eqC && blobC.indexOf(eqC)>=0)) return true;
+      var eqParts = eq.split(' ').filter(Boolean);
+      if(eqParts.length > 1 && eqParts.every(function(t){ return blobN.indexOf(t)>=0 || blobC.indexOf(t.replace(/\s+/g,''))>=0; })) return true;
     }
   }catch(e){}
   return false;
@@ -20545,8 +20701,8 @@ function renderFirstOrderRecon(listEl){
       <td>${r.firstCust||'عسلویه'}</td>
       <td class="col-emp2 ta-r" title="${String(emp2).replace(/"/g,'&quot;')}"><span class="emp2-badge">${emp2Short}</span></td>
       <td class="ta-r">${r.finalDest||r.finalCust||'—'}</td>
-      <td dir="ltr">${r.initDate||'—'}</td>
-      <td dir="ltr">${r.finalDate||'—'}</td>
+      <td dir="ltr">${(typeof normalizeFaDate==='function' && normalizeFaDate(r.initDate||'')) || r.initDate || '—'}</td>
+      <td dir="ltr">${(typeof normalizeFaDate==='function' && normalizeFaDate(r.finalDate||'')) || r.finalDate || '—'}</td>
       <td class="rc-op ta-r">${r.op||'—'}</td>
     </tr>`;
   }).join('');
@@ -20813,9 +20969,10 @@ function buildCustBlock(cust, prods){
     const initSRaw = (p.initSerial && String(p.initSerial).trim() && p.initSerial !== '—' && p.initSerial !== '-') ? String(p.initSerial).trim() : '';
     const initDRaw = (p.initDate && String(p.initDate).trim() && p.initDate !== '—' && p.initDate !== '-') ? String(p.initDate).trim() : '';
     const initS = initSRaw;
-    const initD = initDRaw;
+    const initD = initDRaw ? ((typeof normalizeFaDate==='function' && normalizeFaDate(initDRaw)) || initDRaw) : '';
     const initEmpty = !initSRaw && !initDRaw;
-    const dateRaw = (p.sendDate && String(p.sendDate).trim() && p.sendDate !== '—' && p.sendDate !== '-') ? String(p.sendDate).trim() : '';
+    const _dateValue = (p.sendDate && String(p.sendDate).trim() && p.sendDate !== '—' && p.sendDate !== '-') ? String(p.sendDate).trim() : '';
+    const dateRaw = _dateValue ? ((typeof normalizeFaDate==='function' && normalizeFaDate(_dateValue)) || _dateValue) : '';
     const dateEmpty = !dateRaw;
     const fullCustName = String(cust.name || shortName || '').trim();
     const hoverTitle = fullCustName + (
@@ -22150,6 +22307,30 @@ function loadData(){
 
   function frame() { return document.getElementById('costBranchFrame'); }
 
+  function applyCostFrameTheme(theme){
+    try{
+      var f = frame();
+      var d = f && (f.contentDocument || (f.contentWindow && f.contentWindow.document));
+      if(!d || !d.body) return false;
+      d.body.classList.toggle('theme-couture', theme === 'couture');
+      var st = d.getElementById('asa-cost-couture-theme-v1');
+      if(!st){ st=d.createElement('style'); st.id='asa-cost-couture-theme-v1'; (d.head||d.documentElement).appendChild(st); }
+      st.textContent = theme === 'couture' ? [
+        'body.theme-couture{--cost-luxe-plum:#382238;--cost-luxe-plum2:#70445f;--cost-luxe-gold:#bd9658;--cost-luxe-ivory:#f7f1f4;--cost-luxe-ink:#382638;background:var(--cost-luxe-ivory)!important;color:var(--cost-luxe-ink)!important;} ',
+        'body.theme-couture #rsfl-bom-root,body.theme-couture .container{background:radial-gradient(ellipse at 10% 0%,rgba(189,150,88,.12),transparent 35%),#f7f1f4!important;color:#382638!important;}',
+        'body.theme-couture .toolbar-stack,body.theme-couture .tabs,body.theme-couture .cost-banner{background:linear-gradient(120deg,#382238,#70445f)!important;color:#fff8fc!important;border-color:#bd9658!important;}',
+        'body.theme-couture .cost-banner .cost-val,body.theme-couture .cost-banner .cost-label{color:#fff8fc!important;}',
+        'body.theme-couture button{border-color:#bd9658!important;} body.theme-couture button.active,body.theme-couture button:focus-visible{box-shadow:0 0 0 2px rgba(189,150,88,.28)!important;}',
+        'body.theme-couture .table-wrap,body.theme-couture .panel,body.theme-couture .card,body.theme-couture .qty-panel{background:#fffdfd!important;color:#382638!important;border-color:#ddc9d6!important;}',
+        'body.theme-couture table thead th{background:linear-gradient(120deg,#382238,#70445f)!important;color:#fff8fc!important;border-color:#bd9658!important;}',
+        'body.theme-couture table tbody tr:nth-child(even){background:#faf3f7!important;} body.theme-couture table tbody tr:hover{background:#f1e2ec!important;}',
+        'body.theme-couture input,body.theme-couture select{background:#fffdfd!important;color:#382638!important;border-color:#d5bfd0!important;} body.theme-couture input:focus,body.theme-couture select:focus{border-color:#bd9658!important;outline:2px solid rgba(189,150,88,.25)!important;}'
+      ].join('\n') : '';
+      return true;
+    }catch(e){ return false; }
+  }
+  window.__ASA_APPLY_COST_THEME__ = applyCostFrameTheme;
+
   function decodeModuleHtml(){
     if (typeof window.__ASA_getCostHtml === "function") {
       var _asaCost = window.__ASA_getCostHtml();
@@ -22282,10 +22463,15 @@ function loadData(){
                       '}',
                       '.cost-banner{ min-height:auto!important; align-items:center!important; }',
                       '@media (max-width:768px){',
-                      '  .cost-banner .cost-money-deco{ height:72px!important; max-height:72px!important; max-width:96px!important; opacity:0.7!important; margin-left:7px!important; }',
+                      '  .cost-banner .cost-money-deco{ height:32px!important; max-height:32px!important; max-width:42px!important; width:auto!important; opacity:0.45!important; margin:0 4px 0 0!important; }',
+                      '  .cost-banner{ min-height:0!important; height:auto!important; padding-top:6px!important; padding-bottom:6px!important; }',
+                      '  .cost-banner > div:first-child{ min-height:0!important; gap:2px!important; }',
+                      '  .cost-banner .cost-label{ margin-bottom:2px!important; line-height:1.25!important; }',
+                      '  .cost-table-wrap, .cost-list-wrap, #costListWrap, #rsfl-bom-root .table-wrap{ max-height:calc(100dvh - 190px)!important; overflow:auto!important; overscroll-behavior:contain!important; -webkit-overflow-scrolling:touch!important; }',
+                      '  .cost-table-wrap thead th, .cost-list-wrap thead th, #costListWrap thead th, #rsfl-bom-root .table-wrap thead th{ position:sticky!important; top:0!important; z-index:30!important; }',
                       '}',
                       '@media (max-width:420px){',
-                      '  .cost-banner .cost-money-deco{ height:56px!important; max-height:56px!important; max-width:72px!important; }',
+                      '  .cost-banner .cost-money-deco{ height:28px!important; max-height:28px!important; max-width:36px!important; }',
                       '}'
                     ].join('\n');
                     (d.head || d.documentElement).appendChild(st);
@@ -22295,9 +22481,46 @@ function loadData(){
               placeCostImg();
               setTimeout(placeCostImg, 300);
               setTimeout(placeCostImg, 1200);
+              /* اصلاح نهایی موبایل: عکس کوچک + اسکرول مستقل جدول درون ماژول */
+              try {
+                var listStyle = doc.getElementById('asa-cost-mobile-list-scroll-v2');
+                if (!listStyle) {
+                  listStyle = doc.createElement('style');
+                  listStyle.id = 'asa-cost-mobile-list-scroll-v2';
+                  (doc.head || doc.documentElement).appendChild(listStyle);
+                }
+                listStyle.textContent = [
+                  '@media (max-width:900px){',
+                  '/* اسکرول واحد داخل خود iframe: کل محتوای ماژول، نه فقط جدول */',
+                  'html,body{width:100%!important;height:100%!important;min-height:100%!important;max-height:100%!important;margin:0!important;overflow:hidden!important;}',
+                  '.app-shell-header{display:none!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;}',
+                  '.app-shell-main{display:block!important;position:relative!important;width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important;box-sizing:border-box!important;}',
+                  '#rsfl-bom-root{display:block!important;position:relative!important;width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important;box-sizing:border-box!important;}',
+                  '#rsfl-bom-root>.container,#rsfl-bom-root .container{display:block!important;position:relative!important;width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;box-sizing:border-box!important;margin:0!important;padding:0 0 max(8px,env(safe-area-inset-bottom))!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-y:contain!important;touch-action:pan-y!important;}',
+                  '/* نوارها در جریان عادی بمانند و ارتفاع/عرض خود را حفظ کنند */',
+                  '#rsfl-bom-root .toolbar-stack{display:flex!important;flex:0 0 auto!important;position:relative!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;}',
+                  '#rsfl-bom-root .toolbar.toolbar-top-inner{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important;}',
+                  '#rsfl-bom-root .qty-panel,#rsfl-bom-root .qty-panel.qty-panel-sticky{display:grid!important;position:relative!important;top:auto!important;left:auto!important;right:auto!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;align-items:stretch!important;gap:6px!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;flex:none!important;margin:0 0 8px!important;padding:6px!important;overflow:visible!important;box-sizing:border-box!important;z-index:2!important;}',
+                  '#rsfl-bom-root .qty-card{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:auto!important;min-width:0!important;min-height:0!important;height:auto!important;max-height:none!important;padding:8px 5px!important;overflow:visible!important;box-sizing:border-box!important;}',
+                  '#rsfl-bom-root .cost-banner{display:flex!important;position:relative!important;flex:0 0 auto!important;flex-wrap:wrap!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;padding:6px 8px!important;margin:4px 0 6px!important;overflow:visible!important;}',
+                  '#rsfl-bom-root .tabs{display:flex!important;position:relative!important;flex:0 0 auto!important;flex-wrap:wrap!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;}',
+                  '#rsfl-bom-root #panels{display:block!important;position:relative!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;}',
+                  '#rsfl-bom-root #panels>.panel{display:none!important;}',
+                  '#rsfl-bom-root #panels>.panel.active{display:block!important;position:relative!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0 0 18px!important;overflow:visible!important;overscroll-behavior:auto!important;touch-action:pan-y!important;box-sizing:border-box!important;}',
+                  '#rsfl-bom-root .panel.active .bom-group{display:block!important;position:relative!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;}',
+                  '/* جدول فقط اسکرول افقی دارد؛ اسکرول عمودی را به container می‌سپارد */',
+                  '#rsfl-bom-root .panel.active .table-wrap{display:block!important;position:relative!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-x:contain!important;touch-action:pan-x pan-y!important;}',
+                  '#rsfl-bom-root .panel.active .table-wrap table{width:auto!important;min-width:520px!important;margin:0!important;}',
+                  '#rsfl-bom-root .panel.active .table-wrap thead th{position:sticky!important;top:0!important;z-index:80!important;}',
+                  '}',
+                  '@media (max-width:380px){#rsfl-bom-root .qty-panel,#rsfl-bom-root .qty-panel.qty-panel-sticky{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;padding:5px!important;}#rsfl-bom-root .qty-card{padding:7px 3px!important;}}'
+                ].join('\\n');
+              } catch(eListStyle) {}
             } catch(eCostImg) {}
           }
         } catch (eTrim) {}
+        // پوستهٔ والد را به iframe هم منتقل کن؛ منطق محاسبه و داده‌ها دست‌نخورده می‌مانند.
+        try{ applyCostFrameTheme(typeof getActiveTheme === 'function' ? getActiveTheme() : 'classic'); }catch(eTheme){}
         // بعد از بارگذاری واقعی ماژول، کاتالوگ را بفرست
         setTimeout(function () { pushCatalog(); }, 120);
       };
@@ -23599,20 +23822,11 @@ loadData();
   }
 
   function allTrackingProducts(){
-    if(typeof getAllTrackingProducts === 'function'){
-      try {
-        const g = getAllTrackingProducts() || [];
-        if(g.length) return g;
-      } catch(e){}
-    }
-    const out = [];
-    const custs = (typeof TRACKING_CUSTOMERS !== 'undefined' && Array.isArray(TRACKING_CUSTOMERS) && TRACKING_CUSTOMERS.length)
-      ? TRACKING_CUSTOMERS
-      : (window.__ASA_TRACKING_CUSTOMERS || []);
-    custs.forEach(c => {
-      (c.products||[]).forEach(p => out.push(Object.assign({}, p, {customer: p.customer || c.name})));
-    });
-    return out;
+    try {
+      if(typeof getTrackingProductSnapshot === 'function') return getTrackingProductSnapshot();
+      if(typeof getAllTrackingProducts === 'function') return getAllTrackingProducts() || [];
+    } catch(e){}
+    return [];
   }
 
   function parseFaDateKey(s){
@@ -23672,9 +23886,12 @@ loadData();
       const cust = String(p.customer || '');
       const dest = String(p.dest || '');
       let ready = false;
-      if(typeof isReadyCustomer === 'function') ready = isReadyCustomer(cust) || isReadyCustomer(dest);
+      if(typeof isTrackingReadyProduct === 'function') ready = isTrackingReadyProduct(p);
+      else if(typeof isReadyCustomer === 'function') ready = isReadyCustomer(cust || dest);
       else ready = /آماده\s*ارسال/.test(cust) || /آماده\s*ارسال/.test(dest) || (/آسا\s*اترس/.test(cust) && /آماده/.test(cust));
       if(!ready) return false;
+      /* این گزارش باید دقیقاً با شاخهٔ «آماده ارسال · آشکارساز» در تحلیل برابر باشد. */
+      if(typeof isDetectorProduct === 'function' && !isDetectorProduct(p)) return false;
       const blob = [p.model, p.type, p.series, p.partNo, p.svc, p.svcLabel, p.product, p.name, p.serial].map(x => String(x||'')).join(' ');
       if(/شبیه\s*ساز|شبیهساز|simulator/i.test(blob)) return false;
       return true;
@@ -23928,7 +24145,7 @@ loadData();
       if(isIn && /تعمیر/.test(svc) && !/به‌روز|بروز/.test(svc)) kind = 'تعمیر';
       else if(isIn && (/به‌روز|بروز|update/i.test(svc) || /amani-update/.test(String(p.svc||'')))) kind = 'به‌روزرسانی';
       else if(isIn || /ورود\s*امانی|امانی/.test(svc)) kind = 'ورود امانی';
-      else if(/آماده\s*ارسال/.test(String(p.customer||p.dest||''))) kind = 'آماده ارسال';
+      else if(typeof isTrackingReadyProduct === 'function' ? isTrackingReadyProduct(p) : /آماده\s*ارسال/.test(String(p.customer||p.dest||''))) kind = 'آماده ارسال';
       rows.push({
         date: d, kind, serial: p.serial||'', model: p.model||'',
         customer: p.customer||'', dest: p.dest||'', svc: svc
@@ -23971,8 +24188,9 @@ loadData();
     const prods = allTrackingProducts().filter(p => {
       const cust = String(p.customer || '');
       const dest = String(p.dest || '');
-      if(typeof isReadyCustomer === 'function') return isReadyCustomer(cust) || isReadyCustomer(dest);
-      return /آماده\s*ارسال/.test(cust) || /آماده\s*ارسال/.test(dest);
+      if(typeof isTrackingReadyProduct === 'function') return isTrackingReadyProduct(p);
+      if(typeof isReadyCustomer === 'function') return isReadyCustomer(cust || dest);
+      return /آماده\s*ارسال/.test(cust || dest);
     });
     prods.sort((a,b) => String(parseFaDateKey(b.sendDate)).localeCompare(String(parseFaDateKey(a.sendDate))));
     return {
@@ -24127,6 +24345,10 @@ loadData();
       modal.addEventListener('click', e => { if(e.target.id === 'reportsModal') closeReports(); });
     }
   }
+  window.__ASA_REFRESH_REPORTS__ = function(){
+    const modal = $('reportsModal');
+    if(modal && modal.classList.contains('open') && lastHeaders.length) runReport();
+  };
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
   else bind();
 })();
@@ -26909,7 +27131,7 @@ body.tab-customer .cost-branch-bar{ background:#2a1530 !important; margin:0 !imp
     '#eqFilterCatsBtn.filter-running,#eqFilterUnitsBtn.filter-running{ position:relative; }',
     '#eqFilterCatsBtn.filter-running::after,#eqFilterUnitsBtn.filter-running::after{ content:\"\"; position:absolute; top:2px; left:2px; width:7px; height:7px; border-radius:50%; background:#e11d48; box-shadow:0 0 0 2px rgba(255,255,255,.7); }',
     '.asa-filter-live-hint.is-on{ display:inline-flex !important; }'
-  ].join('\\n');
+  ].join('\n');
   document.head.appendChild(st);
 
   function boot(){
@@ -27071,6 +27293,559 @@ body.tab-customer .cost-branch-bar{ background:#2a1530 !important; margin:0 !imp
   try{ window.ASA_reloadBom = function(){ return cycle(); }; }catch(e){}
 })();
 </script>
+
+
+<script id="asa-search-ranking-keyboard-v2">
+(function(){
+  'use strict';
+  if(window.__ASA_SEARCH_RANKING_KEYBOARD_V2__)return;
+  window.__ASA_SEARCH_RANKING_KEYBOARD_V2__=true;
+  function n(v){return typeof normalize==='function'?normalize(v):String(v||'').toLowerCase().trim();}
+  var winMap={'q':'ض','w':'ص','e':'ث','r':'ق','t':'ف','y':'غ','u':'ع','i':'ه','o':'خ','p':'ح','[':'ج',']':'چ','a':'ش','s':'س','d':'ی','f':'ب','g':'ل','h':'ا','j':'ت','k':'ن','l':'م',';':'ک',"'":'گ','z':'ظ','x':'ط','c':'ز','v':'ر','b':'ذ','n':'د','m':'ئ',',':'و','\\':'پ'};
+  var legacyMap=Object.assign({},winMap,{'m':'پ'});
+  function mapText(s,map){
+    var rev={};Object.keys(map).forEach(function(k){rev[map[k]]=k;});
+    return Array.from(String(s||'')).map(function(ch){var lo=ch.toLowerCase();return map[lo]||rev[ch]||ch;}).join('');
+  }
+  var oldVariants=window.searchVariants;
+  window.searchVariants=function(q){
+    var out=typeof oldVariants==='function'?oldVariants(q):[n(q)];
+    out=Array.isArray(out)?out.slice():[n(q)];
+    [mapText(q,winMap),mapText(q,legacyMap)].forEach(function(v){v=n(v);if(v&&out.indexOf(v)<0)out.push(v);});
+    var fastener=['پیچ','پیچ و مهره','screw','screws','bolt','bolts','fastener','fasteners'];
+    if(fastener.some(function(x){return n(x)===n(q);}))fastener.forEach(function(x){if(out.indexOf(n(x))<0)out.push(n(x));});
+    return Array.from(new Set(out.filter(Boolean)));
+  };
+  function rank(item,q){
+    var fields=[item.title,item.faName,item.code,item.commercial], nq=n(q), best=0;
+    fields.forEach(function(v){
+      var f=n(v||'');if(!f)return;
+      if(f===nq)best=Math.max(best,1200);
+      else if(f.indexOf(nq)===0)best=Math.max(best,900);
+      else if(f.indexOf(nq)>=0)best=Math.max(best,740);
+    });
+    var hay='';
+    try{hay=typeof haystackForItem==='function'?haystackForItem(item):n(fields.join(' '));}catch(e){hay=n(fields.join(' '));}
+    var vs=window.searchVariants(q);
+    vs.forEach(function(v){
+      if(!v)return;
+      if(hay.indexOf(v)>=0)best=Math.max(best,430);
+      var compact=v.replace(/\s+/g,'');
+      if(compact&&hay.replace(/\s+/g,'').indexOf(compact)>=0)best=Math.max(best,410);
+    });
+    return best;
+  }
+  // هر جستجو cache قبلی را باطل می‌کند تا تغییر موجودی با تعداد رکورد ثابت، نتایج کهنه ندهد.
+  var oldRun=window.runSearch;
+  if(typeof oldRun==='function'){
+    window.runSearch=function(){window.__ASA_SEARCH_CACHE=null;window.__ASA_SEARCH_CACHE_BASE=null;return oldRun.apply(this,arguments);};
+  }
+  var oldRender=window.renderTable;
+  if(typeof oldRender==='function'){
+    window.renderTable=function(items,searchActive){
+      if(searchActive&&Array.isArray(items)){
+        var q=(document.getElementById('searchInput')||{}).value||'';
+        items=items.map(function(it,i){return {it:it,i:i,s:rank(it,q)};})
+          .sort(function(a,b){return b.s-a.s||a.i-b.i;}).map(function(x){return x.it;});
+      }
+      return oldRender.call(this,items,searchActive);
+    };
+  }
+  // حروف و ارقام عربی/فارسی در جستجو هم‌ارز باشند.
+  var oldNorm=window.normalize;
+  if(typeof oldNorm==='function'){
+    window.normalize=function(v){return oldNorm(String(v==null?'':v).replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d));}));};
+  }
+  console.log('[ASA Search] keyboard variants, relevance ranking and cache invalidation enabled');
+})();
+</script>
+
+<script id="asa-repair-stats-fix-inline">
+/* ASA Repair Stats Fix v1 — قانون طلایی برگشتی تعمیر
+   مشکل: محصولی که برای تعمیر به شرکت برمی‌گشت، با جابه‌جایی فیلد customer
+   به «ورود امانی شرکت» از آمار ارسال/فروش کارفرمای اصلی کسر می‌شد.
+   قانون جدید (تک‌منبع):
+   - برگشت تعمیر/به‌روزرسانی هرگز customer را عوض نمی‌کند؛ فقط dest/status/history
+     را «موقت در انبار شرکت (متعلق به X)» می‌کند و فروش با originalSendDate حفظ می‌شود.
+   - اگر customer اشتباهاً «ورود امانی شرکت» شده ولی dest شامل «متعلق به X» است،
+     در runtime به X برمی‌گردد.
+   - product-dispatch (فروش جدید) و consignment-sends (امانی) بدون دوباره‌کاری
+     با TRACKING_CUSTOMERS ادغام می‌شوند؛ هر سریال فقط یک‌بار در یک کارفرما.
+   - اولویت ویندوز: file:// + CORS + timeout بالا | موبایل: استایل ریسپانسیو
+*/
+(function () {
+  'use strict';
+  if (window.__ASA_REPAIR_FIX_V1__) return;
+  window.__ASA_REPAIR_FIX_V1__ = 1;
+
+  var REPAIR_GENERIC = /ورود\s*امانی\s*شرکت|انبار\s*امانی/i;
+  var OWNER_RE = /متعلق\s*به\s*([^)）]+)/;
+
+  function ownerFromDest(dest) {
+    var m = String(dest || '').match(OWNER_RE);
+    if (!m) return '';
+    var s = String(m[1] || '').trim().replace(/[)）(（]+.*$/, '').trim();
+    // نرمال‌سازی نام‌های رایج
+    if (/پالایشگاه\s*3|پالایشگاه\s*۳/.test(s)) return 'پالایشگاه 3';
+    if (/پالایشگاه\s*11|پالایشگاه\s*۱۱/.test(s)) return 'پالایشگاه 11';
+    if (/مارون/.test(s)) return 'پالایشگاه مارون';
+    if (/پارسیان/.test(s)) return 'شرکت پالایش گاز پارسیان';
+    if (/پارس\s*جنوبی|انبارهای\s*متمرکز/.test(s)) return 'انبارهای متمرکز پارس جنوبی';
+    return s;
+  }
+
+  function isRepairItem(p) {
+    if (!p) return false;
+    if (p.countsAsOutboundSend === false && (p.countsAsSale === true || p.originalSendDate)) return true;
+    var s = String(p.svc || p.svcLabel || '');
+    if (/ورود/.test(s) && /تعمیر|به‌روز|بروزرسانی|به‌روزرسانی|آپدیت/.test(s)) return true;
+    if (/برگشت\s*به\s*شرکت/.test(s) && /تعمیر|به‌روز/.test(s)) return true;
+    if (p.atCompanyForSupport === true) return true;
+    return false;
+  }
+
+  function getCusts() {
+    try {
+      if (typeof TRACKING_CUSTOMERS !== 'undefined' && Array.isArray(TRACKING_CUSTOMERS) && TRACKING_CUSTOMERS.length) return TRACKING_CUSTOMERS;
+    } catch (e) {}
+    try {
+      if (window.__ASA_TRACKING_CUSTOMERS && Array.isArray(window.__ASA_TRACKING_CUSTOMERS)) return window.__ASA_TRACKING_CUSTOMERS;
+    } catch (e) {}
+    return [];
+  }
+
+  function setCusts(c) {
+    try { TRACKING_CUSTOMERS = c; } catch (e) {}
+    try { window.__ASA_TRACKING_CUSTOMERS = c; } catch (e) {}
+  }
+
+  function buildIndex(custs) {
+    var map = {};
+    custs.forEach(function (c) {
+      (c.products || []).forEach(function (p) {
+        var s = String((p && p.serial) || '').trim();
+        if (s && !map[s]) map[s] = { row: p, cust: c };
+      });
+    });
+    return map;
+  }
+
+  function ensureCust(custs, name) {
+    name = String(name || '').trim() || 'متفرقه';
+    for (var i = 0; i < custs.length; i++) if (String(custs[i].name || '') === name) return custs[i];
+    var c = { id: 'r' + Date.now() + Math.floor(Math.random() * 9999), name: name, products: [] };
+    custs.push(c);
+    return c;
+  }
+
+  function pushHistory(p, entry) {
+    try {
+      p.history = p.history || [];
+      var exists = p.history.some(function (h) { return String(h && h.date || '') === String(entry.date || '') && String(h && h.title || '') === String(entry.title || ''); });
+      if (!exists) p.history.push(entry);
+    } catch (e) {}
+  }
+
+  /* --- اصلاح اصلی: برگرداندن customer اشتباه به مالک واقعی --- */
+  function repairCustomerOwnership() {
+    var custs = getCusts();
+    if (!custs.length) return 0;
+    var bySerial = buildIndex(custs);
+    var fixed = 0;
+    Object.keys(bySerial).forEach(function (serial) {
+      var hit = bySerial[serial];
+      var p = hit.row, c = hit.cust;
+      var owner = ownerFromDest(p.dest);
+      // فقط وقتی customer ژنریک است و مالک مشخص است
+      if (REPAIR_GENERIC.test(String(c.name || '')) || REPAIR_GENERIC.test(String(p.customer || ''))) {
+        if (owner && String(c.name || '') !== owner) {
+          var target = ensureCust(custs, owner);
+          // انتقال ردیف به مالک واقعی (بدون از دست رفتن تاریخ فروش)
+          var idx = (c.products || []).indexOf(p);
+          if (idx >= 0) c.products.splice(idx, 1);
+          target.products = target.products || [];
+          // اگر همان سریال در مقصد هست، ادغام کن
+          var dup = null;
+          for (var i = 0; i < target.products.length; i++) {
+            if (String(target.products[i].serial || '') === serial) { dup = target.products[i]; break; }
+          }
+          if (dup) {
+            // ادغام فیلدهای حیاتی
+            if (!dup.originalSendDate && p.originalSendDate) dup.originalSendDate = p.originalSendDate;
+            if (!dup.initDate && p.initDate) dup.initDate = p.initDate;
+            if (p.history) (p.history || []).forEach(function (h) { pushHistory(dup, h); });
+            dup.countsAsSale = true; dup.sold = true; dup.atCompanyForSupport = true;
+            if (!dup.dest) dup.dest = p.dest;
+            if (!dup.svcLabel) dup.svcLabel = p.svcLabel;
+            fixed++;
+          } else {
+            p.customer = owner;
+            target.products.push(p);
+            fixed++;
+          }
+        }
+      }
+      // تضمین پرچم‌های فروش مادام‌العمر برای اقلام تعمیری
+      if (isRepairItem(p)) {
+        if (!p.originalSendDate && p.initDate) p.originalSendDate = p.initDate;
+        if (p.countsAsSale !== true) { p.countsAsSale = true; fixed++; }
+      }
+    });
+    // پاک‌سازی کارفرمای ژنریک خالی
+    for (var i = custs.length - 1; i >= 0; i--) {
+      var cc = custs[i];
+      if (REPAIR_GENERIC.test(String(cc.name || '')) && !(cc.products || []).length) custs.splice(i, 1);
+    }
+    if (fixed) {
+      setCusts(custs);
+      try { if (typeof renderTracking === 'function') renderTracking(); } catch (e) {}
+      try { window.dispatchEvent(new CustomEvent('asa-repair-fix-applied', { detail: { n: fixed } })); } catch (e) {}
+    }
+    return fixed;
+  }
+
+  /* --- ادغام امن dispatch / consignment / returns (بدون دوباره‌کاری) --- */
+  function mergeDispatchItems(items) {
+    if (!items || !items.length) return 0;
+    var custs = getCusts();
+    if (!custs.length) return 0;
+    var bySerial = buildIndex(custs);
+    var n = 0;
+    items.forEach(function (it) {
+      if (!it) return;
+      var serial = String(it.serial || '').trim();
+      // dispatch بدون سریال (مثل ۶ عددی پالایشگاه هشتم) → فقط اگر ردیف مشابه نیست اضافه کن
+      if (!serial) {
+        var cname = String(it.customer || it.dest || 'متفرقه').trim();
+        var tc = ensureCust(custs, cname);
+        var dupRow = (tc.products || []).some(function (p) {
+          return String(p.requestNo || '') === String(it.requestNo || '') && String(p.sendDate || '') === String(it.sendDate || '') && Number(p.qty || 0) === Number(it.qty || 0);
+        });
+        if (!dupRow) {
+          var row0 = Object.assign({}, it);
+          row0.customer = cname;
+          tc.products.push(row0);
+          n++;
+        }
+        return;
+      }
+      if (bySerial[serial]) {
+        var hit = bySerial[serial];
+        // فروش جدید روی همان سریال: فقط اگر خالی است پر کن، customer را عوض نکن وقتی تعمیری است
+        ['sendDate', 'model', 'type', 'series', 'partNo', 'requestNo', 'qty', 'note', 'status'].forEach(function (f) {
+          if (it[f] != null && it[f] !== '' && (hit.row[f] == null || hit.row[f] === '')) hit.row[f] = it[f];
+        });
+        if (!hit.row.originalSendDate && it.sendDate) hit.row.originalSendDate = it.sendDate;
+        n++;
+      } else {
+        var cn = String(it.customer || it.dest || 'متفرقه').trim() || 'متفرقه';
+        var t2 = ensureCust(custs, cn);
+        var r = Object.assign({}, it);
+        r.customer = cn;
+        if (!r.originalSendDate && r.sendDate) r.originalSendDate = r.sendDate;
+        t2.products.push(r);
+        bySerial[serial] = { row: r, cust: t2 };
+        n++;
+      }
+    });
+    if (n) { setCusts(custs); try { if (typeof renderTracking === 'function') renderTracking(); } catch (e) {} }
+    return n;
+  }
+
+  function mergeConsignmentItems(items) {
+    if (!items || !items.length) return 0;
+    var custs = getCusts();
+    if (!custs.length) return 0;
+    var bySerial = buildIndex(custs);
+    var n = 0;
+    items.forEach(function (it) {
+      if (!it) return;
+      var serial = String(it.serial || '').trim();
+      var isReturn = /برگشت/.test(String(it.status || ''));
+      if (!serial) {
+        // امانی چندعددی بدون سریال واحد → ردیف مستقل با svc امانی
+        var cn0 = String(it.customer || it.dest || 'متفرقه').trim();
+        var t0 = ensureCust(custs, cn0);
+        var dup0 = (t0.products || []).some(function (p) {
+          return String(p.requestNo || '') === String(it.requestNo || '') && String(p.sendDate || '') === String(it.sendDate || '');
+        });
+        if (!dup0) {
+          var rr0 = Object.assign({}, it);
+          rr0.customer = cn0;
+          rr0.svc = rr0.svc || 'ارسال امانی';
+          rr0.svcLabel = rr0.svcLabel || 'ارسال امانی';
+          t0.products.push(rr0);
+          n++;
+        }
+        return;
+      }
+      if (bySerial[serial]) {
+        var h = bySerial[serial];
+        // برگشت امانی: تاریخ برگشت + وضعیت، بدون جابه‌جایی customer
+        if (isReturn && it.returnDate) h.row.returnDate = it.returnDate;
+        if (isReturn && it.status) h.row.consignmentStatus = it.status;
+        if (it.sendDate && !h.row.sendDate) h.row.sendDate = it.sendDate;
+        if (!h.row.originalSendDate && (h.row.sendDate || it.sendDate)) h.row.originalSendDate = h.row.sendDate || it.sendDate;
+        pushHistory(h.row, { date: it.returnDate || it.sendDate || '', title: isReturn ? 'برگشت امانی' : 'ارسال امانی', desc: String(it.note || it.customer || '') });
+        n++;
+      } else {
+        var cn = String(it.customer || it.dest || 'متفرقه').trim();
+        var t = ensureCust(custs, cn);
+        var r = Object.assign({}, it);
+        r.customer = cn;
+        r.svc = r.svc || 'ارسال امانی';
+        r.svcLabel = r.svcLabel || 'ارسال امانی';
+        if (!r.originalSendDate && r.sendDate) r.originalSendDate = r.sendDate;
+        t.products.push(r);
+        bySerial[serial] = { row: r, cust: t };
+        n++;
+      }
+    });
+    if (n) { setCusts(custs); try { if (typeof renderTracking === 'function') renderTracking(); } catch (e) {} }
+    return n;
+  }
+
+  function mergeReturnItems(items) {
+    if (!items || !items.length) return 0;
+    var custs = getCusts();
+    if (!custs.length) return 0;
+    var bySerial = buildIndex(custs);
+    var n = 0;
+    items.forEach(function (it) {
+      if (!it) return;
+      var serial = String(it.serial || '').trim();
+      if (!serial) return;
+      var arrived = String(it.arrivedAt || it.returnDate || it.enterDate || '');
+      var orig = String(it.originalSendDate || '');
+      var purpose = String(it.purpose || it.note || 'ورود جهت تعمیر');
+      var destTxt = String(it.location ? (it.customer && !REPAIR_GENERIC.test(it.customer) ? it.customer : '') : '');
+      if (bySerial[serial]) {
+        // کلید طلایی: customer را عوض نکن!
+        var h = bySerial[serial];
+        if (orig && !h.row.originalSendDate) h.row.originalSendDate = orig;
+        if (!h.row.initDate && orig) h.row.initDate = orig;
+        h.row.countsAsSale = true; h.row.sold = true; h.row.atCompanyForSupport = true;
+        h.row.countsAsOutboundSend = h.row.countsAsOutboundSend; // دست نزن
+        if (!/موقت\s*در\s*انبار\s*شرکت/.test(String(h.row.dest || ''))) {
+          var ownerName = String((h.cust && h.cust.name) || h.row.customer || '');
+          h.row.dest = (ownerName ? ownerName + ' — ' : '') + 'موقت در انبار شرکت جهت تعمیر (متعلق به ' + (ownerName || 'کارفرما') + ')';
+        }
+        if (!/ورود|تعمیر|به‌روز/.test(String(h.row.svcLabel || h.row.svc || ''))) {
+          h.row.svcLabel = 'ورود امانی — تعمیر';
+          h.row.svc = h.row.svc || 'ورود امانی — تعمیر';
+        }
+        pushHistory(h.row, { date: arrived, title: 'ورود جهت تعمیر', desc: purpose + ' — فروش اولیه ' + (orig || h.row.originalSendDate || '') + ' حفظ شد' });
+        if (Array.isArray(it.history)) it.history.forEach(function (hh) { pushHistory(h.row, hh); });
+        n++;
+      } else {
+        // سریال جدید که در محصولات نیست: زیر مالک واقعی یا ورود امانی شرکت
+        var owner2 = ownerFromDest(it.dest || it.location || '') || String(it.from || '').trim();
+        if (REPAIR_GENERIC.test(owner2)) owner2 = '';
+        var cn = owner2 || String(it.customer || 'ورود امانی شرکت').trim();
+        // اگر ژنریک است ولی dest مالک دارد، همان مالک
+        var od = ownerFromDest((it.dest || '') + ' ' + (it.location || ''));
+        if (od) cn = od;
+        // پالایشگاه ۳ پیش‌فرض برای سری ۰۰۱ بدون مالک (طبق دیتای فعلی)
+        if (REPAIR_GENERIC.test(cn) && !od) cn = 'ورود امانی شرکت';
+        var t = ensureCust(custs, cn);
+        var r = {
+          serial: serial,
+          model: it.model || 'آشکارساز',
+          type: it.type || '', series: it.series || '', partNo: it.partNo || '',
+          svc: 'ورود امانی — تعمیر', svcLabel: 'ورود امانی — تعمیر',
+          sendDate: orig || arrived, dest: (cn !== 'ورود امانی شرکت' ? cn + ' — ' : '') + 'موقت در انبار شرکت جهت تعمیر (متعلق به ' + cn + ')',
+          qty: it.qty || 1, customer: cn, requestNo: it.requestNo || '',
+          originalSendDate: orig || arrived, initDate: orig || arrived, initSerial: serial,
+          countsAsSale: true, sold: true, atCompanyForSupport: true, countsAsOutboundSend: false,
+          history: [{ date: orig || '', title: 'ارسال اولیه', desc: serial + ' — فروش اولیه حفظ شد' }, { date: arrived, title: 'ورود جهت تعمیر', desc: purpose }]
+        };
+        if (Array.isArray(it.history)) r.history = it.history.slice();
+        t.products.push(r);
+        bySerial[serial] = { row: r, cust: t };
+        n++;
+      }
+    });
+    if (n) { setCusts(custs); try { if (typeof renderTracking === 'function') renderTracking(); } catch (e) {} }
+    return n;
+  }
+
+  /* --- شنونده ایونت‌های لودر + کش لوکال --- */
+  function tryMergeFromCache() {
+    var n = 0;
+    try {
+      var d = JSON.parse(localStorage.getItem('asa_remote_product_dispatch_v1') || 'null');
+      if (d && d.items) n += mergeDispatchItems(d.items);
+    } catch (e) {}
+    try {
+      var c = JSON.parse(localStorage.getItem('asa_remote_consignment_sends_v1') || 'null');
+      if (c && c.items) n += mergeConsignmentItems(c.items);
+    } catch (e) {}
+    try {
+      var r = JSON.parse(localStorage.getItem('asa_remote_product_returns_v1') || 'null');
+      if (r && r.items) n += mergeReturnItems(r.items);
+    } catch (e) {}
+    try {
+      if (window.__ASA_REMOTE_PRODUCTDISPATCH && window.__ASA_REMOTE_PRODUCTDISPATCH.items) n += mergeDispatchItems(window.__ASA_REMOTE_PRODUCTDISPATCH.items);
+    } catch (e) {}
+    try {
+      if (window.__ASA_REMOTE_CONSIGNMENTSENDS && window.__ASA_REMOTE_CONSIGNMENTSENDS.items) n += mergeConsignmentItems(window.__ASA_REMOTE_CONSIGNMENTSENDS.items);
+    } catch (e) {}
+    try {
+      if (window.__ASA_REMOTE_PRODUCTRETURNS && window.__ASA_REMOTE_PRODUCTRETURNS.items) n += mergeReturnItems(window.__ASA_REMOTE_PRODUCTRETURNS.items);
+    } catch (e) {}
+    n += repairCustomerOwnership();
+    return n;
+  }
+
+  // API عمومی برای لودرها
+  window.__ASA_UNIFIED_MERGE__ = {
+    dispatch: mergeDispatchItems,
+    consignment: mergeConsignmentItems,
+    returns: mergeReturnItems,
+    repairOwnership: repairCustomerOwnership,
+    mergeAll: tryMergeFromCache
+  };
+
+  window.addEventListener('asa-product-dispatch-updated', function (e) {
+    try { var d = (e && e.detail && e.detail.data) || window.__ASA_REMOTE_PRODUCTDISPATCH; if (d && d.items) mergeDispatchItems(d.items); } catch (err) {}
+    setTimeout(repairCustomerOwnership, 300);
+  });
+  window.addEventListener('asa-consignment-sends-updated', function (e) {
+    try { var d = (e && e.detail && e.detail.data) || window.__ASA_REMOTE_CONSIGNMENTSENDS; if (d && d.items) mergeConsignmentItems(d.items); } catch (err) {}
+    setTimeout(repairCustomerOwnership, 300);
+  });
+  window.addEventListener('asa-product-returns-updated', function (e) {
+    try { var d = (e && e.detail && e.detail.data) || window.__ASA_REMOTE_PRODUCTRETURNS; if (d && d.items) mergeReturnItems(d.items); } catch (err) {}
+    setTimeout(repairCustomerOwnership, 300);
+  });
+  window.addEventListener('asa-products-updated', function () { setTimeout(repairCustomerOwnership, 400); });
+  window.addEventListener('asa-bootstrap-done', function () { setTimeout(tryMergeFromCache, 600); });
+
+  function boot() {
+    // چند نوبت تا inflate سنگین Stage-A تمام شود (موبایل ضعیف / ویندوز file://)
+    [1200, 3000, 7000, 15000].forEach(function (ms) { setTimeout(tryMergeFromCache, ms); });
+    setTimeout(repairCustomerOwnership, 900);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+
+  /* --- استایل ویندوز + موبایل (شاخه‌ها/فیلترها/جدول) --- */
+  (function injectCss() {
+    if (document.getElementById('asa-repair-fix-css')) return;
+    var css = [
+      '/* ASA Repair Fix: Windows priority + mobile */',
+      'body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}',
+      '#trkFilterZone,.trk-filter-zone{scrollbar-width:thin}',
+      '#trkFilterZone::-webkit-scrollbar,.trk-filter-zone::-webkit-scrollbar{height:8px;width:8px}',
+      '@media (pointer:coarse){',
+      ' #trackingPanel .trk-hero-btn{min-height:44px!important}',
+      ' #trkFilterZone label.trk-sub,#trackingPanel label.trk-sub{min-height:44px!important}',
+      '}',
+      '@media (max-width:768px){',
+      ' #trackingPanel .trk-search-wrap{flex-direction:column!important}',
+      ' #trackingPanel .trk-search-bar{flex-basis:auto!important;width:100%!important}',
+      ' #trackingPanel .trk-hero-actions{width:100%!important}',
+      ' #trackingPanel .trk-hero-btn{flex:1 1 46%!important;justify-content:center!important}',
+      ' #trkFilterZone .trk-filter-row,#trackingPanel .trk-filter-row{overflow-x:auto!important;flex-wrap:nowrap!important;-webkit-overflow-scrolling:touch!important;padding-bottom:6px!important}',
+      ' #trkFilterZone .trk-fbox-head,#trackingPanel .trk-fbox-head{flex:0 0 auto!important}',
+      ' #trkCustomerList{overflow-x:auto!important;-webkit-overflow-scrolling:touch!important}',
+      ' #trkCustomerList table{min-width:640px!important}',
+      ' #equipPanel #eqTable{min-width:620px!important}',
+      ' #equipPanel .eq-table-wrap{overflow-x:auto!important;-webkit-overflow-scrolling:touch!important}',
+      ' .trk-an-cards{grid-template-columns:repeat(2,1fr)!important}',
+      ' #reportsModal .reports-box{width:96vw!important;max-width:96vw!important}',
+      '}',
+      '@media (min-width:769px){',
+      ' #trkFilterZone .trk-filter-row{flex-wrap:wrap!important}',
+      '}',
+      '@media (-ms-high-contrast:active),(-ms-high-contrast:none){',
+      ' #trkCustomerList table{table-layout:auto!important}',
+      '}'
+    ].join('\n');
+    var st = document.createElement('style');
+    st.id = 'asa-repair-fix-css';
+    st.textContent = css;
+    (document.head || document.documentElement).appendChild(st);
+  })();
+
+  console.log('[ASA Repair Fix v1] ready — returns never deduct sales; dispatch/consignment unified');
+})();
+
+</script>
+
+<!-- دکمه ذره‌بین موبایل بنا به درخواست کاربر حذف شد؛ جستجوی سراسری/منطق آن دست‌نخورده است. -->
+<style id="asa-couture-theme-complete-v1">
+/* پوستهٔ ویژهٔ مخمل و شامپاین — هماهنگ‌سازی تمام سطوح اصلی و پنجره‌ها */
+body.theme-couture{
+  color:var(--text-dark)!important;
+  background:radial-gradient(ellipse at 12% 0%,rgba(199,163,107,.13),transparent 36%),var(--page-bg)!important;
+  --accent-orange:#bd9658;
+}
+body.theme-couture .header,
+body.theme-couture .hdr-tab.active,
+body.theme-couture .trk-list-header,
+body.theme-couture .trk-main-list .trk-list-header,
+body.theme-couture .trk-fixed-head-wrap,
+body.theme-couture .trk-an-head,
+body.theme-couture .rep-head,
+body.theme-couture .tool-box>h3{
+  background:linear-gradient(120deg,#382238 0%,#56334f 52%,#70445f 100%)!important;
+  color:#fff8fc!important;border-color:#bd9658!important;
+}
+body.theme-couture .header{box-shadow:0 5px 22px rgba(56,34,56,.2)!important;border-bottom:2px solid #bd9658!important}
+body.theme-couture .toolbox-menu,
+body.theme-couture .tool-modal .tool-box,
+body.theme-couture #reportsModal .reports-box,
+body.theme-couture .theme-pick-btn,
+body.theme-couture .trk-an-card,
+body.theme-couture .trk-fbox,
+body.theme-couture .trk-customer-block,
+body.theme-couture .rep-card{
+  background:linear-gradient(145deg,#fffdfd,#f5eaf1)!important;
+  color:#382638!important;border-color:#ddc9d6!important;
+  box-shadow:0 8px 24px rgba(73,43,68,.08)!important;
+}
+body.theme-couture .theme-pick-btn{border-radius:16px!important;padding:12px!important}
+body.theme-couture .theme-pick-btn.active{border:2px solid #bd9658!important;box-shadow:0 0 0 3px rgba(189,150,88,.2),0 10px 24px rgba(73,43,68,.12)!important}
+body.theme-couture .theme-swatch{border:2px solid rgba(189,150,88,.75)!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 3px 10px rgba(56,34,56,.18)!important}
+body.theme-couture .theme-pick-name{color:#382238!important;font-weight:900!important}
+body.theme-couture .theme-pick-desc{color:#80677a!important}
+body.theme-couture .toolbox-item:hover,
+body.theme-couture .hdr-tab:hover,
+body.theme-couture .trk-sub:hover,
+body.theme-couture .rep-card.on{background:linear-gradient(120deg,rgba(189,150,88,.16),rgba(112,68,95,.12))!important}
+body.theme-couture button:not(.hdr-tab):not(.toolbox-item):not(.theme-pick-btn){accent-color:#bd9658}
+body.theme-couture .trk-an-card .an-n,
+body.theme-couture .trk-series-row .trk-ser-count{color:#70445f!important}
+body.theme-couture .trk-an-note,
+body.theme-couture .rep-meta,
+body.theme-couture .rep-table-wrap,
+body.theme-couture .rep-table td{color:#493449!important}
+body.theme-couture .trk-an-note{background:#f4eaf1!important;border-color:#d9bfd0!important}
+body.theme-couture .trk-an-card{border:1px solid #ddc9d6!important;border-radius:14px!important}
+body.theme-couture .trk-main-list,
+body.theme-couture .trk-table-wrap,
+body.theme-couture .rep-table-wrap{background:#fffdfd!important}
+body.theme-couture .trk-main-list thead th,
+body.theme-couture .trk-table thead th,
+body.theme-couture .rep-table th{background:linear-gradient(120deg,#382238,#70445f)!important;color:#fff8fc!important;border-color:#bd9658!important}
+body.theme-couture .trk-main-list tbody tr:nth-child(even),
+body.theme-couture .trk-table tbody tr:nth-child(even){background:#faf3f7!important}
+body.theme-couture .trk-main-list tbody tr:hover,
+body.theme-couture .trk-table tbody tr:hover{background:#f1e2ec!important}
+body.theme-couture .trk-main-list .cell-box,
+body.theme-couture .trk-table .cell-box{border-color:#ddc9d6!important}
+body.theme-couture .rep-btn-run,
+body.theme-couture .rep-btn-xls,
+body.theme-couture .trk-ser-stat-btn,
+body.theme-couture .trk-hero-btn{border-color:#bd9658!important}
+body.theme-couture .rep-btn-run{background:linear-gradient(120deg,#70445f,#382238)!important;color:#fff!important}
+body.theme-couture .rep-btn-xls{background:linear-gradient(120deg,#d5b77e,#bd9658)!important;color:#382638!important}
+body.theme-couture .toolbox-item .ticon{background:linear-gradient(145deg,#f2e4ed,#e6d4e2)!important;color:#70445f!important}
+body.theme-couture input,body.theme-couture select,body.theme-couture textarea{border-color:#d5bfd0!important;color:#382638!important}
+body.theme-couture input:focus,body.theme-couture select:focus,body.theme-couture textarea:focus{outline:2px solid rgba(189,150,88,.35)!important;border-color:#bd9658!important}
+body.theme-couture .tool-close,body.theme-couture .rep-btn-close-x{background:#f1e5ed!important;color:#56334f!important;border-color:#d5bfd0!important}
+</style>
 
 </body>
 <script id="asa-cross-browser-updater-v6">
@@ -29261,9 +30036,8 @@ html body.tab-bom #trkFilterZone.trk-filter-zone{
     chain.then(function(){
       saveFp(localFp);
       var changed = results.filter(function(r){ return r.n>0; });
-      if(changed.length && fromBtn){ toast('به‌روز شد (دستی)';
-          return lab+(r.n?(' '+r.n):'');
-        }).join(' · '), '✅', 1200);
+      if(changed.length && fromBtn){
+        toast('به‌روز شد (دستی): '+changed.map(function(r){ return r.name+(r.n?(' '+r.n):''); }).join(' · '), '✅', 1200);
       } else if(fromBtn){
         toast('تجهیزات/محصولات/هزینه: تغییری نیست', 'ℹ️', 1200);
       }
@@ -29568,20 +30342,10 @@ body.tab-bom .trk-recent-panel{
 
   function allProducts(){
     try{
-      if(typeof getAllTrackingProducts === 'function'){
-        var a = getAllTrackingProducts();
-        if(a && a.length) return a;
-      }
+      if(typeof getTrackingProductSnapshot === 'function') return getTrackingProductSnapshot();
+      if(typeof getAllTrackingProducts === 'function') return getAllTrackingProducts() || [];
     }catch(e){}
-    var out = [];
-    try{
-      if(typeof TRACKING_CUSTOMERS !== 'undefined' && Array.isArray(TRACKING_CUSTOMERS)){
-        TRACKING_CUSTOMERS.forEach(function(c){
-          (c.products || []).forEach(function(p){ out.push(p); });
-        });
-      }
-    }catch(e){}
-    return out;
+    return [];
   }
 
   function countShown(){
@@ -29609,8 +30373,8 @@ body.tab-bom .trk-recent-panel{
       for(var i = 0; i < all.length; i++){
         var p = all[i];
         if(!p) continue;
-        if(isReadyP(p)){ nReady++; continue; }
-        if(isAmaniP(p)){ nAmani++; continue; }
+        if((typeof isTrackingReadyProduct === 'function' ? isTrackingReadyProduct(p) : isReadyP(p))){ nReady++; continue; }
+        if((typeof isTrackingAmaniProduct === 'function' ? isTrackingAmaniProduct(p) : isAmaniP(p))){ nAmani++; continue; }
         nSend++;
       }
       var nAll = all.length;
@@ -30907,19 +31671,10 @@ body.tab-bom .trk-cust-bar .cb-name{
   function fixSearchLogic(){
     /* جستجو: منطق اصلی index.html را خراب نکن — فقط اطمینان از اتصال input */
     var input = $('searchInput');
-    if (input && !input.__asaFixBound) {
-      input.__asaFixBound = 1;
-      var st = null;
-      input.addEventListener('input', function(){
-        clearTimeout(st);
-        st = setTimeout(function(){
-          if (typeof runSearch === 'function') runSearch();
-        }, 100);
-      });
-      input.addEventListener('keydown', function(e){
-        if (e.key === 'Enter' && typeof runSearch === 'function') runSearch();
-      });
-    }
+    /* فقط ورودی اصلی searchInput مجاز به زمان‌بندی runSearch است.
+       این پچ عمداً هیچ listener برای input/keydown اضافه نمی‌کند تا
+       فیلتر و رندر جستجو برای هر تایپ دوبار اجرا نشود. */
+    if (input) input.__asaFixBound = 1;
     /* اگر runSearch قبلاً با پچ خراب شده بود، پچ را برنمی‌گردانیم مگر اینکه اصل موجود باشد */
   }
 
@@ -34899,6 +35654,188 @@ body:not(.tab-customer) #customerPanel .cost-branch-bar{
   setTimeout(scrub, 1000);
   setTimeout(scrub, 3000);
   document.addEventListener('DOMContentLoaded', scrub);
+})();
+</script>
+
+<style id="asa-mobile-final-layout-v2">
+/* لایه نهایی موبایل؛ دسکتاپ/ویندوز خارج از این قواعد هستند. */
+@media (max-width:768px){
+ .header-left{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:4px!important;min-width:0!important;}
+ #asaMobileGlobalSearchBtn{display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;justify-content:center!important;flex:0 0 34px!important;width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important;padding:0!important;margin:0 2px!important;border:1px solid rgba(255,255,255,.62)!important;border-radius:9px!important;background:rgba(255,255,255,.16)!important;color:#fff!important;font-size:17px!important;line-height:1!important;box-shadow:0 1px 4px rgba(0,0,0,.18)!important;position:relative!important;z-index:70!important;cursor:pointer!important;}
+ .header-center.header-tabs > .hdr-gsearch.asa-mobile-search-open{display:block!important;visibility:visible!important;opacity:1!important;position:fixed!important;top:8px!important;right:8px!important;left:8px!important;width:auto!important;max-width:none!important;min-width:0!important;margin:0!important;z-index:1000000!important;}
+ .header-center.header-tabs > .hdr-gsearch.asa-mobile-search-open .hdr-gsearch-box{display:flex!important;min-height:46px!important;background:#fff!important;padding:6px 10px!important;border-radius:12px!important;box-shadow:0 8px 28px rgba(0,0,0,.3)!important;}
+ .header-center.header-tabs > .hdr-gsearch.asa-mobile-search-open .hdr-gsearch-drop{display:block!important;max-height:65dvh!important;overflow-y:auto!important;min-width:0!important;max-width:none!important;left:0!important;right:0!important;}
+ /* فشرده‌سازی نوار کارفرما */
+ html body.tab-bom #trackingPanel .trk-cust-nav,html body.tab-bom .trk-body-layout .trk-cust-nav{width:100%!important;max-width:100%!important;min-width:0!important;height:78px!important;max-height:78px!important;min-height:78px!important;flex:0 0 78px!important;overflow:hidden!important;position:relative!important;border-radius:8px!important;margin:0!important;}
+ html body.tab-bom .trk-cust-nav-title{display:flex!important;align-items:center!important;justify-content:space-between!important;height:24px!important;min-height:24px!important;max-height:24px!important;flex:0 0 24px!important;padding:1px 5px!important;gap:3px!important;font-size:10px!important;line-height:1!important;white-space:nowrap!important;overflow:hidden!important;}
+ html body.tab-bom .trk-cust-nav-title .cn-title-label{font-size:9.5px!important;line-height:1!important;}
+ html body.tab-bom .trk-cust-nav-title .cn-sort-seg{display:flex!important;gap:2px!important;align-items:center!important;}
+ html body.tab-bom .trk-cust-nav-title .cn-sort-btn{height:19px!important;min-height:19px!important;padding:0 4px!important;font-size:8.5px!important;line-height:1!important;}
+ html body.tab-bom .trk-cust-nav-title #trkBtnResinReset{width:19px!important;height:19px!important;min-width:19px!important;min-height:19px!important;padding:0!important;}
+ html body.tab-bom .trk-cust-nav-list{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:3px!important;height:54px!important;min-height:54px!important;max-height:54px!important;flex:0 0 54px!important;padding:2px 4px!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch!important;}
+ html body.tab-bom .trk-cust-nav-item{flex:0 0 auto!important;min-width:82px!important;max-width:112px!important;height:48px!important;min-height:48px!important;max-height:48px!important;padding:2px 4px!important;gap:3px!important;border-radius:6px!important;}
+ html body.tab-bom .trk-cust-nav-item .cn-name{font-size:9px!important;line-height:1.1!important;white-space:nowrap!important;display:block!important;overflow:hidden!important;text-overflow:ellipsis!important;}
+ html body.tab-bom .trk-cust-nav-item .cn-meta,html body.tab-bom .trk-cust-nav-item small{font-size:8px!important;line-height:1!important;}
+ /* ارتفاع و جریان عمودی تب محصولات */
+ html body.tab-bom #trackingPanel{display:flex!important;flex-direction:column!important;align-items:stretch!important;height:var(--asa-trk-panel-height,calc(100dvh - 118px))!important;max-height:var(--asa-trk-panel-height,calc(100dvh - 118px))!important;min-height:180px!important;overflow:hidden!important;box-sizing:border-box!important;flex:0 0 var(--asa-trk-panel-height,calc(100dvh - 118px))!important;}
+ html body.tab-bom #trackingPanel > .trk-search-wrap{flex:0 0 auto!important;min-height:0!important;}
+ html body.tab-bom #trackingPanel #trkRecentPanel.open{flex:0 0 auto!important;max-height:16dvh!important;overflow:auto!important;}
+ html body.tab-bom #trackingPanel #trkFilterZone,html body.tab-bom #trackingPanel .trk-filter-zone{display:flex!important;flex:0 0 auto!important;flex-direction:column!important;min-height:0!important;max-height:25dvh!important;overflow:hidden!important;padding:3px 5px!important;box-sizing:border-box!important;}
+ html body.tab-bom #trackingPanel #trkFilterRow,html body.tab-bom #trackingPanel .trk-filter-row{flex:0 0 36px!important;height:36px!important;min-height:36px!important;max-height:36px!important;overflow-x:auto!important;overflow-y:hidden!important;flex-wrap:nowrap!important;padding:2px 4px!important;gap:4px!important;}
+ html body.tab-bom #trackingPanel .trk-fbox-head{min-height:29px!important;height:29px!important;padding:2px 7px!important;font-size:10px!important;}
+ html body.tab-bom #trackingPanel #trkSubArea,html body.tab-bom #trackingPanel .trk-sub-area{flex:0 1 auto!important;min-height:0!important;max-height:12dvh!important;overflow-y:auto!important;overflow-x:hidden!important;padding:2px 3px!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;}
+ html body.tab-bom #trackingPanel .trk-fbox-subs.open{display:flex!important;max-height:12dvh!important;overflow-y:auto!important;padding:4px!important;gap:4px!important;}
+ html body.tab-bom #trackingPanel .trk-sub{min-height:27px!important;padding:3px 6px!important;font-size:10px!important;}
+ html body.tab-bom #trkActiveChips,html body.tab-bom .trk-active-chips{flex:0 0 auto!important;max-height:26px!important;min-height:0!important;overflow-x:auto!important;overflow-y:hidden!important;margin:0!important;padding:1px 4px!important;}
+ html body.tab-bom .trk-body-layout{display:flex!important;flex:1 1 0!important;flex-direction:column!important;width:100%!important;height:0!important;min-height:80px!important;max-height:none!important;overflow:hidden!important;gap:3px!important;margin:2px 0 0!important;padding:0 4px 3px!important;align-items:stretch!important;box-sizing:border-box!important;}
+ html body.tab-bom .trk-main-list{order:2!important;display:block!important;flex:1 1 0!important;width:100%!important;height:0!important;min-height:0!important;max-height:none!important;overflow:auto!important;overflow-x:auto!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;}
+ html body.tab-bom .trk-main-list .trk-fixed-head-wrap{position:sticky!important;top:0!important;z-index:70!important;background:var(--hdr-1)!important;}
+ html body.tab-bom .trk-main-list .trk-list-header,html body.tab-bom .trk-main-list .trk-fixed-head-wrap{flex:0 0 auto!important;}
+}
+@media (max-width:420px){
+ #asaMobileGlobalSearchBtn{width:32px!important;min-width:32px!important;flex-basis:32px!important;height:32px!important;min-height:32px!important;}
+ html body.tab-bom #trackingPanel #trkFilterZone,html body.tab-bom #trackingPanel .trk-filter-zone{max-height:23dvh!important;}
+ html body.tab-bom #trackingPanel #trkSubArea,html body.tab-bom #trackingPanel .trk-sub-area,html body.tab-bom #trackingPanel .trk-fbox-subs.open{max-height:10dvh!important;}
+ html body.tab-bom .trk-cust-nav{height:74px!important;min-height:74px!important;max-height:74px!important;flex-basis:74px!important;}
+ html body.tab-bom .trk-cust-nav-title{height:22px!important;min-height:22px!important;max-height:22px!important;flex-basis:22px!important;}
+ html body.tab-bom .trk-cust-nav-list{height:52px!important;min-height:52px!important;max-height:52px!important;flex-basis:52px!important;}
+}
+@media (min-width:769px){#asaMobileGlobalSearchBtn{display:none!important;}}
+</style>
+<script id="asa-mobile-final-layout-v2">
+(function(){
+ 'use strict';var raf=0;
+ function fit(){try{if(!document.body.classList.contains('tab-bom'))return;var p=document.getElementById('trackingPanel');if(!p)return;var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;var r=p.getBoundingClientRect();var vh=Math.max(document.documentElement.clientHeight||0,window.innerHeight||0);var h=Math.max(190,Math.floor(vh-Math.max(0,r.top)-3));p.style.setProperty('--asa-trk-panel-height',h+'px');}catch(e){}}
+ function schedule(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;fit();});}
+ function boot(){schedule();window.addEventListener('resize',schedule,{passive:true});window.addEventListener('orientationchange',function(){setTimeout(schedule,180);},{passive:true});try{if(window.visualViewport)window.visualViewport.addEventListener('resize',schedule,{passive:true});}catch(e){}try{var mo=new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].attributeName==='class'){schedule();break;}}});mo.observe(document.body,{attributes:true,attributeFilter:['class']});}catch(e){}setTimeout(schedule,250);setTimeout(schedule,900);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+})();
+</script>
+
+
+<style id="asa-mobile-requested-three-fixes-v1">
+/* فقط سه اصلاح درخواستی موبایل؛ هیچ تغییر دسکتاپ/ویندوز یا منطق داده‌ای ندارد. */
+@media (max-width:768px){
+  /* جدول/نوار اسامی کارفرماها در موبایل کاملاً حذف؛ فهرست فضای کامل بگیرد. */
+  html body.tab-bom #trkCustNav,
+  html body.tab-bom .trk-cust-nav,
+  html body.tab-bom .trk-cust-nav-title,
+  html body.tab-bom .trk-cust-nav-list{
+    display:none!important;
+    width:0!important;height:0!important;min-height:0!important;max-height:0!important;
+    flex:0 0 0!important;margin:0!important;padding:0!important;border:0!important;
+    overflow:hidden!important;visibility:hidden!important;
+  }
+  html body.tab-bom .trk-body-layout{
+    display:flex!important;flex-direction:column!important;flex:1 1 0!important;
+    width:100%!important;height:0!important;min-height:0!important;max-height:none!important;
+    margin:2px 0 0!important;padding:0 4px 3px!important;gap:0!important;
+    overflow:hidden!important;align-items:stretch!important;box-sizing:border-box!important;
+  }
+  html body.tab-bom .trk-main-list{
+    display:block!important;order:0!important;flex:1 1 0!important;
+    width:100%!important;height:0!important;min-height:0!important;max-height:none!important;
+    margin:0!important;overflow:auto!important;overflow-x:auto!important;overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;
+  }
+  /* دکمه ذره‌بین و هر نمونهٔ باقی‌مانده از آن نمایش داده نشود. */
+  #asaMobileGlobalSearchBtn{display:none!important;visibility:hidden!important;width:0!important;height:0!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;}
+}
+</style>
+
+
+
+<style id="asa-mobile-final-employer-removal-and-cost-host-v2">
+@media (max-width:768px){
+  /* تب محصولات: حذف کامل نوار کارفرما از جریان چیدمان؛ فهرست کل فضای آزاد را می‌گیرد. */
+  html body.tab-bom #trackingPanel #trkCustNav,
+  html body.tab-bom #trackingPanel .trk-body-layout > .trk-cust-nav,
+  html body.tab-bom #trackingPanel .trk-cust-nav,
+  html body.tab-bom #trackingPanel .trk-cust-nav-title,
+  html body.tab-bom #trackingPanel .trk-cust-nav-list{
+    display:none!important;visibility:hidden!important;opacity:0!important;
+    position:absolute!important;left:-100000px!important;top:auto!important;
+    width:0!important;min-width:0!important;max-width:0!important;
+    height:0!important;min-height:0!important;max-height:0!important;
+    flex:0 0 0!important;flex-basis:0!important;
+    margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;
+  }
+  html body.tab-bom #trackingPanel{display:flex!important;flex-direction:column!important;min-height:0!important;overflow:hidden!important;}
+  html body.tab-bom #trackingPanel .trk-body-layout{
+    display:flex!important;flex:1 1 0!important;flex-direction:column!important;
+    width:100%!important;height:0!important;min-height:0!important;max-height:none!important;
+    margin:2px 0 0!important;padding:0 3px 2px!important;gap:0!important;
+    overflow:hidden!important;align-items:stretch!important;box-sizing:border-box!important;
+  }
+  html body.tab-bom #trackingPanel .trk-body-layout > .trk-main-list,
+  html body.tab-bom #trackingPanel .trk-main-list{
+    display:block!important;order:0!important;position:relative!important;
+    flex:1 1 0!important;width:100%!important;height:0!important;
+    min-width:0!important;min-height:0!important;max-height:none!important;
+    margin:0!important;padding:0!important;overflow:auto!important;
+    overflow-x:auto!important;overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;
+  }
+
+  /* تب هزینه: ارتفاع فریم از فضای واقعی زیر هدر محاسبه می‌شود، نه از 100vh ثابت. */
+  html body.tab-customer #customerPanel.cost-branch-host{
+    display:flex!important;flex-direction:column!important;
+    height:var(--asa-cost-host-height,calc(100dvh - 56px))!important;
+    min-height:0!important;max-height:var(--asa-cost-host-height,calc(100dvh - 56px))!important;
+    flex:0 0 var(--asa-cost-host-height,calc(100dvh - 56px))!important;
+    overflow:hidden!important;box-sizing:border-box!important;
+  }
+  html body.tab-customer #customerPanel.cost-branch-host .cost-branch-frame-wrap{
+    display:flex!important;flex:1 1 0!important;flex-direction:column!important;
+    width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;
+    overflow:hidden!important;margin:0!important;padding:0!important;
+  }
+  html body.tab-customer #customerPanel.cost-branch-host iframe#costBranchFrame{
+    display:block!important;flex:1 1 0!important;width:100%!important;
+    height:100%!important;min-height:0!important;max-height:100%!important;border:0!important;
+  }
+}
+</style>
+<script id="asa-mobile-final-employer-removal-and-cost-host-v2">
+(function(){
+  'use strict';
+  function fitCostHost(){
+    try{
+      if(!document.body.classList.contains('tab-customer') || window.innerWidth>768) return;
+      var host=document.getElementById('customerPanel');
+      if(!host) return;
+      var top=Math.max(0,host.getBoundingClientRect().top);
+      var vh=(window.visualViewport&&window.visualViewport.height)||document.documentElement.clientHeight||window.innerHeight;
+      var h=Math.max(120,Math.floor(vh-top));
+      host.style.setProperty('--asa-cost-host-height',h+'px');
+    }catch(e){}
+  }
+  function hideEmployerNav(){
+    try{
+      if(window.innerWidth>768 || !document.body.classList.contains('tab-bom')) return;
+      var nav=document.getElementById('trkCustNav');
+      if(nav){
+        ['display','visibility','opacity','position','left','width','min-width','max-width','height','min-height','max-height','flex','flex-basis','margin','padding','border','overflow'].forEach(function(k){
+          var v={display:'none',visibility:'hidden',opacity:'0',position:'absolute',left:'-100000px',width:'0', 'min-width':'0','max-width':'0',height:'0','min-height':'0','max-height':'0',flex:'0 0 0','flex-basis':'0',margin:'0',padding:'0',border:'0',overflow:'hidden'}[k];
+          nav.style.setProperty(k,v,'important');
+        });
+      }
+      var layout=document.querySelector('#trackingPanel .trk-body-layout');
+      var list=document.querySelector('#trackingPanel .trk-main-list');
+      if(layout){layout.style.setProperty('display','flex','important');layout.style.setProperty('flex','1 1 0','important');layout.style.setProperty('height','0','important');layout.style.setProperty('min-height','0','important');layout.style.setProperty('overflow','hidden','important');}
+      if(list){list.style.setProperty('display','block','important');list.style.setProperty('flex','1 1 0','important');list.style.setProperty('height','0','important');list.style.setProperty('min-height','0','important');list.style.setProperty('overflow','auto','important');list.style.setProperty('overflow-y','auto','important');}
+    }catch(e){}
+  }
+  function run(){hideEmployerNav();fitCostHost();}
+  function boot(){
+    run();
+    window.addEventListener('resize',run,{passive:true});
+    window.addEventListener('orientationchange',function(){setTimeout(run,150);},{passive:true});
+    try{if(window.visualViewport)window.visualViewport.addEventListener('resize',run,{passive:true});}catch(e){}
+    document.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('.hdr-tab'))setTimeout(run,80);},true);
+    try{new MutationObserver(function(){run();}).observe(document.body,{attributes:true,attributeFilter:['class']});}catch(e){}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
 </script>
 
