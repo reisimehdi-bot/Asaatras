@@ -1,7 +1,5 @@
 {
-  "version": "2026-12-17-equipment-duplicate-search-fix-v1",
-  "updatedAt": "2026-12-17",
-  "note": "گسترش ساختار مادر/وابسته به انبار، تولید و BOM؛ ردیف‌های BOM مشخصات مشترک را از inventory.json با کد کالا می‌خوانند.",
-  "notes": "رفع حذف اشتباه تجهیزات هم‌عنوان بر اساس کد یکتا؛ نمایش هر ۷ باکس تجهیزات در جستجو؛ حذف مترادف‌سازی جستجوی تجهیزات و حفظ نرمال‌سازی حروف.",
-  "description": "کاهش تکرار داده‌های انبار و تولید و BOM؛ حفظ شناسه‌ها، موجودی، سریال‌ها، تاریخچه و مقادیر اختصاصی هر ردیف؛ هماهنگی صفحه اصلی، لودرها، فایل‌منیجر و کش PWA."
+  "version": "2026-12-18-product-history-media",
+  "updatedAt": "1405/09/27",
+  "note": "product-history-media.json + manager tab; inventory/equipment media isolated; electronic inventory keeps internet links"
 }

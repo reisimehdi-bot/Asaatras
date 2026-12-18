@@ -85,6 +85,24 @@
       local: ['./products.json'].concat(fa('محصولات.json')),
       remote: remotePaths(['products.json']).concat(remoteFa('محصولات.json'))
     },
+    productHistoryMedia: {
+      name: 'productHistoryMedia',
+      label: 'پیوست تاریخچه محصول',
+      local: ['./product-history-media.json'],
+      remote: remotePaths(['product-history-media.json'])
+    },
+    productTypes: {
+      name: 'productTypes',
+      label: 'انواع محصول',
+      local: ['./product-types.json'],
+      remote: remotePaths(['product-types.json'])
+    },
+    equipmentTemplates: {
+      name: 'equipmentTemplates',
+      label: 'قالب تجهیزات',
+      local: ['./equipment-templates.json', './equipment-templates-seven-boxes.json'],
+      remote: remotePaths(['equipment-templates.json', 'equipment-templates-seven-boxes.json'])
+    },
     equipment: {
       name: 'equipment',
       label: 'تجهیزات',
@@ -368,34 +386,6 @@
     return isNaN(n) ? null : n;
   }
 
-  /* بازکردن ساختار «قلم مادر + اقلام وابسته» پیش از ورود داده به رابط کاربری */
-  function expandTemplateData(data) {
-    if (!data || !Array.isArray(data.items) || !Array.isArray(data.templates) || !data.templates.length) return data;
-    var byId = Object.create(null);
-    data.templates.forEach(function (tpl) {
-      if (!tpl || !tpl.id) return;
-      var fields = tpl.fields && typeof tpl.fields === 'object' ? tpl.fields : null;
-      if (!fields) {
-        fields = {};
-        Object.keys(tpl).forEach(function (k) { if (k !== 'id') fields[k] = tpl[k]; });
-      }
-      byId[String(tpl.id)] = fields;
-    });
-    var out = Object.assign({}, data);
-    out.items = data.items.map(function (raw) {
-      if (!raw || !raw.templateId) return raw;
-      var inherited = byId[String(raw.templateId)];
-      if (!inherited) return raw;
-      var row = Object.assign({}, inherited, raw);
-      delete row.templateId;
-      return row;
-    });
-    delete out.templates;
-    delete out.templateMode;
-    out.totalItems = out.items.length;
-    return out;
-  }
-
   function getItemArrays() {
     var list = [];
     function push(a) {
@@ -421,7 +411,6 @@
 
   /* —— انبار: موجودی و قیمت (افزودن ردیف جدید هم) —— */
   function applyInventory(data) {
-    data = expandTemplateData(data);
     if (!data || !Array.isArray(data.items) || !data.items.length) return { n: 0 };
     var map = {};
     data.items.forEach(function (it) {
@@ -453,14 +442,12 @@
             ch = true;
           }
         }
-        ['title', 'faName', 'group', 'family', 'unit', 'maker', 'commercial', 'spec', 'keywords', 'desc', 'material', 'img', 'sheet'].forEach(function (f) {
+        ['title', 'faName', 'group', 'family', 'unit', 'maker', 'commercial', 'spec'].forEach(function (f) {
           if (src[f] != null && src[f] !== '' && item[f] !== src[f]) {
             item[f] = src[f];
             ch = true;
           }
         });
-        if (src.faName && item.name !== src.faName) { item.name = src.faName; ch = true; }
-        if (src.commercial && !item.partNo) { item.partNo = src.commercial; ch = true; }
         if (ch) n++;
       });
     });
@@ -521,10 +508,20 @@
 
   function applyProducts(data) {
     if (!data || !Array.isArray(data.items) || !data.items.length) return { n: 0 };
-    var packedData = data;
-    data = expandTemplateData(data);
+    /* گسترش typeId از کاتالوگ مشترک */
     try {
-      localStorage.setItem(PROD_KEY, JSON.stringify(packedData));
+      var tmap = window.__ASA_PRODUCT_TYPES_BY_ID || {};
+      data.items.forEach(function (it) {
+        if (!it || !it.typeId) return;
+        var t = tmap[String(it.typeId)];
+        if (!t) return;
+        ['model','type','series','svc','svcLabel'].forEach(function (f) {
+          if ((it[f] == null || it[f] === '') && t[f] != null) it[f] = t[f];
+        });
+      });
+    } catch (e) {}
+    try {
+      localStorage.setItem(PROD_KEY, JSON.stringify(data));
     } catch (e) {}
     window.__ASA_REMOTE_PRODUCTS = data;
 
@@ -540,7 +537,7 @@
     var fields = [
       'serial', 'sendDate', 'returnDate', 'enterDate', 'svcLabel', 'svc', 'dest', 'customer',
       'model', 'partNo', 'status', 'expert', 'phone', 'requestNo', 'address', 'note', 'qty',
-      'initSerial', 'finalSerial', 'packBatch', 'packLabel', 'sold'
+      'initSerial', 'finalSerial'
     ];
     var mode = String(data.mode || 'patch');
 
@@ -795,6 +792,29 @@
   var APPLY = {
     inventory: applyInventory,
     products: applyProducts,
+    productHistoryMedia: function (d) {
+      var by = (d && d.bySerial) || {};
+      try { window.__ASA_PRODUCT_HISTORY_MEDIA__ = by; } catch (e) {}
+      try { localStorage.setItem('asa_product_history_media_v1', JSON.stringify(d)); } catch (e) {}
+      try { window.dispatchEvent(new CustomEvent('asa-product-history-media-updated')); } catch (e) {}
+      return { n: Object.keys(by).length };
+    },
+    productTypes: function (d) {
+      var map = {};
+      var list = (d && d.items) || [];
+      list.forEach(function (t) { if (t && t.id) map[String(t.id)] = t; });
+      try { window.__ASA_PRODUCT_TYPES_BY_ID = map; } catch (e) {}
+      try { localStorage.setItem('asa_product_types_v1', JSON.stringify(d)); } catch (e) {}
+      return { n: list.length };
+    },
+    equipmentTemplates: function (d) {
+      var map = {};
+      var list = (d && d.items) || [];
+      list.forEach(function (t) { if (t && t.id) map[String(t.id)] = t; });
+      try { window.__ASA_EQ_TEMPLATES_BY_ID = map; } catch (e) {}
+      try { localStorage.setItem('asa_eq_templates_v1', JSON.stringify(d)); } catch (e) {}
+      return { n: list.length };
+    },
     equipment: applyEquipment,
     passports: applyPassports,
     costs: applyCosts,
@@ -855,7 +875,7 @@
   function syncAll(fromBtn) {
     var results = [];
     // اول سه فایل بزرگ را موازی بکش (products + equipment + inventory) تا timeout نخورند
-    var largeKeys = ['inventory', 'products', 'equipment'];
+    var largeKeys = ['inventory', 'productTypes', 'products', 'equipmentTemplates', 'equipment'];
     var otherKeys = Object.keys(SOURCES).filter(function (k) { return largeKeys.indexOf(k) < 0; });
     var pLarge = Promise.all(largeKeys.map(function (key) {
       return pullSource(SOURCES[key], fromBtn, results);

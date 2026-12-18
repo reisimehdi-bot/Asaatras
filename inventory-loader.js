@@ -15,8 +15,10 @@
   var REPOS = [
     'https://cdn.jsdelivr.net/gh/reisimehdi-bot/Asaatras@main/',
     'https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/',
+    'https://raw.githack.com/reisimehdi-bot/Asaatras/main/',
     'https://cdn.jsdelivr.net/gh/reisimehdidw-2/Asaatras@main/',
-    'https://raw.githubusercontent.com/reisimehdidw-2/Asaatras/main/'
+    'https://raw.githubusercontent.com/reisimehdidw-2/Asaatras/main/',
+    'https://raw.githack.com/reisimehdidw-2/Asaatras/main/'
   ];
   var REPO = REPOS[1];
   var LOCAL_URLS = ['./anbar.json', './inventory.json', './' + encodeURIComponent('انبار.json')];
@@ -33,7 +35,6 @@
   var MAX_TRIES = 420; // ~۳٫۵ دقیقه انتظار برای Stage-A فشرده روی گوشی ضعیف
   var consecutiveFails = 0;
   var lastSuccessAt = 0;
-  var inventoryLoadInFlight = false;
 
   function toast(msg, icon, ms) {
     if (!window.__ASA_ALLOW_TOAST__) return;
@@ -91,34 +92,6 @@
     return isNaN(n) ? null : n;
   }
 
-  /* بازکردن ساختار «قلم مادر + اقلام وابسته» پیش از ورود داده به رابط کاربری */
-  function expandTemplateData(data) {
-    if (!data || !Array.isArray(data.items) || !Array.isArray(data.templates) || !data.templates.length) return data;
-    var byId = Object.create(null);
-    data.templates.forEach(function (tpl) {
-      if (!tpl || !tpl.id) return;
-      var fields = tpl.fields && typeof tpl.fields === 'object' ? tpl.fields : null;
-      if (!fields) {
-        fields = {};
-        Object.keys(tpl).forEach(function (k) { if (k !== 'id') fields[k] = tpl[k]; });
-      }
-      byId[String(tpl.id)] = fields;
-    });
-    var out = Object.assign({}, data);
-    out.items = data.items.map(function (raw) {
-      if (!raw || !raw.templateId) return raw;
-      var inherited = byId[String(raw.templateId)];
-      if (!inherited) return raw;
-      var row = Object.assign({}, inherited, raw);
-      delete row.templateId;
-      return row;
-    });
-    delete out.templates;
-    delete out.templateMode;
-    out.totalItems = out.items.length;
-    return out;
-  }
-
   function applyOne(item, src) {
     if (!item || !src) return false;
     var ch = false;
@@ -129,7 +102,7 @@
       var newP = pr != null ? pr : src.price;
       if (String(item.price) !== String(newP)) { item.price = newP; ch = true; }
     }
-    var textFields = ['title', 'faName', 'group', 'family', 'unit', 'maker', 'commercial', 'spec', 'keywords', 'desc', 'material', 'img', 'sheet'];
+    var textFields = ['title', 'faName', 'group', 'family', 'unit', 'maker', 'commercial', 'spec', 'keywords', 'desc', 'material'];
     for (var i = 0; i < textFields.length; i++) {
       var k = textFields[i];
       if (src[k] == null || src[k] === '') continue;
@@ -149,17 +122,11 @@
       group: s.group || '', family: s.family || '', unit: s.unit || 'عدد',
       price: s.price != null ? s.price : '', maker: s.maker || '',
       commercial: s.commercial || '', spec: s.spec || '', keywords: s.keywords || '',
-      desc: s.desc || '', material: s.material || '', img: s.img || '', sheet: s.sheet || ''
+      desc: s.desc || '', material: s.material || ''
     };
   }
 
   function refreshUI() {
-    /* ایندکس جستجو باید بعد از تغییر فیلدهای کالا باطل شود؛ وگرنه نتایج قدیمی می‌مانند. */
-    try {
-      window.__ASA_WH_INDEX = null;
-      window.__ASA_WH_HAY_GEN = (window.__ASA_WH_HAY_GEN | 0) + 1;
-      window.dispatchEvent(new Event('asa-inventory-updated'));
-    } catch (e) {}
     try { if (typeof sortItems === 'function') sortItems(); } catch (e) {}
     try {
       if (typeof renderTable === 'function') {
@@ -192,7 +159,7 @@
         stock: numOrNull(it.stock), price: it.price, title: it.title || '', faName: it.faName || '',
         group: it.group || '', family: it.family || '', unit: it.unit || '', maker: it.maker || '',
         commercial: it.commercial || '', spec: it.spec || '', keywords: it.keywords || '',
-        desc: it.desc || '', material: it.material || '', img: it.img || '', sheet: it.sheet || ''
+        desc: it.desc || '', material: it.material || ''
       };
     });
     var arrays = getArrays();
@@ -290,24 +257,18 @@
   function contentHash(data) {
     try {
       var h = 2166136261;
-      function add(s) {
-        s = String(s == null ? '' : s);
+      var len = String(data.items.length);
+      for (var j = 0; j < len.length; j++) { h ^= len.charCodeAt(j); h = Math.imul(h, 16777619); }
+      for (var hi = 0; hi < data.items.length; hi++) {
+        var it = data.items[hi] || {};
+        var s = String(it.code || '') + ':' + String(it.stock != null ? it.stock : '') + ':' + String(it.price != null ? it.price : '') + ';';
         for (var k = 0; k < s.length; k++) { h ^= s.charCodeAt(k); h = Math.imul(h, 16777619); }
-        h ^= 124; h = Math.imul(h, 16777619);
-      }
-      add(data.items.length);
-      /* تغییر نام/مشخصات/کلیدواژه و عکس هم باید نسخهٔ داده را عوض کند، نه فقط قیمت و موجودی. */
-      var fields = ['code','stock','price','title','faName','name','group','family','unit','maker','commercial','spec','keywords','desc','material','img','sheet'];
-      for (var i = 0; i < data.items.length; i++) {
-        var it = data.items[i] || {};
-        for (var j = 0; j < fields.length; j++) add(it[fields[j]]);
       }
       return (h >>> 0).toString(36) + ':' + data.items.length;
     } catch (e) { return String(Date.now()); }
   }
 
   function load(force) {
-    if (inventoryLoadInFlight) return;
     if (!navigator.onLine && !force) return;
     if (!stageReady()) {
       tries++;
@@ -322,14 +283,12 @@
       if (tries < MAX_TRIES) return;
     }
     tries = 0;
-    inventoryLoadInFlight = true;
     var urls = LOCAL_URLS.concat(REMOTE_URLS);
     fetchFirst(urls)
       .then(function (data) {
         if (!data || !data.items) return;
         consecutiveFails = 0;
         lastSuccessAt = Date.now();
-        data = expandTemplateData(data);
         var hash = contentHash(data);
         if (!force && hash === lastHash) return;
         lastHash = hash;
@@ -350,8 +309,7 @@
           var delay = Math.min(15000, 1000 * Math.pow(1.6, consecutiveFails));
           setTimeout(function () { load(true); }, delay);
         }
-      })
-      .then(function () { inventoryLoadInFlight = false; }, function () { inventoryLoadInFlight = false; });
+      });
   }
 
   function checkVersion() {

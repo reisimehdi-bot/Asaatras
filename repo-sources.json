@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-17-equipment-templates-v1",
-  "updatedAt": "2026-12-17",
-  "note_fa": "قلم مادر تجهیزات در equipment-templates.json؛ هر تجهیز با templateId به مشخصات مشترک ارجاع می‌دهد و کد/تاریخچه مستقل دارد.",
+  "version": "2026-12-18-product-history-media",
+  "updatedAt": "1405/09/27",
+  "note_fa": "مشخصات مشترک: product-types + equipment-templates | ریپوی اصلی reisimehdi-bot/Asaatras",
   "how_to_fa": [
     "اگر آدرس گیت‌هاب عوض شد: فقط repos را عوض کنید.",
     "اگر اسم فایل JSON عوض شد: فقط در files همان ردیف را عوض کنید.",
@@ -82,15 +82,6 @@
       ],
       "remote": [
         "equipment.json"
-      ]
-    },
-    {
-      "id": "equipmentTemplates",
-      "local": [
-        "./equipment-templates.json"
-      ],
-      "remote": [
-        "equipment-templates.json"
       ]
     },
     {
@@ -197,6 +188,35 @@
       ],
       "remote": [
         "inventory-media.json"
+      ]
+    },
+    {
+      "id": "productTypes",
+      "local": [
+        "./product-types.json"
+      ],
+      "remote": [
+        "product-types.json"
+      ]
+    },
+    {
+      "id": "equipmentTemplates",
+      "local": [
+        "./equipment-templates.json",
+        "./equipment-templates-seven-boxes.json"
+      ],
+      "remote": [
+        "equipment-templates.json",
+        "equipment-templates-seven-boxes.json"
+      ]
+    },
+    {
+      "id": "productHistoryMedia",
+      "local": [
+        "./product-history-media.json"
+      ],
+      "remote": [
+        "product-history-media.json"
       ]
     }
   ],

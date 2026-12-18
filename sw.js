@@ -1,10 +1,7 @@
-/* ASA PWA Service Worker — aligned 2026-12-17
- * - cache bust for search/mobile/perf fixes
- * - precache core JSON + loaders (skip missing)
- * - network-first for index.html + version.json so updates apply
- * - does NOT rewrite search logic
+/* ASA PWA Service Worker — offline + auto-update
+ * Fixed: precache only existing files, robust install, index.html canonical
  */
-const CACHE_NAME = 'asa-cache-v23-equipment-duplicate-search-fix-20261217';
+const CACHE_NAME = 'asa-cache-v16-loader-sw-sync';
 const CORE = [
   './',
   './index.html',
@@ -14,7 +11,6 @@ const CORE = [
   './inventory.json',
   './products.json',
   './equipment.json',
-  './equipment-templates.json',
   './passports.json',
   './costs.json',
   './branch-transfers.json',
@@ -39,8 +35,10 @@ const CORE = [
   './equipment-warehouse-photos.json',
   './inventory-media.json',
   './inventory-links.json',
-  './bom-flame.json',
-  './bom-torch.json',
+  './product-types.json',
+  './equipment-templates.json',
+  './equipment-templates-seven-boxes.json',
+  './product-history-media.json',
   './pako.min.js'
 ];
 
@@ -48,144 +46,138 @@ function injectFix(html) {
   if (!html) return html;
   if (html.indexOf('asa-bootstrap-loaders') !== -1) return html;
   if (html.indexOf('asa-data-loader.js') !== -1 && html.indexOf('asa-config-loader.js') !== -1) return html;
-  var tag = '<script src="./inventory-loader.js" defer></script>\n' +
-            '<script src="./asa-fix.js" defer></script>\n' +
-            '<script src="./asa-data-loader.js" defer></script>\n' +
-            '<script src="./asa-config-loader.js" defer></script>\n';
+  var tag = '<script src="./inventory-loader.js" defer></script><script src="./asa-fix.js" defer></script><script src="./asa-data-loader.js" defer></script><script src="./asa-config-loader.js" defer></script>\n';
   if (html.indexOf('</body>') !== -1) return html.replace('</body>', tag + '</body>');
   return html + tag;
 }
 
-self.addEventListener('install', function(event) {
+self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(async function(cache) {
-      var results = [];
-      for (var i = 0; i < CORE.length; i++) {
-        var url = CORE[i];
-        try {
-          var res = await fetch(url, { cache: 'no-cache' });
-          if (res && res.ok) {
-            await cache.put(url, res);
-            results.push({ url: url, ok: true });
-          } else {
-            console.warn('[SW] precache skip:', url, res && res.status);
-            results.push({ url: url, ok: false });
-          }
-        } catch (err) {
-          console.warn('[SW] precache fail:', url, err && err.message);
-          results.push({ url: url, ok: false });
-        }
-      }
-      var failed = results.filter(function(r){ return !r.ok; });
-      if (failed.length) console.warn('[SW] precache incomplete:', failed.length, 'of', CORE.length);
-      else console.log('[SW] precache complete', CORE.length);
-    }).then(function(){ return self.skipWaiting(); })
-  );
-});
-
-self.addEventListener('activate', function(event) {
-  event.waitUntil(
-    caches.keys().then(function(keys) {
-      return Promise.all(keys.map(function(k) {
-        if (k !== CACHE_NAME) {
-          console.log('[SW] delete old cache', k);
-          return caches.delete(k);
-        }
-      }));
-    }).then(function(){ return self.clients.claim(); })
-  );
-});
-
-function isHTMLNav(req, url) {
-  if (req.mode === 'navigate') return true;
-  if (url.pathname.endsWith('/') || url.pathname.endsWith('/Asaatras') || url.pathname.endsWith('/Asaatras/')) return true;
-  var last = url.pathname.split('/').pop() || '';
-  if (!last.includes('.') && last !== '') return true;
-  return false;
-}
-
-self.addEventListener('fetch', function(event) {
-  var req = event.request;
-  if (req.method !== 'GET') return;
-  var url;
-  try { url = new URL(req.url); } catch (e) { return; }
-
-  // version.json always network-first (force update check)
-  if (url.pathname.endsWith('/version.json') || url.pathname.endsWith('version.json')) {
-    event.respondWith(
-      fetch(req, { cache: 'no-store' }).then(function(res) {
-        if (res && res.ok) {
-          var clone = res.clone();
-          caches.open(CACHE_NAME).then(function(c){ c.put('./version.json', clone); }).catch(function(){});
-        }
-        return res;
-      }).catch(function() {
-        return caches.match('./version.json');
-      })
-    );
-    return;
-  }
-
-  // HTML / index: network-first so today's fixes apply; offline falls back to cache
-  if (isHTMLNav(req, url) || url.pathname.endsWith('/index.html') || url.pathname.endsWith('index.html')) {
-    event.respondWith(
-      fetch(req, { cache: 'no-cache' }).then(function(res) {
-        if (!res || !res.ok) {
-          return caches.match('./index.html').then(function(c){ return c || res; });
-        }
-        var ct = res.headers.get('content-type') || '';
-        if (ct.indexOf('text/html') === -1) return res;
-        return res.text().then(function(html) {
-          var fixed = injectFix(html);
-          var response = new Response(fixed, {
-            status: res.status,
-            statusText: res.statusText,
-            headers: {
-              'Content-Type': 'text/html; charset=utf-8',
-              'Cache-Control': 'no-cache'
+    caches.open(CACHE_NAME)
+      .then(async (cache) => {
+        const results = [];
+        for (const url of CORE) {
+          try {
+            const res = await fetch(url, { cache: 'no-cache' });
+            if (res && res.ok) {
+              await cache.put(url, res);
+              results.push({ url, ok: true });
+            } else {
+              console.warn('[SW] precache skip (not ok):', url, res && res.status);
+              results.push({ url, ok: false, status: res && res.status });
             }
-          });
-          caches.open(CACHE_NAME).then(function(c) {
-            c.put('./index.html', response.clone());
-          }).catch(function(){});
-          return response;
-        });
-      }).catch(function() {
-        return caches.match('./index.html').then(function(cached) {
-          if (!cached) {
-            return new Response('آفلاین — برنامه در کش موجود نیست', {
-              status: 503,
-              headers: { 'Content-Type': 'text/plain; charset=utf-8' }
-            });
+          } catch (err) {
+            console.warn('[SW] precache fail:', url, err && err.message);
+            results.push({ url, ok: false, error: String(err && err.message) });
           }
-          return cached.text().then(function(html) {
-            return new Response(injectFix(html), {
-              status: 200,
-              headers: { 'Content-Type': 'text/html; charset=utf-8' }
+        }
+        const failed = results.filter(r => !r.ok);
+        if (failed.length) {
+          console.warn('[SW] precache incomplete:', failed.length, 'of', CORE.length, failed);
+        } else {
+          console.log('[SW] precache complete:', CORE.length, 'files');
+        }
+        return self.skipWaiting();
+      })
+      .catch((err) => {
+        console.error('[SW] install failed:', err);
+        return self.skipWaiting();
+      })
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) => {
+      return Promise.all(
+        keys
+          .filter((k) => k !== CACHE_NAME && k.indexOf('asa-cache') === 0)
+          .map((k) => {
+            console.log('[SW] deleting old cache:', k);
+            return caches.delete(k);
+          })
+      );
+    }).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  const url = req.url || '';
+
+  if (url.endsWith('/') || url.endsWith('/index.html') ||
+      (url.includes('/Asaatras') && !url.split('/').pop().includes('.'))) {
+    event.respondWith(
+      fetch(req)
+        .then(function(res) {
+          if (!res || !res.ok) {
+            return caches.match(req).then(function(c) { return c || caches.match('./index.html') || res; });
+          }
+          const ct = res.headers.get('content-type') || '';
+          if (ct.indexOf('text/html') === -1) return res;
+          return res.text().then(function(html) {
+            const fixed = injectFix(html);
+            const response = new Response(fixed, {
+              status: res.status,
+              statusText: res.statusText,
+              headers: {
+                'Content-Type': 'text/html; charset=utf-8',
+                'Cache-Control': 'no-cache'
+              }
+            });
+            caches.open(CACHE_NAME).then(function(c) {
+              return c.put('./index.html', response.clone());
+            }).catch(function() {});
+            return response;
+          });
+        })
+        .catch(function() {
+          return caches.match(req).then(function(cached) {
+            if (!cached) {
+              return caches.match('./index.html').then(function(c2) {
+                if (!c2) return new Response('آفلاین — برنامه در کش موجود نیست', {
+                  status: 503,
+                  headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+                });
+                return c2.text().then(function(html) {
+                  return new Response(injectFix(html), {
+                    status: 200,
+                    headers: { 'Content-Type': 'text/html; charset=utf-8' }
+                  });
+                });
+              });
+            }
+            return cached.text().then(function(html) {
+              return new Response(injectFix(html), {
+                status: 200,
+                headers: { 'Content-Type': 'text/html; charset=utf-8' }
+              });
             });
           });
-        });
-      })
+        })
     );
     return;
   }
 
-  // other assets: cache-first, update in background
   event.respondWith(
-    caches.match(req).then(function(cached) {
-      var network = fetch(req).then(function(res) {
-        if (res && res.ok && res.type === 'basic') {
-          var clone = res.clone();
-          caches.open(CACHE_NAME).then(function(c){ c.put(req, clone); }).catch(function(){});
-        }
-        return res;
-      }).catch(function(){ return cached; });
+    caches.match(req).then((cached) => {
+      const network = fetch(req)
+        .then((res) => {
+          if (res && res.ok && res.type === 'basic') {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, clone)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => cached);
       return cached || network;
     })
   );
 });
 
-self.addEventListener('message', function(event) {
+self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') {
     self.skipWaiting();
   }

@@ -8,7 +8,3 @@ product-passports.json,یادداشت UI شناسنامه
 passports.json / equipment-passports.json,بدون «تکمیل»؛ خالی = ثبت‌نشده
 version.json,v15-ui-products
 repo-sources.json,یادداشت همگام با UI
-equipment.json,ثبت ۷ باکس MDF سفید دوطبقه + موس و کیبورد + فن ۱۲ ولت
-equipment-passports.json / passports.json,ثبت تاریخ خرید و بهای خرید و محل و سوابق تحویل اقلام جدید
-branches.json / sub-branches.json,افزودن نوع باکس تجهیزات به شاخه میز و صندلی
-index.html / asa_data_manager-16.html,همگام‌سازی ردیف‌های تجهیزات و فیلد علت خرید در شناسنامه
