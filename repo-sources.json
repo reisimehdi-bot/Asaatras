@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-18-product-history-media",
+  "version": "2026-12-18-final-live-split",
   "updatedAt": "1405/09/27",
   "note_fa": "مشخصات مشترک: product-types + equipment-templates | ریپوی اصلی reisimehdi-bot/Asaatras",
   "how_to_fa": [
@@ -217,6 +217,15 @@
       ],
       "remote": [
         "product-history-media.json"
+      ]
+    },
+    {
+      "id": "inventoryLive",
+      "local": [
+        "./inventory-live.json"
+      ],
+      "remote": [
+        "inventory-live.json"
       ]
     }
   ],

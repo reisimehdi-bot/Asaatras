@@ -348,4 +348,56 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
+
+  function applyInventoryLive(live){
+    try{
+      var by = (live && live.byCode) || {};
+      window.__ASA_INVENTORY_LIVE__ = by;
+      function patchList(arr){
+        if(!arr || !arr.length) return 0;
+        var n=0;
+        for(var i=0;i<arr.length;i++){
+          var it=arr[i]; if(!it) continue;
+          var c=String(it.code||'');
+          var L=by[c]; if(!L) continue;
+          if(L.title!=null && L.title!=='') it.title=L.title;
+          if(L.stock!=null && L.stock!=='') it.stock=L.stock;
+          if(L.price!=null && L.price!=='') it.price=L.price;
+          if(L.photo||L.img){ it.img=L.photo||L.img; it.photo=L.photo||L.img; }
+          if(L.sheet||L.datasheet){ it.sheet=L.sheet||L.datasheet; }
+          n++;
+        }
+        return n;
+      }
+      var n=0;
+      try{ if(typeof ITEMS!=='undefined' && ITEMS) n+=patchList(ITEMS); }catch(e){}
+      try{ if(window.__ASA_EMBEDDED_DATA) n+=patchList(window.__ASA_EMBEDDED_DATA); }catch(e){}
+      try{ if(typeof SORTED_ITEMS!=='undefined' && SORTED_ITEMS) n+=patchList(SORTED_ITEMS); }catch(e){}
+      try{ window.dispatchEvent(new CustomEvent('asa-inventory-live-updated',{detail:{n:n}})); }catch(e){}
+      return n;
+    }catch(e){ return 0; }
+  }
+  window.ASA_applyInventoryLive = applyInventoryLive;
+  function loadInventoryLive(){
+    var urls=['./inventory-live.json','./inventory-media.json'];
+    var bases=[
+      '',
+      'https://cdn.jsdelivr.net/gh/reisimehdi-bot/Asaatras@main/',
+      'https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/'
+    ];
+    var chain=Promise.reject();
+    bases.forEach(function(b){
+      urls.forEach(function(u){
+        var url = b ? (b.replace(/\/?$/,'/')+u.replace(/^\.\//,'')) : u;
+        chain=chain.catch(function(){
+          return fetch(url,{cache:'no-cache'}).then(function(r){ if(!r||!r.ok) throw new Error('x'); return r.json(); });
+        });
+      });
+    });
+    return chain.then(function(data){ applyInventoryLive(data); return data; }).catch(function(){ return null; });
+  }
+  window.ASA_reloadInventoryLive = loadInventoryLive;
+  setTimeout(function(){ loadInventoryLive(); }, 800);
+  setInterval(function(){ loadInventoryLive(); }, 60000);
+
 })();

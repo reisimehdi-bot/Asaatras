@@ -73,6 +73,12 @@
 
   /* هر بخش یک JSON فارسی دارد */
   var SOURCES = {
+    inventoryLive: {
+      name: 'inventoryLive',
+      label: 'موجودی زنده',
+      local: ['./inventory-live.json','./inventory-media.json'],
+      remote: remotePaths(['inventory-live.json','inventory-media.json'])
+    },
     inventory: {
       name: 'inventory',
       label: 'انبار',
@@ -791,6 +797,11 @@
 
   var APPLY = {
     inventory: applyInventory,
+    inventoryLive: function (d) {
+      try { if (window.ASA_applyInventoryLive) window.ASA_applyInventoryLive(d); } catch (e) {}
+      try { window.__ASA_INVENTORY_LIVE__ = (d && d.byCode) || {}; } catch (e) {}
+      return { n: Object.keys((d && d.byCode) || {}).length };
+    },
     products: applyProducts,
     productHistoryMedia: function (d) {
       var by = (d && d.bySerial) || {};

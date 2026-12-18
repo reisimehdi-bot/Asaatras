@@ -39,6 +39,7 @@ const CORE = [
   './equipment-templates.json',
   './equipment-templates-seven-boxes.json',
   './product-history-media.json',
+  './inventory-live.json',
   './pako.min.js'
 ];
 

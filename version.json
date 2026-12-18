@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-18-product-history-media",
+  "version": "2026-12-18-final",
   "updatedAt": "1405/09/27",
-  "note": "product-history-media.json + manager tab; inventory/equipment media isolated; electronic inventory keeps internet links"
+  "note": "FINAL: inventory.json=catalog only; inventory-live.json=code/title/stock/price+photo/sheet; manager tab2; no cross-write"
 }
