@@ -2632,6 +2632,7 @@ body.tab-bom #trkAnalysisPanel.trk-fbox-subs.open{
   display:flex !important;
   flex-direction:column !important;
   flex-wrap:nowrap !important;
+  align-items:stretch !important;
   overflow-x:hidden !important;
   overflow-y:auto !important;
   max-height:min(70vh, 520px) !important;
@@ -2643,6 +2644,28 @@ body.tab-bom #trkAnalysisPanel.trk-fbox-subs.open{
   width:100% !important;
   max-width:100% !important;
   direction:rtl !important;
+}
+/* موبایل: سری را افقی نکن — هر سه سری باید دیده شوند */
+body.tab-bom #trkSeriesSubs.trk-fbox-subs.open{
+  flex-direction:column !important;
+  flex-wrap:nowrap !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  max-height:min(70vh, 520px) !important;
+  -webkit-overflow-scrolling:touch !important;
+  scroll-snap-type:none !important;
+}
+body.tab-bom #trkSeriesSubs .trk-series-list{
+  display:flex !important;
+  flex-direction:column !important;
+  width:100% !important;
+  gap:6px !important;
+}
+body.tab-bom #trkSeriesSubs .trk-series-row{
+  display:flex !important;
+  width:100% !important;
+  flex:0 0 auto !important;
+  min-height:40px !important;
 }
 body.tab-bom #trkSeriesSubs .trk-series-list,
 body.tab-bom #trkAnalysisPanel .trk-series-list{
@@ -4802,7 +4825,7 @@ td.col-cust-name > span.ci-n{
     margin:0 8px 6px !important;
     padding:0 !important;
   }
-  body.tab-bom .trk-fbox-subs:not(.trk-analysis-panel){
+  body.tab-bom .trk-fbox-subs:not(.trk-analysis-panel):not(#trkSeriesSubs){
     max-height:none !important;
     display:none;
     flex-direction:row !important;
@@ -4816,14 +4839,22 @@ td.col-cust-name > span.ci-n{
     scrollbar-width:thin;
     scroll-snap-type:x proximity;
   }
-  body.tab-bom .trk-fbox-subs:not(.trk-analysis-panel).open{
+  body.tab-bom .trk-fbox-subs:not(.trk-analysis-panel):not(#trkSeriesSubs).open{
     display:flex !important;
   }
-  body.tab-bom .trk-fbox-subs:not(.trk-analysis-panel)::-webkit-scrollbar{height:4px;}
-  body.tab-bom .trk-fbox-subs:not(.trk-analysis-panel)::-webkit-scrollbar-thumb{
+  body.tab-bom #trkSeriesSubs.trk-fbox-subs.open{
+    display:flex !important;
+    flex-direction:column !important;
+    flex-wrap:nowrap !important;
+    overflow-x:hidden !important;
+    overflow-y:auto !important;
+    max-height:min(70vh, 520px) !important;
+  }
+  body.tab-bom .trk-fbox-subs:not(.trk-analysis-panel):not(#trkSeriesSubs)::-webkit-scrollbar{height:4px;}
+  body.tab-bom .trk-fbox-subs:not(.trk-analysis-panel):not(#trkSeriesSubs)::-webkit-scrollbar-thumb{
     background:#c4a882;border-radius:4px;
   }
-  body.tab-bom .trk-fbox-subs:not(.trk-analysis-panel) .trk-sub{
+  body.tab-bom .trk-fbox-subs:not(.trk-analysis-panel):not(#trkSeriesSubs) .trk-sub{
     flex:0 0 auto !important;
     width:auto !important;
     min-width:max-content !important;
@@ -4836,7 +4867,7 @@ td.col-cust-name > span.ci-n{
     border-radius:10px !important;
     scroll-snap-align:start;
   }
-  body.tab-bom .trk-fbox-subs:not(.trk-analysis-panel) .trk-sub input{
+  body.tab-bom .trk-fbox-subs:not(.trk-analysis-panel):not(#trkSeriesSubs) .trk-sub input{
     width:18px !important;height:18px !important;
   }
   /* پنل تحلیل همچنان ستونی و اسکرول عمودی */
@@ -12222,11 +12253,17 @@ document.getElementById('btnAll').addEventListener('click',()=>{
     gt.querySelectorAll('.tree-node.active, .tree-child.active, .tree-bom-layer.active, .tree-child-bom.bom-open, .tree-child-bom.expanded').forEach(n=>n.classList.remove('active','bom-open','expanded'));
     gt.querySelectorAll('.tree-bom-layers').forEach(el=>{ el.style.display='none'; });
   }
+  var list = null;
   if(document.body.classList.contains('catalog-mode') && typeof getCatalogFilteredItems==='function'){
-    renderTable(getCatalogFilteredItems(), false);
-  } else {
-    renderTable(SORTED_ITEMS, false);
+    try { list = getCatalogFilteredItems(); } catch(e) { list = null; }
   }
+  if(!list || !list.length){
+    if(typeof SORTED_ITEMS !== 'undefined' && SORTED_ITEMS && SORTED_ITEMS.length) list = SORTED_ITEMS;
+    else if(typeof ITEMS !== 'undefined' && ITEMS && ITEMS.length) list = ITEMS;
+    else if(window.__ASA_EMBEDDED_DATA && window.__ASA_EMBEDDED_DATA.length) list = window.__ASA_EMBEDDED_DATA;
+    else list = [];
+  }
+  renderTable(list, false);
 });
 const btnCatalog=document.getElementById('btnCatalog');
 if(btnCatalog) btnCatalog.addEventListener('click',()=>{openCatalogView();});
@@ -14474,7 +14511,20 @@ function openCatalogView(){
   searchInput.value='';
   document.body.classList.add('catalog-mode');
   populateGroupFilterList();
-  renderTable(getCatalogFilteredItems(),false);
+  /* آفلاین هم از دادهٔ محلی/امبدد — شبکه لازم نیست */
+  var list = [];
+  try {
+    if (typeof getCatalogFilteredItems === 'function') list = getCatalogFilteredItems() || [];
+  } catch (e) { list = []; }
+  if (!list.length) {
+    try {
+      if (typeof SORTED_ITEMS !== 'undefined' && SORTED_ITEMS && SORTED_ITEMS.length) list = SORTED_ITEMS.slice();
+      else if (typeof ITEMS !== 'undefined' && ITEMS && ITEMS.length) list = ITEMS.slice();
+      else if (typeof EMBEDDED_DATA !== 'undefined' && EMBEDDED_DATA && EMBEDDED_DATA.length) list = EMBEDDED_DATA.slice();
+      else if (window.__ASA_EMBEDDED_DATA && window.__ASA_EMBEDDED_DATA.length) list = window.__ASA_EMBEDDED_DATA.slice();
+    } catch (e2) {}
+  }
+  if (typeof renderTable === 'function') renderTable(list, false);
   updateFilterBtnStates();
   const sc=document.querySelector('.table-scroll') || document.querySelector('.table-wrap');
   if(sc){
@@ -17306,12 +17356,14 @@ function fillDynamicFilterSubs(){
     uniqueSorted(TRACKING_CUSTOMERS.filter(c => customerAllowedByProdFilter(c.name)).map(c => c.name))
   );
   const dates = sortDatesDesc(uniqueSorted(all.map(p => p.sendDate).filter(Boolean)));
-  /* پارت‌نامبر: همه مقادیر واقعی (از جمله XF400) — بدون حذف بی‌دلیل */
+  /* پارت‌نامبر: فقط مقادیر معتبر — XF400 و «ندارد» و خط‌تیره حذف */
   const partMap = new Map(); /* key -> display */
   all.forEach(function(p){
     var raw = p && p.partNo != null ? String(p.partNo) : '';
     var disp = normPartNo(raw);
-    if(!disp || disp === 'ندارد' || disp === '—' || disp === '_' || disp === '-') return;
+    if(!disp || disp === 'ندارد' || disp === '—' || disp === '_' || disp === '-' || disp === '–' || disp === '—') return;
+    if(/XF400/i.test(disp)) return;
+    if(/^[-_–—\s]+$/.test(disp)) return;
     var key = partNoKey(disp);
     if(!partMap.has(key)) partMap.set(key, disp);
   });
@@ -17456,7 +17508,9 @@ function getColUniqueValues(colKey){
     var v = trkColValue(p, cust, colKey);
     if(colKey === 'partNo'){
       v = normPartNo(v);
-      if(!v || v==='—' || v==='ندارد') return;
+      if(!v || v==='—' || v==='ندارد' || v==='_' || v==='-' || v==='–') return;
+      if(/XF400/i.test(v)) return;
+      if(/^[-_–—\s]+$/.test(v)) return;
     }
     set.add(v);
   });
@@ -21500,7 +21554,15 @@ document.getElementById('filterCodeSearch')?.addEventListener('input', function(
 function loadData(){
 
   try{
-    ITEMS = EMBEDDED_DATA;
+    /* آفلاین: داده از embed / Stage-A — شبکه لازم نیست */
+    var src = null;
+    try {
+      if (typeof EMBEDDED_DATA !== 'undefined' && EMBEDDED_DATA && EMBEDDED_DATA.length) src = EMBEDDED_DATA;
+      else if (window.__ASA_EMBEDDED_DATA && window.__ASA_EMBEDDED_DATA.length) src = window.__ASA_EMBEDDED_DATA;
+      else if (window.ASA_DATA && window.ASA_DATA.items && window.ASA_DATA.items.length) src = window.ASA_DATA.items;
+    } catch (eSrc) {}
+    if (!src || !src.length) throw new Error('دادهٔ محلی انبار یافت نشد');
+    ITEMS = src;
     sortItems();
     applyStockOverridesToItems();
     buildTree();
@@ -27426,6 +27488,48 @@ body.theme-couture .tool-close,body.theme-couture .rep-btn-close-x{background:#f
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(load, 1200); });
   else setTimeout(load, 1200);
   window.addEventListener('asa-products-updated', function(){ try{ if(window.__ASA_PRODUCT_HISTORY_MEDIA__) mergeIntoHistory(window.__ASA_PRODUCT_HISTORY_MEDIA__); }catch(e){} });
+})();
+</script>
+
+
+<script id="asa-inventory-live-bridge-v1">
+(function(){
+  function bridge(data){
+    try{
+      if(window.ASA_applyInventoryLive) window.ASA_applyInventoryLive(data);
+      else if(data && data.byCode){
+        window.__ASA_INVENTORY_LIVE__ = data.byCode;
+        var lists=[];
+        try{ if(typeof ITEMS!=='undefined') lists.push(ITEMS); }catch(e){}
+        lists.forEach(function(arr){
+          if(!arr) return;
+          arr.forEach(function(it){
+            if(!it||!it.code) return;
+            var L=data.byCode[String(it.code)]; if(!L) return;
+            if(L.title) it.title=L.title;
+            if(L.stock!=null) it.stock=L.stock;
+            if(L.price!=null&&L.price!=='') it.price=L.price;
+            if(L.photo||L.img) it.img=L.photo||L.img;
+            if(L.sheet) it.sheet=L.sheet;
+          });
+        });
+      }
+    }catch(e){}
+  }
+  window.ASA_bridgeInventoryLive = bridge;
+  var tries=0;
+  function pull(){
+    var urls=['./inventory-live.json','https://cdn.jsdelivr.net/gh/reisimehdi-bot/Asaatras@main/inventory-live.json','https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/inventory-live.json'];
+    var i=0;
+    function next(){
+      if(i>=urls.length) return;
+      var u=urls[i++];
+      fetch(u,{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(bridge).catch(next);
+    }
+    next();
+  }
+  setTimeout(pull, 1000);
+  setInterval(pull, 55000);
 })();
 </script>
 
@@ -34729,7 +34833,7 @@ body.tab-equip #equipPanel #eqTable .eq-photo-empty{ color:#a09080; font-size:11
   if (window.__ASA_INV_MEDIA_JSON_LOADER__) return;
   window.__ASA_INV_MEDIA_JSON_LOADER__ = 1;
 
-  var FILES = ['inventory-media.json', 'inventory-links.json'];
+  var FILES = ['inventory-live.json', 'inventory-media.json', 'inventory-links.json'];
   var MIRRORS = (window.__ASA_SHARED_MIRRORS && window.__ASA_SHARED_MIRRORS.length)
     ? window.__ASA_SHARED_MIRRORS.slice()
     : [
