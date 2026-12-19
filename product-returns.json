@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-12-ui-sync-products",
-  "updatedAt": "1405/09/21",
+  "version": "2026-12-19-repair-dispatch-consignment-v1",
+  "updatedAt": "1405/09/25",
   "mode": "returns-entry",
   "note_fa": "ورود برای تعمیر/پشتیبانی — از آمار فروش/ارسال کسر نمی‌شود. در UI دکمه «خدمات» این ردیف‌ها را با تفکیک کارفرما نشان می‌دهد. فروش با originalSendDate و countsAsSale حفظ می‌شود.",
   "totalItems": 11,
@@ -17,14 +17,18 @@
       "customer": "پالایشگاه 3",
       "arrivedAt": "1405/08/25",
       "purpose": "ورود امانی — به‌روزرسانی",
-      "status": "نزد شرکت — پشتیبانی/تعمیر",
+      "status": "تعمیر و به‌روزرسانی شد — ارسال مجدد",
       "location": "انبار شرکت (موقت)",
       "originalSendDate": "1403/07/26",
       "countsAsOutboundSend": false,
       "countsAsSale": true,
-      "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است",
+      "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است | تعمیر/به‌روزرسانی تکمیل و در تاریخ 1405/09/25 به مقصد اصلی ارسال شد؛ در آمار ارسال جدید محاسبه نشود.",
       "originalCustomer": "پالایشگاه 3",
-      "supportReceived": true
+      "supportReceived": true,
+      "partNo": "B-BL-1112AB",
+      "repairCompletedAt": "1405/09/25",
+      "returnSendDate": "1405/09/25",
+      "returnDest": "پالایشگاه 3"
     },
     {
       "id": "RET-FL3100H-001-IU-0025",
@@ -38,14 +42,18 @@
       "customer": "پالایشگاه 3",
       "arrivedAt": "1405/08/25",
       "purpose": "ورود امانی — به‌روزرسانی",
-      "status": "نزد شرکت — پشتیبانی/تعمیر",
+      "status": "تعمیر و به‌روزرسانی شد — ارسال مجدد",
       "location": "انبار شرکت (موقت)",
       "originalSendDate": "1403/07/26",
       "countsAsOutboundSend": false,
       "countsAsSale": true,
-      "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است",
+      "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است | تعمیر/به‌روزرسانی تکمیل و در تاریخ 1405/09/25 به مقصد اصلی ارسال شد؛ در آمار ارسال جدید محاسبه نشود.",
       "originalCustomer": "پالایشگاه 3",
-      "supportReceived": true
+      "supportReceived": true,
+      "partNo": "B-BL-1112AB",
+      "repairCompletedAt": "1405/09/25",
+      "returnSendDate": "1405/09/25",
+      "returnDest": "پالایشگاه 3"
     },
     {
       "id": "RET-FL3100H-001-IU-0107",
@@ -59,14 +67,18 @@
       "customer": "پالایشگاه 3",
       "arrivedAt": "1405/08/25",
       "purpose": "ورود امانی — به‌روزرسانی",
-      "status": "نزد شرکت — پشتیبانی/تعمیر",
+      "status": "تعمیر و به‌روزرسانی شد — ارسال مجدد",
       "location": "انبار شرکت (موقت)",
       "originalSendDate": "1404/03/04",
       "countsAsOutboundSend": false,
       "countsAsSale": true,
-      "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است",
+      "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است | تعمیر/به‌روزرسانی تکمیل و در تاریخ 1405/09/25 به مقصد اصلی ارسال شد؛ در آمار ارسال جدید محاسبه نشود.",
       "originalCustomer": "پالایشگاه 3",
-      "supportReceived": true
+      "supportReceived": true,
+      "partNo": "B-BL-1112AB",
+      "repairCompletedAt": "1405/09/25",
+      "returnSendDate": "1405/09/25",
+      "returnDest": "پالایشگاه 3"
     },
     {
       "id": "RET-FL3100H-001-IU-0114",
@@ -80,14 +92,18 @@
       "customer": "پالایشگاه 3",
       "arrivedAt": "1405/08/25",
       "purpose": "ورود امانی — تعمیر",
-      "status": "نزد شرکت — پشتیبانی/تعمیر",
+      "status": "تعمیر و به‌روزرسانی شد — ارسال مجدد",
       "location": "انبار شرکت (موقت)",
       "originalSendDate": "1404/03/04",
       "countsAsOutboundSend": false,
       "countsAsSale": true,
-      "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است",
+      "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است | تعمیر/به‌روزرسانی تکمیل و در تاریخ 1405/09/25 به مقصد اصلی ارسال شد؛ در آمار ارسال جدید محاسبه نشود.",
       "originalCustomer": "پالایشگاه 3",
-      "supportReceived": true
+      "supportReceived": true,
+      "partNo": "B-BL-1112AB",
+      "repairCompletedAt": "1405/09/25",
+      "returnSendDate": "1405/09/25",
+      "returnDest": "پالایشگاه 3"
     },
     {
       "id": "RET-FL3100H-001-IU-0180",
@@ -101,14 +117,18 @@
       "customer": "پالایشگاه 3",
       "arrivedAt": "1405/08/25",
       "purpose": "ورود امانی — به‌روزرسانی",
-      "status": "نزد شرکت — پشتیبانی/تعمیر",
+      "status": "تعمیر و به‌روزرسانی شد — ارسال مجدد",
       "location": "انبار شرکت (موقت)",
       "originalSendDate": "1404/03/04",
       "countsAsOutboundSend": false,
       "countsAsSale": true,
-      "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است",
+      "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است | تعمیر/به‌روزرسانی تکمیل و در تاریخ 1405/09/25 به مقصد اصلی ارسال شد؛ در آمار ارسال جدید محاسبه نشود.",
       "originalCustomer": "پالایشگاه 3",
-      "supportReceived": true
+      "supportReceived": true,
+      "partNo": "B-BL-1112AB",
+      "repairCompletedAt": "1405/09/25",
+      "returnSendDate": "1405/09/25",
+      "returnDest": "پالایشگاه 3"
     },
     {
       "id": "RET-FL3100H-001-IU-0183",
@@ -122,14 +142,18 @@
       "customer": "پالایشگاه 3",
       "arrivedAt": "1405/08/25",
       "purpose": "ورود امانی — تعمیر",
-      "status": "نزد شرکت — پشتیبانی/تعمیر",
+      "status": "تعمیر و به‌روزرسانی شد — ارسال مجدد",
       "location": "انبار شرکت (موقت)",
       "originalSendDate": "1404/03/04",
       "countsAsOutboundSend": false,
       "countsAsSale": true,
-      "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است",
+      "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است | تعمیر/به‌روزرسانی تکمیل و در تاریخ 1405/09/25 به مقصد اصلی ارسال شد؛ در آمار ارسال جدید محاسبه نشود.",
       "originalCustomer": "پالایشگاه 3",
-      "supportReceived": true
+      "supportReceived": true,
+      "partNo": "B-BL-1112AB",
+      "repairCompletedAt": "1405/09/25",
+      "returnSendDate": "1405/09/25",
+      "returnDest": "پالایشگاه 3"
     },
     {
       "id": "RET-FL3100H-001-IU-0185",
@@ -143,14 +167,18 @@
       "customer": "پالایشگاه 3",
       "arrivedAt": "1405/08/25",
       "purpose": "ورود امانی — به‌روزرسانی",
-      "status": "نزد شرکت — پشتیبانی/تعمیر",
+      "status": "تعمیر و به‌روزرسانی شد — ارسال مجدد",
       "location": "انبار شرکت (موقت)",
       "originalSendDate": "1404/03/04",
       "countsAsOutboundSend": false,
       "countsAsSale": true,
-      "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است",
+      "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است | تعمیر/به‌روزرسانی تکمیل و در تاریخ 1405/09/25 به مقصد اصلی ارسال شد؛ در آمار ارسال جدید محاسبه نشود.",
       "originalCustomer": "پالایشگاه 3",
-      "supportReceived": true
+      "supportReceived": true,
+      "partNo": "B-BL-1112AB",
+      "repairCompletedAt": "1405/09/25",
+      "returnSendDate": "1405/09/25",
+      "returnDest": "پالایشگاه 3"
     },
     {
       "id": "RET-FL3100H-001-IU-0016",
@@ -164,14 +192,18 @@
       "customer": "پالایشگاه 3",
       "arrivedAt": "1405/08/25",
       "purpose": "ورود امانی — به‌روزرسانی",
-      "status": "نزد شرکت — پشتیبانی/تعمیر",
+      "status": "تعمیر و به‌روزرسانی شد — ارسال مجدد",
       "location": "انبار شرکت (موقت)",
       "originalSendDate": "1404/11/16",
       "countsAsOutboundSend": false,
       "countsAsSale": true,
-      "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است",
+      "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است | تعمیر/به‌روزرسانی تکمیل و در تاریخ 1405/09/25 به مقصد اصلی ارسال شد؛ در آمار ارسال جدید محاسبه نشود.",
       "originalCustomer": "پالایشگاه 3",
-      "supportReceived": true
+      "supportReceived": true,
+      "partNo": "B-BL-1112AB",
+      "repairCompletedAt": "1405/09/25",
+      "returnSendDate": "1405/09/25",
+      "returnDest": "پالایشگاه 3"
     },
     {
       "id": "RET-FL3100H-001-IU-0189",
@@ -185,14 +217,18 @@
       "customer": "پالایشگاه 3",
       "arrivedAt": "1405/08/25",
       "purpose": "ورود امانی — به‌روزرسانی",
-      "status": "نزد شرکت — پشتیبانی/تعمیر",
+      "status": "تعمیر و به‌روزرسانی شد — ارسال مجدد",
       "location": "انبار شرکت (موقت)",
       "originalSendDate": "1404/11/16",
       "countsAsOutboundSend": false,
       "countsAsSale": true,
-      "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است",
+      "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است | تعمیر/به‌روزرسانی تکمیل و در تاریخ 1405/09/25 به مقصد اصلی ارسال شد؛ در آمار ارسال جدید محاسبه نشود.",
       "originalCustomer": "پالایشگاه 3",
-      "supportReceived": true
+      "supportReceived": true,
+      "partNo": "B-BL-1112AB",
+      "repairCompletedAt": "1405/09/25",
+      "returnSendDate": "1405/09/25",
+      "returnDest": "پالایشگاه 3"
     },
     {
       "id": "RET-FL3100H-001-IU-0060",
@@ -202,18 +238,22 @@
       "type": "I/U",
       "series": "001",
       "qty": 1,
-      "from": "پالایشگاه 11",
-      "customer": "پالایشگاه 11",
+      "from": "پالایشگاه 3",
+      "customer": "پالایشگاه 3",
       "arrivedAt": "1405/09/02",
       "purpose": "ورود امانی — تعمیر",
-      "status": "نزد شرکت — پشتیبانی/تعمیر",
+      "status": "تعمیر و به‌روزرسانی شد — ارسال مجدد",
       "location": "انبار شرکت (موقت)",
       "originalSendDate": "1403/07/26",
       "countsAsOutboundSend": false,
       "countsAsSale": true,
-      "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است",
-      "originalCustomer": "پالایشگاه 11",
-      "supportReceived": true
+      "note": "فروش قبلی حفظ می‌شود؛ ورود فقط برای پشتیبانی/تعمیر است | تعمیر/به‌روزرسانی تکمیل و در تاریخ 1405/09/25 به مقصد اصلی ارسال شد؛ در آمار ارسال جدید محاسبه نشود.",
+      "originalCustomer": "پالایشگاه 3",
+      "supportReceived": true,
+      "partNo": "B-BL-1112AB",
+      "repairCompletedAt": "1405/09/25",
+      "returnSendDate": "1405/09/25",
+      "returnDest": "پالایشگاه 3"
     },
     {
       "id": "RET-FL3100H-001-IU-0220",
@@ -227,12 +267,12 @@
       "customer": "پالایشگاه مارون",
       "arrivedAt": "1405/09/17",
       "purpose": "به‌روزرسانی و تعمیر (ورود مجدد)",
-      "status": "نزد شرکت — پشتیبانی/تعمیر",
+      "status": "تعمیر و به‌روزرسانی شد — ارسال مجدد",
       "location": "انبار شرکت (موقت)",
       "originalSendDate": "1403/12/17",
       "countsAsOutboundSend": false,
       "countsAsSale": true,
-      "note": "ارسال اول 1403/12/17؛ ورود تعمیر 1404/09/09؛ ارسال مجدد 1404/10/20؛ ورود مجدد 1405/09/17",
+      "note": "ارسال اول 1403/12/17؛ ورود تعمیر 1404/09/09؛ ارسال مجدد 1404/10/20؛ ورود مجدد 1405/09/17 | تعمیر/به‌روزرسانی تکمیل و در تاریخ 1405/09/25 به مقصد اصلی ارسال شد؛ در آمار ارسال جدید محاسبه نشود.",
       "history": [
         {
           "date": "1403/12/17",
@@ -256,7 +296,10 @@
         }
       ],
       "originalCustomer": "پالایشگاه مارون",
-      "supportReceived": true
+      "supportReceived": true,
+      "repairCompletedAt": "1405/09/25",
+      "returnSendDate": "1405/09/25",
+      "returnDest": "پالایشگاه مارون"
     }
   ]
 }
