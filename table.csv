@@ -1,0 +1,10 @@
+﻿فایل,تغییر اصلی
+products.json,پرچم supportReceived برای فیلتر «خدمات» + نسخه/یادداشت
+headers.json,برچسب تاریخ ارسالها و خدمات
+product-returns.json,هم‌راستا با پشتیبانی + supportReceived
+product-dispatch.json,یادداشت هم‌راستا با حذف دکمه‌های آماده/امانی از ردیف فیلتر
+consignment-sends.json,فیلتر امانی فقط از کارفرما
+product-passports.json,یادداشت UI شناسنامه
+passports.json / equipment-passports.json,بدون «تکمیل»؛ خالی = ثبت‌نشده
+version.json,v15-ui-products
+repo-sources.json,یادداشت همگام با UI
