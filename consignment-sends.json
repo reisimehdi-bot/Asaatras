@@ -1,10 +1,10 @@
 {
-  "version": "2026-12-12-ui-sync-products",
-  "updatedAt": "1405/09/21",
+  "version": "2026-12-19-repair-dispatch-consignment-v1",
+  "updatedAt": "1405/09/25",
   "mode": "patch",
   "repo": "https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/consignment-sends.json",
   "note_fa": "ارسال امانی — فقط از شاخه کارفرما در UI فیلتر می‌شود (دکمه جدا در ردیف فیلتر حذف شد). افزودن ردیف جدید مجاز (mode=patch).",
-  "totalItems": 8,
+  "totalItems": 9,
   "items": [
     {
       "id": "AM-1405-001",
@@ -133,6 +133,25 @@
       "receiver": "انبار پارس جنوبی",
       "status": "امانی — نزد مشتری",
       "note": "نمونه ردیف جدید — با همین ساختار ردیف اضافه کنید"
+    },
+    {
+      "id": "AM-1405-009",
+      "kind": "consignment",
+      "sendDate": "1405/09/25",
+      "returnDate": "",
+      "customer": "فاز ۱۴ پارس جنوبی",
+      "dest": "فاز ۱۴ پارس جنوبی — سایت ۲ کنگان",
+      "serial": "RS-FL3100H-U-003-0010",
+      "model": "RSFL3100H",
+      "type": "uv series",
+      "series": "003",
+      "partNo": "B-BL-1112A00",
+      "qty": 1,
+      "requestNo": "",
+      "sender": "مهدی رییسی",
+      "receiver": "فاز ۱۴ پارس جنوبی — سایت ۲ کنگان",
+      "status": "امانی — نزد مشتری",
+      "note": "ارسال امانی یک دستگاه؛ در آمار ارسال قطعی و فروش محاسبه نشود."
     }
   ],
   "repoBackup": "https://raw.githubusercontent.com/reisimehdidw-2/Asaatras/main/consignment-sends.json"
