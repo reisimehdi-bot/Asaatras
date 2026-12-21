@@ -31301,11 +31301,8 @@ body.tab-bom .trk-cust-bar .cb-name{
     BACKUP
   ];
   var REPOS = [PRIMARY, BACKUP]; // سازگاری با کدهای قدیمی
-  var FILES = [
-    'inventory-loader.js',
-    'asa-fix.js',
-    // Legacy multi-file loaders disabled: the unified 7-JSON loader below is authoritative.
-  ];
+  // Legacy multi-file bootstrap disabled; asa-json-loader.js loads the seven authoritative JSON files.
+  var FILES = [];
   var SCRIPT_TIMEOUT = 20000;
   var MAX_ROUNDS = 3;
 
