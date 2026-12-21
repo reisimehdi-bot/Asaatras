@@ -1,22 +1,18 @@
-/* ASA Dedupe + Ship Force Apply — یک‌بار اجرا، بدون تکرار */
+/* ASA Dedupe+Ship v2 STABLE — فقط یک‌بار، بدون پرش */
 (function () {
-  if (window.__ASA_DEDUPE_SHIP_V1__) return;
+  if (window.__ASA_DEDUPE_SHIP_V2__) return;
+  window.__ASA_DEDUPE_SHIP_V2__ = 1;
   window.__ASA_DEDUPE_SHIP_V1__ = 1;
+  window.__ASA_SHIP_PATCH_V3__ = 1;
 
   var DATE = '1405/09/25';
   var SHIPS = {
     'RS-FL3100H-003-UI-0010': {
       customer: 'فاز 14 سایت 2 کنگان',
       dest: 'پارس جنوبی فاز 14 سایت 2 مارون — ارسال امانی جهت تست (UV Only)',
-      sendDate: DATE,
-      requestNo: 'B-BL-1112A00',
-      partNo: 'B-BL-1112A00',
-      supportReceived: false,
-      atCompanyForSupport: false,
-      status: 'امانی',
-      svc: 'ارسال امانی — نصب جهت تست',
-      svcLabel: 'ارسال امانی — نصب جهت تست',
-      sold: false
+      sendDate: DATE, requestNo: 'B-BL-1112A00', partNo: 'B-BL-1112A00',
+      supportReceived: false, atCompanyForSupport: false, status: 'امانی',
+      svc: 'ارسال امانی — نصب جهت تست', svcLabel: 'ارسال امانی — نصب جهت تست', sold: false
     }
   };
   var R3 = [
@@ -27,37 +23,28 @@
   ];
   R3.forEach(function (s) {
     SHIPS[s] = {
-      customer: 'پالایشگاه 3',
-      dest: 'پارس جنوبی پالایشگاه 3',
-      sendDate: DATE,
-      requestNo: 'B-BL-1112AB',
-      partNo: 'B-BL-1112AB',
-      supportReceived: true,
-      atCompanyForSupport: false,
-      status: 'ارسال',
+      customer: 'پالایشگاه 3', dest: 'پارس جنوبی پالایشگاه 3',
+      sendDate: DATE, requestNo: 'B-BL-1112AB', partNo: 'B-BL-1112AB',
+      supportReceived: true, atCompanyForSupport: false, status: 'ارسال',
       svc: 'ارسال / تحویل پس از تعمیر و به‌روزرسانی',
       svcLabel: 'ارسال / تحویل پس از تعمیر و به‌روزرسانی'
     };
   });
   SHIPS['RS-FL3100H-001-IU-0220'] = {
-    customer: 'نفت و گاز مارون',
-    dest: 'اهواز نفت و گاز مارون ایستگاه کوپال آماک',
-    sendDate: DATE,
-    requestNo: 'B-BL-1112AB',
-    partNo: 'B-BL-1112AB',
-    supportReceived: true,
-    atCompanyForSupport: false,
-    status: 'ارسال',
+    customer: 'نفت و گاز مارون', dest: 'اهواز نفت و گاز مارون ایستگاه کوپال آماک',
+    sendDate: DATE, requestNo: 'B-BL-1112AB', partNo: 'B-BL-1112AB',
+    supportReceived: true, atCompanyForSupport: false, status: 'ارسال',
     svc: 'ارسال / تحویل پس از تعمیر و به‌روزرسانی',
     svcLabel: 'ارسال / تحویل پس از تعمیر و به‌روزرسانی'
   };
+
+  var locked = false;
 
   function getCusts() {
     var c = null;
     try { if (typeof TRACKING_CUSTOMERS !== 'undefined' && Array.isArray(TRACKING_CUSTOMERS)) c = TRACKING_CUSTOMERS; } catch (e) {}
     if (!c || !c.length) { try { c = window.__ASA_TRACKING_CUSTOMERS; } catch (e) {} }
-    if (!c || !Array.isArray(c)) c = [];
-    return c;
+    return (c && Array.isArray(c)) ? c : [];
   }
 
   function setCusts(c) {
@@ -66,20 +53,22 @@
   }
 
   function dedupeAndApply() {
+    if (locked) return 0;
     var custs = getCusts();
-    var bySerial = {};
+    if (!custs.length) return 0;
 
+    var bySerial = {};
     custs.forEach(function (c) {
       (c.products || []).forEach(function (p) {
         if (!p) return;
         var s = String(p.serial || '').trim();
-        if (!s) return;
-        bySerial[s] = Object.assign({}, p);
+        if (s) bySerial[s] = Object.assign({}, p);
       });
     });
 
     try {
-      var pack = window.ASA_PRODUCTS || window.__ASA_REMOTE_PRODUCTS || (window.ASA7 && window.ASA7.data && window.ASA7.data.products);
+      var pack = window.ASA_PRODUCTS || window.__ASA_REMOTE_PRODUCTS ||
+        (window.ASA7 && window.ASA7.data && window.ASA7.data.products);
       if (pack && Array.isArray(pack.items)) {
         pack.items.forEach(function (it) {
           if (!it || !it.serial) return;
@@ -99,7 +88,9 @@
       Object.keys(ship).forEach(function (k) { row[k] = ship[k]; });
       row.serial = s;
       row.history = Array.isArray(row.history) ? row.history.slice() : [];
-      var has = row.history.some(function (h) { return h && h.date === DATE && String(h.title || '').indexOf('ارسال') >= 0; });
+      var has = row.history.some(function (h) {
+        return h && h.date === DATE && String(h.title || '').indexOf('ارسال') >= 0;
+      });
       if (!has) {
         row.history.push({
           date: DATE,
@@ -111,31 +102,23 @@
     });
 
     var nameMap = {};
-    function ensureCust(name) {
-      name = String(name || 'متفرقه').trim() || 'متفرقه';
-      if (!nameMap[name]) {
-        nameMap[name] = { id: 'd' + Math.abs(hash(name)), name: name, products: [] };
-      }
-      return nameMap[name];
-    }
     function hash(str) {
       var h = 0;
       for (var i = 0; i < str.length; i++) h = ((h << 5) - h) + str.charCodeAt(i) | 0;
       return h;
     }
-
-    custs.forEach(function (c) {
-      if (c && c.name) ensureCust(c.name);
-    });
+    function ensureCust(name) {
+      name = String(name || 'متفرقه').trim() || 'متفرقه';
+      if (!nameMap[name]) nameMap[name] = { id: 'd' + Math.abs(hash(name)), name: name, products: [] };
+      return nameMap[name];
+    }
+    custs.forEach(function (c) { if (c && c.name) ensureCust(c.name); });
 
     Object.keys(bySerial).forEach(function (s) {
       var row = bySerial[s];
-      var custName = row.customer;
-      if (SHIPS[s]) custName = SHIPS[s].customer;
-      if (!custName || String(custName).indexOf('آماده ارسال') >= 0) {
-        if (SHIPS[s]) custName = SHIPS[s].customer;
-        else custName = 'آسا اترس لیان — آماده ارسال';
-      }
+      var custName = SHIPS[s] ? SHIPS[s].customer : (row.customer || 'آسا اترس لیان — آماده ارسال');
+      if (!SHIPS[s] && String(custName).indexOf('آماده ارسال') >= 0)
+        custName = 'آسا اترس لیان — آماده ارسال';
       if (SHIPS[s]) custName = SHIPS[s].customer;
       var c = ensureCust(custName);
       row.customer = custName;
@@ -143,14 +126,15 @@
     });
 
     var out = Object.keys(nameMap).map(function (k) { return nameMap[k]; });
-    out = out.filter(function (c) { return (c.products && c.products.length) || String(c.name).indexOf('آماده') >= 0; });
+    out = out.filter(function (c) {
+      return (c.products && c.products.length) || String(c.name).indexOf('آماده') >= 0;
+    });
 
     setCusts(out);
+    locked = true;
 
     try { if (typeof __asaInvalidateTrackingSnapshot === 'function') __asaInvalidateTrackingSnapshot(); } catch (e) {}
     try { if (typeof renderTracking === 'function') renderTracking(); } catch (e) {}
-    try { if (typeof fillDynamicFilterSubs === 'function') fillDynamicFilterSubs(); } catch (e) {}
-    try { if (typeof updateTrackingStats === 'function') updateTrackingStats(); } catch (e) {}
 
     var found = 0;
     out.forEach(function (c) {
@@ -158,21 +142,33 @@
         if (SHIPS[String(p.serial || '')]) found++;
       });
     });
-    console.log('[ASA DedupeShip] products=', Object.keys(bySerial).length, 'ships present=', found);
+    console.log('[ASA DedupeShip v2] locked products=', Object.keys(bySerial).length, 'ships=', found);
     return found;
   }
 
-  function run() {
-    try { dedupeAndApply(); } catch (e) { console.error('[ASA DedupeShip]', e); }
+  function tryRun() {
+    try {
+      if (locked) return;
+      var n = dedupeAndApply();
+      if (!n && !locked) {
+        setTimeout(function () {
+          if (!locked) dedupeAndApply();
+        }, 2000);
+      }
+    } catch (e) {
+      console.error('[ASA DedupeShip]', e);
+    }
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(run, 800); });
-  else setTimeout(run, 800);
-  setTimeout(run, 2500);
-  setTimeout(run, 6000);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(tryRun, 1500); });
+  } else {
+    setTimeout(tryRun, 1500);
+  }
+  setTimeout(tryRun, 4000);
 
-  window.addEventListener('asa7-ready', function () { setTimeout(run, 200); });
-  window.addEventListener('asa-products-updated', function () { setTimeout(run, 200); });
-
-  window.ASA_DEDUPE_SHIP = run;
+  window.ASA_DEDUPE_SHIP = function () {
+    if (locked) return;
+    tryRun();
+  };
 })();
