@@ -1,4 +1,4 @@
-/* ASA 7-JSON Loader v2 — products+dedupe+ship */
+/* ASA 7-JSON Loader v3 STABLE — یک‌بار اعمال، بدون پرش جدول */
 (function () {
   'use strict';
   if (window.__ASA_7JSON_LOADER__) return;
@@ -19,6 +19,7 @@
     remaining: { file: 'app-remaining.json', large: true, event: 'asa-remaining-updated' }
   };
   window.ASA7 = window.ASA7 || { data: {}, ready: false, loaded: {} };
+  var productsApplied = false;
 
   function stripBOM(t) { return (t && t.charCodeAt(0) === 0xFEFF) ? t.slice(1) : t; }
 
@@ -84,28 +85,30 @@
     });
   }
 
-  function applyProductsSafe(data) {
+  function applyProductsOnce(data) {
+    if (!data || !data.items) return;
     window.ASA_PRODUCTS = data;
     window.__ASA_REMOTE_PRODUCTS = data;
-    var n = 0;
-    try {
-      if (typeof applyProducts === 'function') {
-        var r = applyProducts(data, true);
-        n = (r && r.n) || 0;
-      } else if (typeof window.applyProducts === 'function') {
-        var r2 = window.applyProducts(data, true);
-        n = (r2 && r2.n) || 0;
+    if (productsApplied) return;
+    productsApplied = true;
+
+    function doApply() {
+      try {
+        if (typeof applyProducts === 'function') applyProducts(data, true);
+        else if (typeof window.applyProducts === 'function') window.applyProducts(data, true);
+      } catch (e) {
+        console.warn('[ASA7] applyProducts', e);
       }
-    } catch (e) {
-      console.warn('[ASA7] applyProducts error', e);
+      try {
+        if (typeof window.ASA_DEDUPE_SHIP === 'function') window.ASA_DEDUPE_SHIP();
+      } catch (e) {}
+      try {
+        if (typeof renderTracking === 'function') renderTracking();
+      } catch (e) {}
+      console.log('[ASA7] products locked', data.items.length);
     }
-    try {
-      if (typeof window.ASA_DEDUPE_SHIP === 'function') window.ASA_DEDUPE_SHIP();
-      else if (typeof window.ASA_APPLY_SHIP_PATCH === 'function') window.ASA_APPLY_SHIP_PATCH();
-    } catch (e) {}
-    try { if (typeof renderTracking === 'function') renderTracking(); } catch (e) {}
-    console.log('[ASA7] products applied n=', n, 'items=', (data.items || []).length);
-    return n;
+
+    setTimeout(doApply, 1200);
   }
 
   function applyData(name, data, cfg) {
@@ -116,17 +119,14 @@
         window.ITEMS = data.items;
         window.ASA_INVENTORY = data;
       }
-      if (name === 'products') applyProductsSafe(data);
+      if (name === 'products') applyProductsOnce(data);
       if (name === 'equipment') {
         window.ASA_EQUIPMENT = data;
         try { localStorage.setItem('rsfl_equipment_inventory_v2', JSON.stringify(data.items || data)); } catch (e) {}
       }
-      if (name === 'remaining' && data.data) {
-        var d = data.data;
-        if (d.costs) {
-          window.ASA_COSTS = d.costs;
-          try { localStorage.setItem('asa_remote_costs_v1', JSON.stringify(d.costs)); } catch (e) {}
-        }
+      if (name === 'remaining' && data.data && data.data.costs) {
+        window.ASA_COSTS = data.data.costs;
+        try { localStorage.setItem('asa_remote_costs_v1', JSON.stringify(data.data.costs)); } catch (e) {}
       }
     } catch (e) {}
     try { window.dispatchEvent(new CustomEvent(cfg.event, { detail: data })); } catch (e) {}
@@ -141,9 +141,9 @@
       applyData(name, data, cfg);
       return data;
     }).catch(function (err) {
-      if (attempt < 10) {
+      if (attempt < 8) {
         return new Promise(function (resolve) {
-          setTimeout(function () { resolve(loadOne(name, cfg, attempt + 1)); }, Math.min(500 * Math.pow(1.4, attempt), 8000));
+          setTimeout(function () { resolve(loadOne(name, cfg, attempt + 1)); }, Math.min(600 * Math.pow(1.3, attempt), 6000));
         });
       }
       console.warn('[ASA7] FAIL', name, err);
@@ -154,24 +154,14 @@
 
   function loadAll() {
     return loadScriptOnce('./asa-dedupe-ship.js')
-      .then(function () {
-        return loadScriptOnce(REPOS[1] + 'asa-dedupe-ship.js');
-      })
+      .then(function () { return loadScriptOnce(REPOS[1] + 'asa-dedupe-ship.js'); })
       .then(function () {
         return Promise.all(Object.keys(FILES).map(function (n) { return loadOne(n, FILES[n]); }));
       })
       .then(function () {
         window.ASA7.ready = true;
-        if (window.ASA7.data.products) {
-          applyProductsSafe(window.ASA7.data.products);
-          [1000, 3000, 7000].forEach(function (ms) {
-            setTimeout(function () {
-              if (window.ASA7.data.products) applyProductsSafe(window.ASA7.data.products);
-            }, ms);
-          });
-        }
         try { window.dispatchEvent(new CustomEvent('asa7-ready', { detail: window.ASA7.data })); } catch (e) {}
-        console.log('[ASA7] ready', window.ASA7.loaded);
+        console.log('[ASA7] ready stable', window.ASA7.loaded);
       });
   }
 
