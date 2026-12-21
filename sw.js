@@ -1,13 +1,10 @@
-/* ASA PWA Service Worker v19 */
-const CACHE_NAME = 'asa-cache-v19-dedupe-ship';
+/* ASA PWA Service Worker v20 */
+const CACHE_NAME = 'asa-cache-v20-ship-safe';
 const CORE = [
   './', './index.html', './manifest.webmanifest',
   './products.json', './inventory.json', './equipment.json',
-  './products-meta.json', './inventory-meta.json', './equipment-meta.json',
-  './app-remaining.json',
-  './asa-json-loader.js', './asa-dedupe-ship.js', './asa-ui-fix.js',
-  './asa-ship-patch.js', './pako.min.js',
-  './icon-192.svg', './icon-512.svg'
+  './asa-json-loader.js', './asa-ship-safe.js', './asa-ui-fix.js',
+  './pako.min.js', './icon-192.svg', './icon-512.svg'
 ];
 
 function injectFix(html) {
@@ -15,10 +12,8 @@ function injectFix(html) {
   var tags = '';
   if (html.indexOf('asa-json-loader.js') === -1)
     tags += '<script src="./asa-json-loader.js" defer><\/script>\n';
-  if (html.indexOf('asa-dedupe-ship.js') === -1)
-    tags += '<script src="./asa-dedupe-ship.js" defer><\/script>\n';
-  if (html.indexOf('asa-ui-fix.js') === -1)
-    tags += '<script src="./asa-ui-fix.js" defer><\/script>\n';
+  if (html.indexOf('asa-ship-safe.js') === -1)
+    tags += '<script src="./asa-ship-safe.js" defer><\/script>\n';
   if (!tags) return html;
   if (html.indexOf('</body>') !== -1) return html.replace('</body>', tags + '</body>');
   return html + tags;
@@ -63,8 +58,7 @@ self.addEventListener('fetch', function (event) {
         var ct = res.headers.get('content-type') || '';
         if (ct.indexOf('text/html') === -1) return res;
         return res.text().then(function (html) {
-          var fixed = injectFix(html);
-          return new Response(fixed, {
+          return new Response(injectFix(html), {
             status: res.status,
             statusText: res.statusText,
             headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' }
