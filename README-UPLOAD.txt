@@ -1,17 +1,24 @@
-پک نهایی — لودر قوی وابسته به هاب
-================================
-تغییر روی گیت‌هاب → بعد از رفرش در سایت دیده می‌شود.
+پک اصلاح‌شده نهایی
+==================
 
-asa-json-loader.js v7:
-- products/inventory/equipment را از هاب می‌خواند و روی جدول اعمال می‌کند
-- cache: no-store + bust
-- از کنسول: ASA_RELOAD_FROM_HUB()
+روی گیت‌هاب همین الان این‌ها هست:
+- asa-force-hub.js  (اعمال اجباری JSON از هاب)
+- asa-json-loader.js v8
+- sw.js v25
 
-sw.js v24:
-- فایل‌های .json همیشه از شبکه (نه کش قدیمی)
+اگر سایت آنلاین را می‌بینید:
+  لازم نیست دوباره همه را آپلود کنید.
+  فقط کش را پاک کنید (کد پایین).
 
-بعد از آپلود یک‌بار:
+اگر می‌خواهید پک کامل را یکجا جایگزین کنید:
+  همه فایل‌های این ZIP را در ریشه main با Replace بگذارید.
+
+پاک‌سازی کش:
 localStorage.clear();
 navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>x.unregister()));
 caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)));
 location.reload();
+
+در کنسول باید ببینید:
+[FORCE HUB] products applied ...
+[FORCE HUB] inventory applied ...
