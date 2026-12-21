@@ -1,57 +1,56 @@
-/* ASA Ship Safe v3 — فقط ۱۲ سریال، بدون دست‌زدن به بقیه کارفرماها */
+/* ASA Ship Safe v4 — فقط ۱ امانی خروجی؛ ۱۱ تعمیر بدون آمار ارسال */
 (function () {
-  if (window.__ASA_SHIP_SAFE_V3__) return;
+  if (window.__ASA_SHIP_SAFE_V4__) return;
+  window.__ASA_SHIP_SAFE_V4__ = 1;
   window.__ASA_SHIP_SAFE_V3__ = 1;
   window.__ASA_DEDUPE_SHIP_V1__ = 1;
   window.__ASA_DEDUPE_SHIP_V2__ = 1;
   window.__ASA_SHIP_PATCH_V3__ = 1;
 
   var DATE = '1405/09/25';
-  var SHIPS = {
-    'RS-FL3100H-003-UI-0010': {
-      customer: 'فاز 14 سایت 2 کنگان',
-      dest: 'پارس جنوبی فاز 14 سایت 2 مارون — ارسال امانی جهت تست (UV Only)',
-      sendDate: DATE,
-      requestNo: 'B-BL-1112A00',
-      partNo: 'B-BL-1112A00',
-      supportReceived: false,
-      atCompanyForSupport: false,
-      status: 'امانی',
-      svc: 'ارسال امانی — نصب جهت تست',
-      svcLabel: 'ارسال امانی — نصب جهت تست',
-      sold: false
-    }
+
+  /* فقط این یکی ارسال امانی جدید است */
+  var AMANI = {
+    serial: 'RS-FL3100H-003-UI-0010',
+    customer: 'فاز 14 سایت 2 کنگان',
+    dest: 'پارس جنوبی فاز 14 سایت 2 مارون — ارسال امانی جهت تست (UV Only)',
+    sendDate: DATE,
+    requestNo: 'B-BL-1112A00',
+    partNo: 'B-BL-1112A00',
+    supportReceived: false,
+    atCompanyForSupport: false,
+    status: 'امانی',
+    svc: 'ارسال امانی — نصب جهت تست',
+    svcLabel: 'ارسال امانی — نصب جهت تست',
+    sold: false
   };
+
+  /* این‌ها تعمیر شده‌اند — نزد کارفرما، بدون sendDate */
+  var REPAIRS = {};
   [
     'RS-FL3100H-001-IU-0016','RS-FL3100H-001-IU-0017','RS-FL3100H-001-IU-0025',
     'RS-FL3100H-001-IU-0107','RS-FL3100H-001-IU-0114','RS-FL3100H-001-IU-0180',
     'RS-FL3100H-001-IU-0183','RS-FL3100H-001-IU-0185','RS-FL3100H-001-IU-0189',
     'RS-FL3100H-001-IU-0060'
   ].forEach(function (s) {
-    SHIPS[s] = {
+    REPAIRS[s] = {
       customer: 'پالایشگاه 3',
       dest: 'پارس جنوبی پالایشگاه 3',
-      sendDate: DATE,
-      requestNo: 'B-BL-1112AB',
-      partNo: 'B-BL-1112AB',
       supportReceived: true,
       atCompanyForSupport: false,
-      status: 'ارسال',
-      svc: 'ارسال / تحویل پس از تعمیر و به‌روزرسانی',
-      svcLabel: 'ارسال / تحویل پس از تعمیر و به‌روزرسانی'
+      status: 'نصب‌شده',
+      svc: 'تحویل پس از تعمیر و به‌روزرسانی',
+      svcLabel: 'تحویل پس از تعمیر و به‌روزرسانی'
     };
   });
-  SHIPS['RS-FL3100H-001-IU-0220'] = {
+  REPAIRS['RS-FL3100H-001-IU-0220'] = {
     customer: 'نفت و گاز مارون',
     dest: 'اهواز نفت و گاز مارون ایستگاه کوپال آماک',
-    sendDate: DATE,
-    requestNo: 'B-BL-1112AB',
-    partNo: 'B-BL-1112AB',
     supportReceived: true,
     atCompanyForSupport: false,
-    status: 'ارسال',
-    svc: 'ارسال / تحویل پس از تعمیر و به‌روزرسانی',
-    svcLabel: 'ارسال / تحویل پس از تعمیر و به‌روزرسانی'
+    status: 'نصب‌شده',
+    svc: 'تحویل پس از تعمیر و به‌روزرسانی',
+    svcLabel: 'تحویل پس از تعمیر و به‌روزرسانی'
   };
 
   var done = false;
@@ -83,77 +82,126 @@
     return c;
   }
 
+  function moveTo(custs, serial, targetName, fields, histTitle, histDesc) {
+    var index = null;
+    var fromCust = null;
+    custs.forEach(function (c) {
+      (c.products || []).forEach(function (p) {
+        if (String((p && p.serial) || '').trim() === serial) {
+          index = p;
+          fromCust = c;
+        }
+      });
+    });
+
+    var row = index;
+    if (!row) {
+      row = { serial: serial, qty: 1, history: [] };
+    }
+
+    Object.keys(fields).forEach(function (k) { row[k] = fields[k]; });
+    row.serial = serial;
+
+    // حذف sendDate برای تعمیرها (صریح)
+    if (!fields.sendDate) {
+      try { delete row.sendDate; } catch (e) { row.sendDate = ''; }
+      try { delete row.send_date; } catch (e) { row.send_date = ''; }
+    }
+
+    row.history = Array.isArray(row.history) ? row.history.slice() : [];
+    // پاک کردن تاریخچه ارسال اشتباه برای تعمیرها
+    if (!fields.sendDate) {
+      row.history = row.history.filter(function (h) {
+        return !(h && h.date === DATE && String(h.title || '').indexOf('ارسال') >= 0);
+      });
+    }
+    var has = row.history.some(function (h) {
+      return h && h.date === DATE && String(h.title || '') === histTitle;
+    });
+    if (!has) {
+      row.history.push({ date: DATE, title: histTitle, desc: histDesc });
+    }
+
+    if (fromCust && String(fromCust.name || '') !== targetName) {
+      fromCust.products = (fromCust.products || []).filter(function (p) {
+        return String((p && p.serial) || '') !== serial;
+      });
+    }
+
+    var target = ensureCust(custs, targetName);
+    target.products = target.products || [];
+    var exists = target.products.some(function (p) {
+      return String((p && p.serial) || '') === serial;
+    });
+    if (!exists) target.products.push(row);
+    else {
+      // همان ردیف را به‌روز کن
+      for (var i = 0; i < target.products.length; i++) {
+        if (String(target.products[i].serial || '') === serial) {
+          target.products[i] = row;
+          break;
+        }
+      }
+    }
+    row.customer = targetName;
+    return true;
+  }
+
   function patchOnly() {
     if (done) return 0;
     var custs = getCusts();
     if (!custs) return 0;
 
-    var index = {};
-    custs.forEach(function (c) {
-      (c.products || []).forEach(function (p, pi) {
-        var s = String((p && p.serial) || '').trim();
-        if (s) index[s] = { cust: c, row: p, pi: pi };
-      });
-    });
-
     var n = 0;
-    Object.keys(SHIPS).forEach(function (serial) {
-      var ship = SHIPS[serial];
-      var hit = index[serial];
 
-      if (hit) {
-        Object.keys(ship).forEach(function (k) { hit.row[k] = ship[k]; });
-        hit.row.serial = serial;
-        hit.row.history = Array.isArray(hit.row.history) ? hit.row.history.slice() : [];
-        var has = hit.row.history.some(function (h) {
-          return h && h.date === DATE && String(h.title || '').indexOf('ارسال') >= 0;
-        });
-        if (!has) {
-          hit.row.history.push({
-            date: DATE,
-            title: ship.svcLabel.indexOf('امانی') >= 0 ? 'ارسال امانی' : 'ارسال پس از تعمیر',
-            desc: serial + ' → ' + ship.customer + ' | ' + ship.dest
-          });
-        }
+    // 1) فقط امانی
+    if (moveTo(
+      custs,
+      AMANI.serial,
+      AMANI.customer,
+      {
+        dest: AMANI.dest,
+        sendDate: AMANI.sendDate,
+        requestNo: AMANI.requestNo,
+        partNo: AMANI.partNo,
+        supportReceived: false,
+        atCompanyForSupport: false,
+        status: AMANI.status,
+        svc: AMANI.svc,
+        svcLabel: AMANI.svcLabel,
+        sold: false
+      },
+      'ارسال امانی',
+      AMANI.serial + ' → ' + AMANI.customer + ' | ' + AMANI.dest
+    )) n++;
 
-        if (String(hit.cust.name || '') !== ship.customer) {
-          var list = hit.cust.products || [];
-          var idx = list.indexOf(hit.row);
-          if (idx < 0) {
-            for (var i = 0; i < list.length; i++) {
-              if (String(list[i].serial || '') === serial) { idx = i; break; }
-            }
-          }
-          if (idx >= 0) list.splice(idx, 1);
-          hit.cust.products = list;
-
-          var target = ensureCust(custs, ship.customer);
-          target.products = target.products || [];
-          var exists = target.products.some(function (p) { return String(p.serial || '') === serial; });
-          if (!exists) target.products.push(hit.row);
-          hit.row.customer = ship.customer;
-        }
-        n++;
-      } else {
-        var target = ensureCust(custs, ship.customer);
-        var row = { serial: serial, qty: 1, history: [] };
-        Object.keys(ship).forEach(function (k) { row[k] = ship[k]; });
-        row.history.push({
-          date: DATE,
-          title: ship.svcLabel.indexOf('امانی') >= 0 ? 'ارسال امانی' : 'ارسال پس از تعمیر',
-          desc: serial + ' → ' + ship.customer
-        });
-        target.products = target.products || [];
-        target.products.push(row);
-        n++;
-      }
-    });
-
+    // از آماده ارسال حذف شود
     custs.forEach(function (c) {
       if (String(c.name || '').indexOf('آماده ارسال') < 0) return;
       c.products = (c.products || []).filter(function (p) {
-        return !SHIPS[String(p.serial || '')];
+        return String((p && p.serial) || '') !== AMANI.serial;
       });
+    });
+
+    // 2) یازده تعمیر — بدون sendDate
+    Object.keys(REPAIRS).forEach(function (serial) {
+      var r = REPAIRS[serial];
+      if (moveTo(
+        custs,
+        serial,
+        r.customer,
+        {
+          dest: r.dest,
+          supportReceived: true,
+          atCompanyForSupport: false,
+          status: r.status,
+          svc: r.svc,
+          svcLabel: r.svcLabel
+          // عمداً sendDate نیست
+        },
+        'تحویل پس از تعمیر',
+        serial + ' → ' + r.customer + ' | تعمیر شد — در آمار ارسال جدید نیست'
+      )) n++;
     });
 
     try { TRACKING_CUSTOMERS = custs; } catch (e) {}
@@ -165,7 +213,7 @@
     try { if (typeof renderTracking === 'function') renderTracking(); } catch (e) {}
     try { if (typeof updateTrackingStats === 'function') updateTrackingStats(); } catch (e) {}
 
-    console.log('[ASA ShipSafe v3] patched', n, 'serials — other customers untouched');
+    console.log('[ASA ShipSafe v4] amani=1, repairs=', Object.keys(REPAIRS).length, 'touched=', n);
     return n;
   }
 
