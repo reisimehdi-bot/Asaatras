@@ -1,14 +1,16 @@
-/* ASA PWA Service Worker v21 */
-const CACHE_NAME = 'asa-cache-v21-amani-only';
+/* ASA PWA Service Worker v22 */
+const CACHE_NAME = 'asa-cache-v22-support-logic';
 const CORE = [
   './', './index.html', './manifest.webmanifest',
-  './asa-json-loader.js', './asa-ship-safe.js', './asa-ui-fix.js',
+  './asa-json-loader.js', './asa-support-logic.js', './asa-ship-safe.js',
   './pako.min.js', './icon-192.svg', './icon-512.svg'
 ];
 
 function injectFix(html) {
   if (!html) return html;
   var tags = '';
+  if (html.indexOf('asa-support-logic.js') === -1)
+    tags += '<script src="./asa-support-logic.js" defer><\/script>\n';
   if (html.indexOf('asa-json-loader.js') === -1)
     tags += '<script src="./asa-json-loader.js" defer><\/script>\n';
   if (html.indexOf('asa-ship-safe.js') === -1)
