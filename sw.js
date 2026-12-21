@@ -1,8 +1,7 @@
-/* ASA PWA Service Worker v20 */
-const CACHE_NAME = 'asa-cache-v20-ship-safe';
+/* ASA PWA Service Worker v21 */
+const CACHE_NAME = 'asa-cache-v21-amani-only';
 const CORE = [
   './', './index.html', './manifest.webmanifest',
-  './products.json', './inventory.json', './equipment.json',
   './asa-json-loader.js', './asa-ship-safe.js', './asa-ui-fix.js',
   './pako.min.js', './icon-192.svg', './icon-512.svg'
 ];
@@ -47,7 +46,6 @@ self.addEventListener('fetch', function (event) {
   var req = event.request;
   if (req.method !== 'GET') return;
   var url = req.url || '';
-
   if (url.endsWith('/') || url.endsWith('/index.html') ||
       (url.indexOf('/Asaatras') !== -1 && !url.split('/').pop().includes('.'))) {
     event.respondWith(
@@ -78,7 +76,6 @@ self.addEventListener('fetch', function (event) {
     );
     return;
   }
-
   event.respondWith(
     caches.match(req).then(function (cached) {
       var net = fetch(req).then(function (res) {
