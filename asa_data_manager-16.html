@@ -2362,7 +2362,16 @@ function ghPathFor(key){
   const fn=SCHEMAS[key].fileName;
   return pre?pre+'/'+fn:fn;
 }
+function asa7ManagerSyncNotice(){
+  var msg='مدیر فعلی هنوز با ساختار مرجع ۷ فایل JSON هماهنگ نشده است. برای جلوگیری از ساخت فایل‌های قدیمی یا بازنویسی ناخواسته داده‌ها، همگام‌سازی GitHub موقتاً متوقف شده است. ویرایش محلی و خروجی گرفتن همچنان فعال است.';
+  try{ ghStatus('⚠️ '+msg); }catch(e){}
+  try{ if($('ghLoaderDetail')) $('ghLoaderDetail').textContent=msg; }catch(e){}
+  try{ alert(msg); }catch(e){}
+  return false;
+}
 async function ghPull(){
+  if(!asa7ManagerSyncNotice()) return;
+  if(!asa7ManagerSyncNotice()) return;
   const c=ghCfg();
   if(!c.owner||!c.repo) return ghStatus('⚠️ owner و repo را وارد کنید');
   ghStatus('⏳ دریافت '+SCHEMAS[activeTab].fileName+' از گیت‌هاب...');
@@ -2380,6 +2389,7 @@ async function ghPull(){
   }catch(err){ ghStatus('⚠️ '+err.message); }
 }
 async function ghPush(){
+  if(!asa7ManagerSyncNotice()) return;
   const c=ghCfg();
   if(!c.owner||!c.repo) return ghStatus('⚠️ owner و repo را وارد کنید');
   if(!c.token) return ghStatus('⚠️ توکن لازم است (Settings → Developer settings → Personal access tokens → Contents: read/write)');
@@ -2409,6 +2419,7 @@ async function ghPush(){
 
 /** پوش همه JSONها به گیت‌هاب — همان فایل‌هایی که index.html می‌خواند */
 async function ghPushAll(){
+  if(!asa7ManagerSyncNotice()) return;
   const c=ghCfg();
   if(!c.owner||!c.repo) return ghStatus('⚠️ owner و repo را وارد کنید');
   if(!c.token) return ghStatus('⚠️ توکن لازم است');
@@ -2637,6 +2648,7 @@ async function loadJsonStrong(fileName, path){
 }
 
 async function ghPullStrong(){
+  if(!asa7ManagerSyncNotice()) return;
   if(__ghBusy) return ghStatus('⏳ صبر کنید — در حال دریافت...');
   __ghBusy = true;
   var key = activeTab;
@@ -2664,6 +2676,7 @@ async function ghPullStrong(){
 }
 
 async function ghPullAllStrong(){
+  if(!asa7ManagerSyncNotice()) return;
   if(__ghBusy) return ghStatus('⏳ صبر کنید — در حال دریافت...');
   if(!confirm('همه تب‌ها از گیت‌هاب خوانده و جایگزین دادهٔ فعلی این فایل شوند؟\n(فقط با تأیید شما — به‌روزرسانی خودکار نیست)')) return;
   __ghBusy = true;
@@ -2734,7 +2747,8 @@ async function ghPullAllStrong(){
 
 /* سازگاری با نام قدیمی دکمه‌ها */
 async function ghPullAll(){ return ghPullAllStrong(); }
-async function ghPull(){ return ghPullStrong(); }
+async function ghPull(){
+  if(!asa7ManagerSyncNotice()) return; return ghPullStrong(); }
 
 
 // بازیابی خودکار پیش‌نویس همین دستگاه + پر کردن تنظیم گیت‌هاب
