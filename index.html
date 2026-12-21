@@ -31304,10 +31304,8 @@ body.tab-bom .trk-cust-bar .cb-name{
   var FILES = [
     'inventory-loader.js',
     'asa-fix.js',
-    'asa-data-loader.js',
-<script src="./asa-json-loader.js" defer></script>
-<script src="./asa-ship-patch.js" defer></script>
-    'asa-config-loader.js'
+    // Legacy multi-file loaders disabled: the unified 7-JSON loader below is authoritative.
+  ];
   ];
   var SCRIPT_TIMEOUT = 20000;
   var MAX_ROUNDS = 3;
@@ -31438,6 +31436,10 @@ body.tab-bom .trk-cust-bar .cb-name{
   } catch(e){}
 })();
 </script>
+
+<!-- Unified loader for the documented seven-JSON data architecture -->
+<script src="./asa-json-loader.js" defer></script>
+<script src="./asa-ship-patch.js" defer></script>
 
 <script type="text/plain" id="asa-embed-inventory-loader">
 /* ASA Inventory Loader v8 Strong — فوق‌العاده قوی برای Stage-A فشرده (Base64/zlib)
