@@ -1,11 +1,12 @@
-/* ASA SW v24 — JSON همیشه از شبکه (هاب)، نه کش قدیمی */
-const CACHE_NAME = 'asa-cache-v24-hub-first';
-const CORE = ['./', './index.html', './asa-boot.js', './asa-json-loader.js', './asa-support-logic.js', './asa-ship-safe.js', './pako.min.js'];
+/* ASA SW v25 — force-hub inject */
+const CACHE_NAME = 'asa-cache-v25-force-hub';
+const CORE = ['./', './index.html', './asa-boot.js', './asa-json-loader.js', './asa-force-hub.js', './asa-support-logic.js', './asa-ship-safe.js', './pako.min.js'];
 
 function injectFix(html) {
   if (!html) return html;
   var tags = '';
   if (html.indexOf('asa-boot.js') === -1) tags += '<script src="./asa-boot.js"><\/script>\n';
+  if (html.indexOf('asa-force-hub.js') === -1) tags += '<script src="./asa-force-hub.js" defer><\/script>\n';
   if (html.indexOf('asa-support-logic.js') === -1) tags += '<script src="./asa-support-logic.js" defer><\/script>\n';
   if (html.indexOf('asa-json-loader.js') === -1) tags += '<script src="./asa-json-loader.js" defer><\/script>\n';
   if (html.indexOf('asa-ship-safe.js') === -1) tags += '<script src="./asa-ship-safe.js" defer><\/script>\n';
@@ -43,12 +44,9 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = req.url || '';
 
-  // JSON و JS منطق — همیشه شبکه اول (تغییر هاب فوری دیده شود)
-  if (/\.json(\?|$)/i.test(url) || /asa-(json-loader|support-logic|ship-safe|boot)\.js/i.test(url)) {
+  if (/\.json(\?|$)/i.test(url) || /asa-(json-loader|force-hub|support-logic|ship-safe|boot)\.js/i.test(url)) {
     e.respondWith(
-      fetch(new Request(url, { cache: 'no-store' })).then(function (res) {
-        return res;
-      }).catch(function () {
+      fetch(new Request(url, { cache: 'no-store' })).catch(function () {
         return caches.match(req);
       })
     );
