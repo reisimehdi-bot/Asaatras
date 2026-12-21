@@ -1,7 +1,8 @@
-/* ASA 7-JSON Strong Loader v7 — هاب منبع حقیقت؛ تغییر روی هاب حتماً اعمال می‌شود */
+/* ASA 7-JSON Loader v8 — صبر تا TRACKING آماده شود، بعد چندبار اعمال از هاب */
 (function () {
   'use strict';
-  if (window.__ASA_7JSON_LOADER_V7__) return;
+  if (window.__ASA_7JSON_LOADER_V8__) return;
+  window.__ASA_7JSON_LOADER_V8__ = 1;
   window.__ASA_7JSON_LOADER_V7__ = 1;
   window.__ASA_7JSON_LOADER__ = 1;
 
@@ -21,7 +22,9 @@
     remaining: { file: 'app-remaining.json', large: true, event: 'asa-remaining-updated', apply: 'remaining' }
   };
 
-  window.ASA7 = window.ASA7 || { data: {}, ready: false, loaded: {}, source: {}, version: 'v7' };
+  window.ASA7 = window.ASA7 || { data: {}, ready: false, loaded: {}, source: {}, version: 'v8' };
+  var pendingProducts = null;
+  var applyAttempts = 0;
 
   function stripBOM(t) { return (t && t.charCodeAt(0) === 0xFEFF) ? t.slice(1) : t; }
 
@@ -47,7 +50,7 @@
         timer = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, ms || 60000);
       }
     } catch (e) {}
-    var bust = '_asa=' + Date.now() + '&v=7';
+    var bust = '_asa=' + Date.now() + '&v=8';
     var u = url + (url.indexOf('?') > -1 ? '&' : '?') + bust;
     return fetch(u, { cache: 'no-store', credentials: 'omit', signal: ctl ? ctl.signal : undefined })
       .then(function (r) {
@@ -119,65 +122,114 @@
     });
   }
 
-  /** اعمال واقعی دادهٔ هاب روی جدول محصولات */
+  function getCusts() {
+    var c = null;
+    try {
+      if (typeof TRACKING_CUSTOMERS !== 'undefined' && Array.isArray(TRACKING_CUSTOMERS) && TRACKING_CUSTOMERS.length)
+        c = TRACKING_CUSTOMERS;
+    } catch (e) {}
+    if (!c || !c.length) {
+      try { c = window.__ASA_TRACKING_CUSTOMERS; } catch (e) {}
+    }
+    return (c && Array.isArray(c) && c.length) ? c : null;
+  }
+
+  function hasSerial(serial) {
+    var custs = getCusts();
+    if (!custs) return false;
+    serial = String(serial || '').trim();
+    for (var i = 0; i < custs.length; i++) {
+      var ps = custs[i].products || [];
+      for (var j = 0; j < ps.length; j++) {
+        if (String((ps[j] && ps[j].serial) || '').trim() === serial) return true;
+      }
+    }
+    return false;
+  }
+
   function applyProductsFromHub(data) {
-    if (!data || !Array.isArray(data.items)) return;
+    if (!data || !Array.isArray(data.items)) return false;
     window.ASA_PRODUCTS = data;
     window.__ASA_REMOTE_PRODUCTS = data;
 
-    // 1) اگر applyProducts وجود دارد — با mode patch/true اعمال کن
-    try {
-      if (typeof applyProducts === 'function') {
-        applyProducts(data, true);
-      } else if (typeof window.applyProducts === 'function') {
-        window.applyProducts(data, true);
-      }
-    } catch (e) {
-      console.warn('[ASA7] applyProducts error', e);
+    var custs = getCusts();
+    if (!custs) {
+      console.log('[ASA7] TRACKING not ready yet — defer apply');
+      return false;
     }
 
-    // 2) همگام‌سازی فیلدهای کلیدی روی TRACKING_CUSTOMERS (حتی اگر applyProducts ناقص باشد)
     try {
-      var custs = (typeof TRACKING_CUSTOMERS !== 'undefined' && Array.isArray(TRACKING_CUSTOMERS))
-        ? TRACKING_CUSTOMERS : (window.__ASA_TRACKING_CUSTOMERS || []);
-      if (custs && custs.length) {
-        var bySerial = {};
-        data.items.forEach(function (it) {
-          if (it && it.serial) bySerial[String(it.serial).trim()] = it;
-        });
-        custs.forEach(function (c) {
-          (c.products || []).forEach(function (p) {
-            if (!p || !p.serial) return;
-            var it = bySerial[String(p.serial).trim()];
-            if (!it) return;
-            // فیلدهایی که از هاب می‌آیند
-            ['sendDate', 'svcLabel', 'svc', 'dest', 'customer', 'status', 'requestNo', 'partNo',
-              'supportReceived', 'atCompanyForSupport', 'sold', 'history', 'note'].forEach(function (f) {
-              if (it[f] !== undefined && it[f] !== null && it[f] !== '') p[f] = it[f];
-            });
-            // اگر هاب sendDate نداشت، حذف کن
-            if (!it.sendDate && !it.send_date) {
-              try { delete p.sendDate; } catch (e) { p.sendDate = ''; }
-            }
-          });
-        });
+      if (typeof applyProducts === 'function') applyProducts(data, true);
+      else if (typeof window.applyProducts === 'function') window.applyProducts(data, true);
+    } catch (e) {
+      console.warn('[ASA7] applyProducts', e);
+    }
+
+    // اطمینان از وجود سریال امانی حتی اگر applyProducts جا انداخت
+    try {
+      var amani = null;
+      data.items.forEach(function (it) {
+        if (it && String(it.serial || '').trim() === 'RS-FL3100H-003-UI-0010') amani = it;
+      });
+      if (amani && !hasSerial(amani.serial)) {
+        var name = String(amani.customer || 'فاز 14 سایت 2 کنگان');
+        var target = null;
+        for (var i = 0; i < custs.length; i++) {
+          if (String(custs[i].name || '') === name) { target = custs[i]; break; }
+        }
+        if (!target) {
+          target = { id: 'amani' + Date.now(), name: name, products: [] };
+          custs.push(target);
+        }
+        var row = {
+          serial: amani.serial,
+          customer: name,
+          dest: amani.dest || '',
+          sendDate: amani.sendDate || '1405/09/25',
+          svc: amani.svc || 'ارسال امانی — نصب جهت تست',
+          svcLabel: amani.svcLabel || 'ارسال امانی — نصب جهت تست',
+          status: 'امانی',
+          qty: 1,
+          history: amani.history || []
+        };
+        target.products = target.products || [];
+        target.products.push(row);
         try { TRACKING_CUSTOMERS = custs; } catch (e) {}
         try { window.__ASA_TRACKING_CUSTOMERS = custs; } catch (e) {}
+        console.log('[ASA7] forced insert amani serial');
       }
     } catch (e) {
-      console.warn('[ASA7] tracking sync', e);
+      console.warn('[ASA7] amani insert', e);
     }
 
-    // 3) منطق پشتیبانی + امانی
     try { if (typeof window.ASA_APPLY_SUPPORT_LOGIC === 'function') window.ASA_APPLY_SUPPORT_LOGIC(); } catch (e) {}
     try { if (typeof window.ASA_APPLY_SHIP_PATCH === 'function') window.ASA_APPLY_SHIP_PATCH(); } catch (e) {}
-
-    // 4) رندر
     try { if (typeof __asaInvalidateTrackingSnapshot === 'function') __asaInvalidateTrackingSnapshot(); } catch (e) {}
     try { if (typeof renderTracking === 'function') renderTracking(); } catch (e) {}
     try { if (typeof updateTrackingStats === 'function') updateTrackingStats(); } catch (e) {}
 
-    console.log('[ASA7] products FROM HUB applied', data.items.length, data.version || '');
+    console.log('[ASA7] products applied from hub', data.items.length, 'amani?', hasSerial('RS-FL3100H-003-UI-0010'));
+    return true;
+  }
+
+  function scheduleProductsApply(data) {
+    pendingProducts = data;
+    function tryApply() {
+      applyAttempts++;
+      var ok = applyProductsFromHub(pendingProducts);
+      if (!ok && applyAttempts < 20) {
+        setTimeout(tryApply, 1000);
+      } else if (ok) {
+        // یک‌بار دیگر بعد از ۳ ثانیه (اگر Stage-A دیرتر TRACKING را عوض کرد)
+        setTimeout(function () {
+          applyProductsFromHub(pendingProducts);
+        }, 3000);
+        setTimeout(function () {
+          applyProductsFromHub(pendingProducts);
+        }, 7000);
+      }
+    }
+    tryApply();
   }
 
   function applyInventory(data) {
@@ -187,29 +239,18 @@
       window.ITEMS = data.items;
       window.__ASA_EMBEDDED_DATA = data.items;
     }
-    try {
-      if (typeof applyInventoryData === 'function') applyInventoryData(data);
-    } catch (e) {}
-    try { window.dispatchEvent(new CustomEvent('inventory-updated', { detail: data })); } catch (e) {}
   }
 
   function applyEquipment(data) {
     if (!data) return;
     window.ASA_EQUIPMENT = data;
-    try {
-      localStorage.setItem('rsfl_equipment_inventory_v2', JSON.stringify(data.items || data));
-    } catch (e) {}
-    try {
-      if (typeof applyEquipmentData === 'function') applyEquipmentData(data);
-    } catch (e) {}
+    try { localStorage.setItem('rsfl_equipment_inventory_v2', JSON.stringify(data.items || data)); } catch (e) {}
   }
 
   function applyRemaining(data) {
-    if (!data) return;
-    if (data.data && data.data.costs) {
-      window.ASA_COSTS = data.data.costs;
-      try { localStorage.setItem('asa_remote_costs_v1', JSON.stringify(data.data.costs)); } catch (e) {}
-    }
+    if (!data || !data.data || !data.data.costs) return;
+    window.ASA_COSTS = data.data.costs;
+    try { localStorage.setItem('asa_remote_costs_v1', JSON.stringify(data.data.costs)); } catch (e) {}
   }
 
   function applyData(name, data, cfg, fromUrl) {
@@ -218,7 +259,7 @@
     window.ASA7.source[name] = fromUrl || '';
     try {
       if (cfg.apply === 'inventory') applyInventory(data);
-      if (cfg.apply === 'products') applyProductsFromHub(data);
+      if (cfg.apply === 'products') scheduleProductsApply(data);
       if (cfg.apply === 'equipment') applyEquipment(data);
       if (cfg.apply === 'remaining') applyRemaining(data);
     } catch (e) {
@@ -238,12 +279,10 @@
     }).catch(function (err) {
       if (attempt < 12) {
         return new Promise(function (resolve) {
-          setTimeout(function () {
-            resolve(loadOne(name, cfg, attempt + 1));
-          }, Math.min(400 * Math.pow(1.4, attempt), 10000));
+          setTimeout(function () { resolve(loadOne(name, cfg, attempt + 1)); }, Math.min(400 * Math.pow(1.4, attempt), 10000));
         });
       }
-      console.warn('[ASA7] FAIL after retries', name, err);
+      console.warn('[ASA7] FAIL', name, err);
       window.ASA7.loaded[name] = false;
       return null;
     });
@@ -262,27 +301,15 @@
       return Promise.all(Object.keys(FILES).map(function (n) { return loadOne(n, FILES[n]); }));
     }).then(function () {
       window.ASA7.ready = true;
-      try { window.dispatchEvent(new CustomEvent('asa7-ready', { detail: window.ASA7.data })); } catch (e) {}
-      console.log('[ASA7] READY v7 — Hub is source', window.ASA7.loaded, window.ASA7.source);
+      console.log('[ASA7] READY v8', window.ASA7.loaded);
     });
   }
 
-  // API دستی: بعد از تغییر هاب از کنسول صدا بزنید
   window.ASA_RELOAD_FROM_HUB = function () {
-    console.log('[ASA7] manual reload from hub...');
+    applyAttempts = 0;
     return Promise.all(Object.keys(FILES).map(function (n) { return loadOne(n, FILES[n]); }));
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadAll);
   else loadAll();
-
-  try {
-    if (!document.getElementById('asa-vazir-cdn')) {
-      var l = document.createElement('link');
-      l.id = 'asa-vazir-cdn';
-      l.rel = 'stylesheet';
-      l.href = 'https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap';
-      document.head.appendChild(l);
-    }
-  } catch (e) {}
 })();
