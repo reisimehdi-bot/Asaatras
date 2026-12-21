@@ -1,7 +1,7 @@
 /* ASA PWA Service Worker — offline + auto-update
  * Fixed: precache only existing files, robust install, index.html canonical
  */
-const CACHE_NAME = 'asa-cache-v17-unified-inventory';
+const CACHE_NAME = 'asa-cache-v18-ship-font-fix';
 const CORE = [
   './',
   './index.html',
@@ -35,16 +35,37 @@ const CORE = [
   './product-types.json',
   './equipment-templates.json',
   './product-history-media.json',
-  './pako.min.js'
+  './pako.min.js',
+  './products-meta.json',
+  './asa-ui-fix.js',
+  './asa-ship-patch.js',
+  './asa-json-loader.js'
 ];
 
 function injectFix(html) {
   if (!html) return html;
-  if (html.indexOf('asa-bootstrap-loaders') !== -1) return html;
-  if (html.indexOf('asa-data-loader.js') !== -1 && html.indexOf('asa-config-loader.js') !== -1) return html;
-  var tag = '<script src="./inventory-loader.js" defer></script><script src="./asa-fix.js" defer></script><script src="./asa-data-loader.js" defer></script><script src="./asa-config-loader.js" defer></script>\n';
-  if (html.indexOf('</body>') !== -1) return html.replace('</body>', tag + '</body>');
-  return html + tag;
+  var tags = '';
+  if (html.indexOf('asa-ui-fix.js') === -1) {
+    tags += '<script src="./asa-ui-fix.js" defer><\/script>\n';
+  }
+  if (html.indexOf('asa-ship-patch.js') === -1) {
+    tags += '<script src="./asa-ship-patch.js" defer><\/script>\n';
+  }
+  if (html.indexOf('asa-json-loader.js') === -1) {
+    tags += '<script src="./asa-json-loader.js" defer><\/script>\n';
+  }
+  if (html.indexOf('asa-data-loader.js') === -1) {
+    tags += '<script src="./asa-data-loader.js" defer><\/script>\n';
+  }
+  if (html.indexOf('asa-config-loader.js') === -1) {
+    tags += '<script src="./asa-config-loader.js" defer><\/script>\n';
+  }
+  if (html.indexOf('inventory-loader.js') === -1) {
+    tags += '<script src="./inventory-loader.js" defer><\/script>\n';
+  }
+  if (!tags) return html;
+  if (html.indexOf('</body>') !== -1) return html.replace('</body>', tags + '</body>');
+  return html + tags;
 }
 
 self.addEventListener('install', (event) => {
