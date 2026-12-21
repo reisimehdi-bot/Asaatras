@@ -1,4 +1,4 @@
-/* ASA 7-JSON Loader v4 SAFE — products.json را روی کل جدول merge نمی‌کند */
+/* ASA 7-JSON Loader v5 — support-logic first */
 (function () {
   'use strict';
   if (window.__ASA_7JSON_LOADER__) return;
@@ -79,14 +79,13 @@
     });
   }
 
-  function bootShipSafe() {
+  function bootLogic() {
     if (shipBooted) return;
     shipBooted = true;
     setTimeout(function () {
-      try {
-        if (typeof window.ASA_APPLY_SHIP_PATCH === 'function') window.ASA_APPLY_SHIP_PATCH();
-      } catch (e) {}
-    }, 1600);
+      try { if (typeof window.ASA_APPLY_SUPPORT_LOGIC === 'function') window.ASA_APPLY_SUPPORT_LOGIC(); } catch (e) {}
+      try { if (typeof window.ASA_APPLY_SHIP_PATCH === 'function') window.ASA_APPLY_SHIP_PATCH(); } catch (e) {}
+    }, 1800);
   }
 
   function applyData(name, data, cfg) {
@@ -98,10 +97,9 @@
         window.ASA_INVENTORY = data;
       }
       if (name === 'products') {
-        // فقط نگه می‌داریم — applyProducts کامل را صدا نمی‌زنیم تا نام کارفرماها خراب نشود
         window.ASA_PRODUCTS = data;
         window.__ASA_REMOTE_PRODUCTS = data;
-        bootShipSafe();
+        bootLogic();
       }
       if (name === 'equipment') {
         window.ASA_EQUIPMENT = data;
@@ -136,7 +134,9 @@
   }
 
   function loadAll() {
-    return loadScriptOnce('./asa-ship-safe.js')
+    return loadScriptOnce('./asa-support-logic.js')
+      .then(function () { return loadScriptOnce(REPOS[1] + 'asa-support-logic.js'); })
+      .then(function () { return loadScriptOnce('./asa-ship-safe.js'); })
       .then(function () { return loadScriptOnce(REPOS[1] + 'asa-ship-safe.js'); })
       .then(function () {
         return Promise.all(Object.keys(FILES).map(function (n) { return loadOne(n, FILES[n]); }));
@@ -144,7 +144,7 @@
       .then(function () {
         window.ASA7.ready = true;
         try { window.dispatchEvent(new CustomEvent('asa7-ready', { detail: window.ASA7.data })); } catch (e) {}
-        console.log('[ASA7] ready v4 safe', window.ASA7.loaded);
+        console.log('[ASA7] ready v5', window.ASA7.loaded);
       });
   }
 
