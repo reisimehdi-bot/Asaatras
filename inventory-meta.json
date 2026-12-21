@@ -1,0 +1,222 @@
+{
+  "version": "2026.12.20-inventory-meta-v1",
+  "updatedAt": "2026-12-20",
+  "note_fa": "سرستون‌ها، شاخه‌ها و فیلترهای تب انبار — فقط این فایل را برای تغییر نام ستون/شاخه/فیلتر ویرایش کنید",
+  "label_fa": "انبار",
+  "columns": [
+    {
+      "key": "code",
+      "label": "کد کالا",
+      "visible": true
+    },
+    {
+      "key": "title",
+      "label": "عنوان کالا",
+      "visible": true
+    },
+    {
+      "key": "faName",
+      "label": "نام فارسی",
+      "visible": true
+    },
+    {
+      "key": "group",
+      "label": "گروه کالا",
+      "visible": true
+    },
+    {
+      "key": "family",
+      "label": "خانواده فنی",
+      "visible": true
+    },
+    {
+      "key": "stock",
+      "label": "موجودی",
+      "visible": true
+    },
+    {
+      "key": "unit",
+      "label": "واحد",
+      "visible": true
+    },
+    {
+      "key": "price",
+      "label": "قیمت واحد",
+      "visible": true
+    },
+    {
+      "key": "maker",
+      "label": "تولیدکننده",
+      "visible": true
+    },
+    {
+      "key": "commercial",
+      "label": "کد تجاری",
+      "visible": true
+    },
+    {
+      "key": "spec",
+      "label": "مشخصات اصلی",
+      "visible": true
+    }
+  ],
+  "groups": [
+    "IC",
+    "Diode",
+    "Capacitor",
+    "RESISTOR",
+    "Sensor",
+    "Source",
+    "Mosfet",
+    "Transistor",
+    "Crystal",
+    "PIN Header",
+    "Connector",
+    "Dip Switch",
+    "Ferrite",
+    "Inductor",
+    "LED",
+    "Relay",
+    "PCB",
+    "Filter",
+    "FUSE",
+    "Switch",
+    "Varistor",
+    "Battery",
+    "Lamp",
+    "Wire",
+    "پتانسیومتر / ولوم",
+    "Regulator",
+    "PCS",
+    "Hardware/consumable",
+    "پیچ و مهره",
+    "اورینگ و آب‌بندی",
+    "شیشه و اپتیک",
+    "بدنه و پوسته",
+    "قطعات مکانیکی",
+    "قطعات مکانیکی تورچ",
+    "کالای مصرفی کارگاه",
+    "ابزار دستی",
+    "لوازم برق",
+    "بسته‌بندی",
+    "ایمنی و پوشاک کار",
+    "حلال و رنگ",
+    "لوازم کامپیوتر",
+    "لوازم اداری",
+    "ابزار برش و ساب",
+    "ابزار ضدالکتریسیته ساکن",
+    "ابزار پنوماتیک",
+    "لوازم لحیم‌کاری",
+    "پراب و ابزار اندازه‌گیری",
+    "ابزار مصرفی",
+    "رنگ پودری",
+    "مصرفی",
+    "Mechanical / Assembly",
+    "Consumable / Workshop Supply"
+  ],
+  "groupFamilies": {
+    "IC": [
+      "PWM Controller IC",
+      "32-bit ARM Cortex-M3 Microcontroller",
+      "Integrated Circuit",
+      "Precision Voltage Reference"
+    ],
+    "Diode": [
+      "TVS / ESD Protection Diode",
+      "Zener Diode",
+      "Schottky Barrier Diode",
+      "Schottky Dual Diode"
+    ],
+    "Capacitor": [
+      "Ceramic MLCC Capacitor SMD",
+      "Ceramic MLCC Capacitor DIP",
+      "Aluminum Electrolytic Capacitor SMD",
+      "Aluminum Electrolytic Capacitor",
+      "Capacitor SMD",
+      "Capacitor DIP"
+    ],
+    "RESISTOR": [
+      "Resistor SMD",
+      "Resistor DIP",
+      "Resistor"
+    ],
+    "Connector": [
+      "Connector - Wire-to-Board / Header",
+      "Pin Header / Female Header",
+      "Connector - DC Power Jack",
+      "Connector - Terminal Block"
+    ],
+    "پیچ و مهره": [
+      "Fastener - Screw / Nut / Washer"
+    ],
+    "شیشه و اپتیک": [
+      "Mechanical Part",
+      "Deep UV LED Light Source"
+    ],
+    "قطعات مکانیکی": [
+      "Mechanical Part"
+    ],
+    "قطعات مکانیکی تورچ": [
+      "Mechanical - Flame/Torch Assembly"
+    ],
+    "کالای مصرفی کارگاه": [
+      "Consumable / Workshop Supply",
+      "Adhesive - General",
+      "Solvent / Thinner / Cleaner",
+      "Packaging Material"
+    ],
+    "ابزار دستی": [
+      "Hand Tool",
+      "Cutting / Abrasive Tool Consumable"
+    ],
+    "لوازم برق": [
+      "Electrical Installation Material"
+    ],
+    "بسته‌بندی": [
+      "Packaging Material"
+    ],
+    "حلال و رنگ": [
+      "Solvent / Thinner / Cleaner"
+    ],
+    "لوازم لحیم‌کاری": [
+      "Tool - Electronics Workbench"
+    ],
+    "بدنه و پوسته": [
+      "Mechanical Part"
+    ],
+    "اورینگ و آب‌بندی": [
+      "Mechanical Part"
+    ],
+    "مصرفی": [
+      "Consumable / Workshop Supply"
+    ],
+    "Mechanical / Assembly": [
+      "Mechanical Part"
+    ],
+    "Consumable / Workshop Supply": [
+      "Consumable / Workshop Supply"
+    ]
+  },
+  "filters": {
+    "byGroup": true,
+    "byFamily": true,
+    "byMaker": true,
+    "byStock": true,
+    "searchKeys": [
+      "code",
+      "title",
+      "faName",
+      "commercial",
+      "keywords",
+      "maker",
+      "spec"
+    ]
+  },
+  "how_to_fa": [
+    "تغییر نام ستون: فقط label را عوض کنید.",
+    "مخفی کردن ستون: visible را false کنید.",
+    "ترتیب ستون‌ها همان ترتیب این لیست است.",
+    "برای افزودن گروه: به groups یک رشته اضافه کنید.",
+    "برای خانواده فنی: در groupFamilies زیر گروه مربوطه اضافه کنید."
+  ]
+}
