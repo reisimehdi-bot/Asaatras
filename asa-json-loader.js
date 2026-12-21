@@ -1,4 +1,4 @@
-/* ASA 7-JSON Loader v3 STABLE — یک‌بار اعمال، بدون پرش جدول */
+/* ASA 7-JSON Loader v4 SAFE — products.json را روی کل جدول merge نمی‌کند */
 (function () {
   'use strict';
   if (window.__ASA_7JSON_LOADER__) return;
@@ -19,10 +19,9 @@
     remaining: { file: 'app-remaining.json', large: true, event: 'asa-remaining-updated' }
   };
   window.ASA7 = window.ASA7 || { data: {}, ready: false, loaded: {} };
-  var productsApplied = false;
+  var shipBooted = false;
 
   function stripBOM(t) { return (t && t.charCodeAt(0) === 0xFEFF) ? t.slice(1) : t; }
-
   function urlsFor(name) {
     var out = [];
     REPOS.forEach(function (b) {
@@ -31,7 +30,6 @@
     });
     return out;
   }
-
   function fetchText(url, ms) {
     var ctl = null, timer = null;
     try {
@@ -52,16 +50,13 @@
         throw e;
       });
   }
-
   function raceOk(urls, ms) {
     return new Promise(function (resolve, reject) {
       var left = urls.length, errs = [], done = false;
       if (!left) return reject(new Error('no urls'));
       urls.forEach(function (u) {
         fetchText(u, ms).then(function (t) {
-          if (done) return;
-          done = true;
-          resolve({ url: u, text: t });
+          if (done) return; done = true; resolve({ url: u, text: t });
         }, function (e) {
           errs.push(String(e && e.message || e));
           if (--left <= 0 && !done) reject(new Error(errs[0] || 'fail'));
@@ -69,7 +64,6 @@
       });
     });
   }
-
   function loadScriptOnce(src) {
     return new Promise(function (resolve) {
       try {
@@ -85,30 +79,14 @@
     });
   }
 
-  function applyProductsOnce(data) {
-    if (!data || !data.items) return;
-    window.ASA_PRODUCTS = data;
-    window.__ASA_REMOTE_PRODUCTS = data;
-    if (productsApplied) return;
-    productsApplied = true;
-
-    function doApply() {
+  function bootShipSafe() {
+    if (shipBooted) return;
+    shipBooted = true;
+    setTimeout(function () {
       try {
-        if (typeof applyProducts === 'function') applyProducts(data, true);
-        else if (typeof window.applyProducts === 'function') window.applyProducts(data, true);
-      } catch (e) {
-        console.warn('[ASA7] applyProducts', e);
-      }
-      try {
-        if (typeof window.ASA_DEDUPE_SHIP === 'function') window.ASA_DEDUPE_SHIP();
+        if (typeof window.ASA_APPLY_SHIP_PATCH === 'function') window.ASA_APPLY_SHIP_PATCH();
       } catch (e) {}
-      try {
-        if (typeof renderTracking === 'function') renderTracking();
-      } catch (e) {}
-      console.log('[ASA7] products locked', data.items.length);
-    }
-
-    setTimeout(doApply, 1200);
+    }, 1600);
   }
 
   function applyData(name, data, cfg) {
@@ -119,7 +97,12 @@
         window.ITEMS = data.items;
         window.ASA_INVENTORY = data;
       }
-      if (name === 'products') applyProductsOnce(data);
+      if (name === 'products') {
+        // فقط نگه می‌داریم — applyProducts کامل را صدا نمی‌زنیم تا نام کارفرماها خراب نشود
+        window.ASA_PRODUCTS = data;
+        window.__ASA_REMOTE_PRODUCTS = data;
+        bootShipSafe();
+      }
       if (name === 'equipment') {
         window.ASA_EQUIPMENT = data;
         try { localStorage.setItem('rsfl_equipment_inventory_v2', JSON.stringify(data.items || data)); } catch (e) {}
@@ -153,15 +136,15 @@
   }
 
   function loadAll() {
-    return loadScriptOnce('./asa-dedupe-ship.js')
-      .then(function () { return loadScriptOnce(REPOS[1] + 'asa-dedupe-ship.js'); })
+    return loadScriptOnce('./asa-ship-safe.js')
+      .then(function () { return loadScriptOnce(REPOS[1] + 'asa-ship-safe.js'); })
       .then(function () {
         return Promise.all(Object.keys(FILES).map(function (n) { return loadOne(n, FILES[n]); }));
       })
       .then(function () {
         window.ASA7.ready = true;
         try { window.dispatchEvent(new CustomEvent('asa7-ready', { detail: window.ASA7.data })); } catch (e) {}
-        console.log('[ASA7] ready stable', window.ASA7.loaded);
+        console.log('[ASA7] ready v4 safe', window.ASA7.loaded);
       });
   }
 
