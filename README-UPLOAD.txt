@@ -1,22 +1,16 @@
-پک تمیز آپلود از صفر — reisimehdi-bot/Asaatras
-================================================
+پک نهایی — لودر قوی وابسته به هاب
+================================
+تغییر روی گیت‌هاب → بعد از رفرش در سایت دیده می‌شود.
 
-قبل از آپلود:
-1) در گیت‌هاب همه فایل‌های قدیمی main را حذف کنید (یا ریپو را خالی کنید)
-2) کل محتویات این ZIP را در ریشهٔ main آپلود کنید
+asa-json-loader.js v7:
+- products/inventory/equipment را از هاب می‌خواند و روی جدول اعمال می‌کند
+- cache: no-store + bust
+- از کنسول: ASA_RELOAD_FROM_HUB()
 
-فایل‌های کلیدی:
-- asa-boot.js          قفل فقط روی همین ریپو (ریپوی دوم مسدود)
-- asa-json-loader.js   لودر قوی JSON + Stage-A فشرده (pako)
-- asa-support-logic.js پشتیبانی ≠ ارسال جدید
-- asa-ship-safe.js     فقط ۱ امانی
-- products.json        ۳۸۲ قلم — فقط ۱ sendDate امانی
-- inventory/equipment + meta + app-remaining
-- index.html           بدون reisimehdidw-2
-- pako.min.js          برای دادهٔ فشرده
-- sw.js                کش v23
+sw.js v24:
+- فایل‌های .json همیشه از شبکه (نه کش قدیمی)
 
-بعد از آپلود:
+بعد از آپلود یک‌بار:
 localStorage.clear();
 navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>x.unregister()));
 caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)));

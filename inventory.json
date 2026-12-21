@@ -5,16 +5,16 @@
   "totalItems": 693,
   "items": [
     {
-      "code": "2000-ICS-00001",
-      "group": "I0C",
-      "family": "PWM Contr00oller",
-      "faName": "آی‌سی کنترلر0000 PWM دو خروجی (TL000494)",
-      "spec": "PWM Controller / Dual Output0 / 40V@200mA0 / 30000kHz / -40~+805°C",00
-      "commercial": "TL494ID(R0)",
+      "code": "2000-ICS-0001",
+      "group": "IC",
+      "family": "PWM Controller",
+      "faName": "آی‌سی کنترلر PWM دو خروجی (TL494)",
+      "spec": "PWM Controller / Dual Output / 40V@200mA / 300kHz / -40~+85°C",
+      "commercial": "TL494ID(R)",
       "maker": "onsemi",
       "unit": "عدد",
       "desc": "PWM Controller",
-      "keywords": "2000-ICS-0001 | ICs TL494ID/SMD | آی‌سی کنترلر PWM دو خروجی (TL494) | PWM Controller | TL494ID(R) | IC | کنترلر PWM | آی پچگش کنترلر",
+      "keywords": "2000-ICS-0001 | ICs TL494ID/SMD | آی‌سی کنترلر PWM دو خروجی (TL494) | PWM Controller | TL494ID(R) | IC | کنترلر PWM | آی سی کنترلر",
       "title": "ICs TL494ID/SMD",
       "stock": 237,
       "price": 204000,
