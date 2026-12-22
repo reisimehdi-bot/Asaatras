@@ -1,5 +1,5 @@
-/* ASA SW v28 — unified loader */
-const CACHE_NAME = 'asa-cache-v31-data';
+/* ASA SW v32 — unified loader */
+const CACHE_NAME = 'asa-cache-v32-data';
 const CORE = [
   './inventory.json','./products.json','./equipment.json','./app-remaining.json',
   './inventory-meta.json','./products-meta.json','./equipment-meta.json',

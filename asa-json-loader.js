@@ -8,7 +8,8 @@
  */
 (function () {
   'use strict';
-  if (window.__ASA_JSON_LOADER_V11__) return;
+  if (window.__ASA_JSON_LOADER_V12__) return;
+  window.__ASA_JSON_LOADER_V12__ = 1;
   window.__ASA_JSON_LOADER_V11__ = 1;
   // سازگاری با فلگ‌های قدیمی تا استاب‌ها و کد قدیمی قفل نشوند
   window.__ASA_JSON_LOADER_V10__ = 1;
@@ -37,7 +38,7 @@
     remaining:     { file: 'app-remaining.json', large: true,  event: 'asa-remaining-updated',      apply: 'remaining' }
   };
 
-  window.ASA7 = window.ASA7 || { data: {}, ready: false, loaded: {}, source: {}, version: 'v11', errors: {} };
+  window.ASA7 = window.ASA7 || { data: {}, ready: false, loaded: {}, source: {}, version: 'v12', errors: {} };
   var pendingProducts = null;
   var applyAttempts = 0;
 
@@ -66,7 +67,7 @@
       }
     } catch (e) {}
     // cache-bust: always unique; version added later if known
-    var bust = '_asa=' + Date.now() + '&loader=v11';
+    var bust = '_asa=' + Date.now() + '&loader=v12';
     var u = url + (url.indexOf('?') > -1 ? '&' : '?') + bust;
     return fetch(u, { cache: 'no-store', credentials: 'omit', signal: ctl ? ctl.signal : undefined })
       .then(function (r) {
@@ -90,7 +91,7 @@
     // gzip sibling of first url
     try {
       var base = urls[0].split('?')[0];
-      var url = base + '.gz?_asa=' + Date.now() + '&loader=v11';
+      var url = base + '.gz?_asa=' + Date.now() + '&loader=v12';
       var r = await fetch(url, { cache: 'no-store' });
       if (!r.ok) throw last || new Error('gzip HTTP ' + r.status);
       var bytes = new Uint8Array(await r.arrayBuffer());
@@ -140,16 +141,16 @@
     if (!data || typeof data !== 'object') throw new Error(name + ' not object');
     if (name === 'inventory' || name === 'products' || name === 'equipment') {
       if (!Array.isArray(data.items)) throw new Error(name + ' missing items[]');
-      if (data.items.length === 0) console.warn('[ASA11] warning', name, 'items empty');
+      if (data.items.length === 0) console.warn('[ASA12] warning', name, 'items empty');
       // soft check totalItems
       if (typeof data.totalItems === 'number' && data.totalItems !== data.items.length) {
-        console.warn('[ASA11]', name, 'totalItems', data.totalItems, '!= items.length', data.items.length, '→ correcting');
+        console.warn('[ASA12]', name, 'totalItems', data.totalItems, '!= items.length', data.items.length, '→ correcting');
         data.totalItems = data.items.length;
       }
     }
     if (name === 'inventoryMeta' || name === 'productsMeta' || name === 'equipmentMeta') {
       if (!data.version && !data.columns && !data.filters) {
-        console.warn('[ASA11] meta looks sparse', name, Object.keys(data));
+        console.warn('[ASA12] meta looks sparse', name, Object.keys(data));
       }
     }
     return true;
@@ -197,19 +198,19 @@
         filters: data.filters
       };
     } catch (e) {}
-    console.log('[ASA11] inventory-meta applied', data.version, 'groups', (data.groups || []).length, 'families', Object.keys(data.groupFamilies || {}).length);
+    console.log('[ASA12] inventory-meta applied', data.version, 'groups', (data.groups || []).length, 'families', Object.keys(data.groupFamilies || {}).length);
   }
 
   function applyProductsMeta(data) {
     window.ASA_PRODUCTS_META = data;
     window.__ASA_PRODUCTS_META = data;
-    console.log('[ASA11] products-meta applied', data.version);
+    console.log('[ASA12] products-meta applied', data.version);
   }
 
   function applyEquipmentMeta(data) {
     window.ASA_EQUIPMENT_META = data;
     window.__ASA_EQUIPMENT_META = data;
-    console.log('[ASA11] equipment-meta applied', data.version);
+    console.log('[ASA12] equipment-meta applied', data.version);
   }
 
   function applyInventory(data) {
@@ -251,7 +252,7 @@
 
     var custs = getCusts();
     if (!custs) {
-      console.log('[ASA11] TRACKING not ready — defer products apply');
+      console.log('[ASA12] TRACKING not ready — defer products apply');
       return false;
     }
 
@@ -259,7 +260,7 @@
       if (typeof applyProducts === 'function') applyProducts(data, true);
       else if (typeof window.applyProducts === 'function') window.applyProducts(data, true);
     } catch (e) {
-      console.warn('[ASA11] applyProducts', e);
+      console.warn('[ASA12] applyProducts', e);
     }
 
     try {
@@ -277,7 +278,7 @@
     try { if (typeof renderTracking === 'function') renderTracking(); } catch (e) {}
     try { if (typeof updateTrackingStats === 'function') updateTrackingStats(); } catch (e) {}
 
-    console.log('[ASA11] products applied', data.items.length, 'src=', window.ASA7.source.products || '');
+    console.log('[ASA12] products applied', data.items.length, 'src=', window.ASA7.source.products || '');
     return true;
   }
 
@@ -309,7 +310,7 @@
       if (cfg.apply === 'equipmentMeta') applyEquipmentMeta(data);
       if (cfg.apply === 'remaining') applyRemaining(data);
     } catch (e) {
-      console.warn('[ASA11] apply error', name, e);
+      console.warn('[ASA12] apply error', name, e);
       window.ASA7.errors[name] = String(e && e.message || e);
     }
     try { window.dispatchEvent(new CustomEvent(cfg.event, { detail: data })); } catch (e) {}
@@ -323,11 +324,11 @@
       var data = tryParse(res.text, cfg.file);
       validateData(name, data);
       // if version present, log it (bust already unique)
-      if (data.version) console.log('[ASA11] loaded', name, 'version=', data.version, 'from', res.url.split('?')[0]);
+      if (data.version) console.log('[ASA12] loaded', name, 'version=', data.version, 'from', res.url.split('?')[0]);
       applyData(name, data, cfg, res.url);
       return data;
     }).catch(function (err) {
-      console.warn('[ASA11] FAIL', name, 'attempt', attempt, err && err.message);
+      console.warn('[ASA12] FAIL', name, 'attempt', attempt, err && err.message);
       window.ASA7.errors[name] = String(err && err.message || err);
       if (attempt < 8) {
         return new Promise(function (resolve) {
@@ -342,17 +343,17 @@
   function clearStaleLS() {
     try {
       localStorage.removeItem('trk_customers_v1');
-      console.log('[ASA11] cleared trk_customers_v1');
+      console.log('[ASA12] cleared trk_customers_v1');
     } catch (e) {}
   }
 
   function loadAll() {
     clearStaleLS();
     if (window.ASA_REPOS_LOCKED && window.ASA_REPOS_LOCKED.length) REPOS = window.ASA_REPOS_LOCKED.slice();
-    console.log('[ASA11] start load REPOS=', REPOS);
+    console.log('[ASA12] start load REPOS=', REPOS);
     return Promise.all(Object.keys(FILES).map(function (n) { return loadOne(n, FILES[n]); })).then(function (results) {
       window.ASA7.ready = results.filter(Boolean).length >= 3; // at least core data
-      console.log('[ASA11] done loaded=', window.ASA7.loaded, 'errors=', window.ASA7.errors, 'sources=', window.ASA7.source);
+      console.log('[ASA12] done loaded=', window.ASA7.loaded, 'errors=', window.ASA7.errors, 'sources=', window.ASA7.source);
       setTimeout(function () {
         try { if (typeof renderTracking === 'function') renderTracking(); } catch (e) {}
         try { if (typeof updateTrackingStats === 'function') updateTrackingStats(); } catch (e) {}
@@ -372,7 +373,7 @@
   // diagnostic helper
   window.ASA_LOADER_STATUS = function () {
     return JSON.parse(JSON.stringify({
-      version: 'v11',
+      version: 'v12',
       loaded: window.ASA7.loaded,
       source: window.ASA7.source,
       errors: window.ASA7.errors,
