@@ -1,0 +1,1 @@
+/* stub */(function(){window.__ASA_INV_LOADER__=1;})();
