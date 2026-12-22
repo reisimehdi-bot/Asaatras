@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#c47820"/>
+  <rect x="40" y="40" width="432" height="432" rx="72" fill="#fffcf7"/>
+  <text x="256" y="300" text-anchor="middle" font-family="Tahoma,Arial" font-size="140" font-weight="bold" fill="#c47820">آسا</text>
+</svg>

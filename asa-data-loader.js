@@ -1,0 +1,1 @@
+/* stub — data via asa-json-loader */(function(){window.__ASA_DATA_LOADER_V4__=1;window.__ASA_DATA_LOADER_V3_SYNC__=1;})();
