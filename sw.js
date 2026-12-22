@@ -1,15 +1,22 @@
-/* ASA SW v25 — force-hub inject */
-const CACHE_NAME = 'asa-cache-v27-data';
-const CORE = ['./inventory.json','./products.json','./equipment.json','./app-remaining.json','./inventory-meta.json','./products-meta.json','./equipment-meta.json','./inventory.json.gz','./products.json.gz','./equipment.json.gz','./app-remaining.json.gz','./', './index.html', './asa-boot.js', './asa-json-loader.js', './asa-force-hub.js', './asa-support-logic.js', './asa-ship-safe.js', './pako.min.js'];
+/* ASA SW v27 — unified loader */
+const CACHE_NAME = 'asa-cache-v29-data';
+const CORE = [
+  './inventory.json','./products.json','./equipment.json','./app-remaining.json',
+  './inventory-meta.json','./products-meta.json','./equipment-meta.json',
+  './', './index.html',
+  './asa-boot.js', './asa-json-loader.js',
+  './asa-force-hub.js', './asa-support-logic.js', './asa-ship-safe.js',
+  './pako.min.js'
+];
 
 function injectFix(html) {
   if (!html) return html;
   var tags = '';
   if (html.indexOf('asa-boot.js') === -1) tags += '<script src="./asa-boot.js"><\/script>\n';
-  if (html.indexOf('asa-force-hub.js') === -1) tags += '<script src="./asa-force-hub.js" defer><\/script>\n';
-  if (html.indexOf('asa-support-logic.js') === -1) tags += '<script src="./asa-support-logic.js" defer><\/script>\n';
   if (html.indexOf('asa-json-loader.js') === -1) tags += '<script src="./asa-json-loader.js" defer><\/script>\n';
+  if (html.indexOf('asa-support-logic.js') === -1) tags += '<script src="./asa-support-logic.js" defer><\/script>\n';
   if (html.indexOf('asa-ship-safe.js') === -1) tags += '<script src="./asa-ship-safe.js" defer><\/script>\n';
+  if (html.indexOf('asa-force-hub.js') === -1) tags += '<script src="./asa-force-hub.js" defer><\/script>\n';
   if (!tags) return html;
   if (html.indexOf('</body>') !== -1) return html.replace('</body>', tags + '</body>');
   return html + tags;
@@ -44,6 +51,7 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = req.url || '';
 
+  // JSON and critical loaders: always network first (no stale cache)
   if (/\.json(\?|$)/i.test(url) || /asa-(json-loader|force-hub|support-logic|ship-safe|boot)\.js/i.test(url)) {
     e.respondWith(
       fetch(new Request(url, { cache: 'no-store' })).catch(function () {
@@ -54,43 +62,29 @@ self.addEventListener('fetch', function (e) {
   }
 
   if (url.endsWith('/') || url.endsWith('/index.html') ||
-      (url.indexOf('/Asaatras') !== -1 && !url.split('/').pop().includes('.'))) {
+      (url.indexOf('/Asaatras') !== -1 && (url.endsWith('.html') || url.indexOf('index') !== -1))) {
     e.respondWith(
-      fetch(req).then(function (res) {
-        if (!res || !res.ok) {
-          return caches.match(req).then(function (c) { return c || caches.match('./index.html') || res; });
-        }
-        var ct = res.headers.get('content-type') || '';
-        if (ct.indexOf('text/html') === -1) return res;
-        return res.text().then(function (html) {
-          return new Response(injectFix(html), {
-            status: res.status,
-            headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' }
+      fetch(req).then(function (r) {
+        if (!r || !r.ok) return caches.match(req);
+        return r.text().then(function (html) {
+          var fixed = injectFix(html);
+          return new Response(fixed, {
+            status: r.status,
+            statusText: r.statusText,
+            headers: r.headers
           });
         });
-      }).catch(function () {
-        return caches.match('./index.html').then(function (c) {
-          if (!c) return new Response('offline', { status: 503 });
-          return c.text().then(function (html) {
-            return new Response(injectFix(html), {
-              status: 200,
-              headers: { 'Content-Type': 'text/html; charset=utf-8' }
-            });
-          });
-        });
-      })
+      }).catch(function () { return caches.match(req); })
     );
     return;
   }
 
   e.respondWith(
-    fetch(req).then(function (res) {
-      if (res && res.ok && res.type === 'basic') {
-        var clone = res.clone();
-        caches.open(CACHE_NAME).then(function (c) { c.put(req, clone); }).catch(function () {});
-      }
-      return res;
-    }).catch(function () { return caches.match(req); })
+    caches.match(req).then(function (cached) {
+      return cached || fetch(req).then(function (r) {
+        return r;
+      }).catch(function () { return cached; });
+    })
   );
 });
 

@@ -32,7 +32,8 @@
       return false;
     }
 
-    var serial = 'RS-FL3100H-003-UI-0010';
+    var serial = 'RS-FL3100H-U-003-0010';
+    var serialAlts = ['RS-FL3100H-U-003-0010','RS-FL3100H-003-UI-0010','RS-FL3100H-003-U-0010','RS-FL3100H-UI-003-0010'];
     var amani = null;
     data.items.forEach(function (it) {
       if (it && String(it.serial || '') === serial) amani = it;

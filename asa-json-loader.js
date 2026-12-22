@@ -1,34 +1,49 @@
-/* ASA 7-JSON Loader v8 — صبر تا TRACKING آماده شود، بعد چندبار اعمال از هاب */
+/* ASA Unified JSON Loader v10
+ * یک لودر واحد — اولویت با فایل محلی کنار index، بعد گیت‌هاب
+ * تغییرات products/inventory/equipment/remaining را با کش‌باست و پاک‌سازی LS اعمال می‌کند
+ */
 (function () {
   'use strict';
-  if (window.__ASA_7JSON_LOADER_V8__) return;
+  if (window.__ASA_JSON_LOADER_V10__) return;
+  window.__ASA_JSON_LOADER_V10__ = 1;
   window.__ASA_7JSON_LOADER_V8__ = 1;
-  window.__ASA_7JSON_LOADER_V7__ = 1;
   window.__ASA_7JSON_LOADER__ = 1;
+  window.__ASA_DATA_LOADER_V4__ = 1;
+  window.__ASA_DATA_LOADER_V3_SYNC__ = 1;
+  window.__ASA_CONFIG_LOADER_V2__ = 1;
+  window.__ASA_INV_LOADER__ = 1;
 
-  var REPOS = ['./'];
+  var REPOS = (window.ASA_REPOS_LOCKED && window.ASA_REPOS_LOCKED.length)
+    ? window.ASA_REPOS_LOCKED.slice()
+    : [
+        './',
+        'https://cdn.jsdelivr.net/gh/reisimehdi-bot/Asaatras@main/',
+        'https://raw.githubusercontent.com/reisimehdi-bot/Asaatras/main/'
+      ];
+
   var FILES = {
-    inventory: { file: 'inventory.json', large: true, event: 'asa-inventory-updated', apply: 'inventory' },
-    inventoryMeta: { file: 'inventory-meta.json', event: 'asa-inventory-meta-updated' },
-    products: { file: 'products.json', large: true, event: 'asa-products-updated', apply: 'products' },
-    productsMeta: { file: 'products-meta.json', event: 'asa-products-meta-updated' },
-    equipment: { file: 'equipment.json', large: true, event: 'asa-equipment-updated', apply: 'equipment' },
-    equipmentMeta: { file: 'equipment-meta.json', event: 'asa-equipment-meta-updated' },
-    remaining: { file: 'app-remaining.json', large: true, event: 'asa-remaining-updated', apply: 'remaining' }
+    inventory:     { file: 'inventory.json',     large: true,  event: 'asa-inventory-updated',      apply: 'inventory' },
+    inventoryMeta: { file: 'inventory-meta.json', large: false, event: 'asa-inventory-meta-updated' },
+    products:      { file: 'products.json',      large: true,  event: 'asa-products-updated',       apply: 'products' },
+    productsMeta:  { file: 'products-meta.json',  large: false, event: 'asa-products-meta-updated' },
+    equipment:     { file: 'equipment.json',     large: true,  event: 'asa-equipment-updated',      apply: 'equipment' },
+    equipmentMeta: { file: 'equipment-meta.json', large: false, event: 'asa-equipment-meta-updated' },
+    remaining:     { file: 'app-remaining.json', large: true,  event: 'asa-remaining-updated',      apply: 'remaining' }
   };
 
-  window.ASA7 = window.ASA7 || { data: {}, ready: false, loaded: {}, source: {}, version: 'v8' };
+  window.ASA7 = window.ASA7 || { data: {}, ready: false, loaded: {}, source: {}, version: 'v10' };
   var pendingProducts = null;
   var applyAttempts = 0;
 
-  function stripBOM(t) { return (t && t.charCodeAt(0) === 0xFEFF) ? t.slice(1) : t; }
+  function stripBOM(t) {
+    return (t && t.charCodeAt(0) === 0xFEFF) ? t.slice(1) : t;
+  }
 
   function urlsFor(name) {
     var out = [];
     REPOS.forEach(function (b) {
-      if (b === './') {
-        out.push('./' + name);
-      } else {
+      if (b === './') out.push('./' + name);
+      else {
         var base = b.slice(-1) === '/' ? b : b + '/';
         out.push(base + name);
       }
@@ -44,7 +59,7 @@
         timer = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, ms || 60000);
       }
     } catch (e) {}
-    var bust = '_asa=' + Date.now() + '&v=8';
+    var bust = '_asa=' + Date.now() + '&v=10';
     var u = url + (url.indexOf('?') > -1 ? '&' : '?') + bust;
     return fetch(u, { cache: 'no-store', credentials: 'omit', signal: ctl ? ctl.signal : undefined })
       .then(function (r) {
@@ -58,24 +73,29 @@
       });
   }
 
-  // Prefer the editable JSON in this deployment. Never race stale CDN copies.
   async function raceOk(urls, ms) {
     var last;
-    for (var i=0;i<urls.length;i++) {
-      try { return {url:urls[i],text:await fetchText(urls[i],ms)}; }
-      catch(e) { last=e; }
+    for (var i = 0; i < urls.length; i++) {
+      try {
+        return { url: urls[i], text: await fetchText(urls[i], ms) };
+      } catch (e) { last = e; }
     }
-    // Optional gzip sibling, used only when the JSON cannot be fetched.
-    var url=urls[0]+'.gz?_asa='+Date.now();
-    var r=await fetch(url,{cache:'no-store'});
-    if(!r.ok) throw last || new Error('gzip HTTP '+r.status);
-    var bytes=new Uint8Array(await r.arrayBuffer());
-    if(bytes[0]===31 && bytes[1]===139) {
-      if(!window.pako) throw new Error('pako missing');
-      return {url:url,text:window.pako.inflate(bytes,{to:'string'})};
+    // fallback gzip sibling of first local url
+    try {
+      var url = urls[0] + '.gz?_asa=' + Date.now();
+      var r = await fetch(url, { cache: 'no-store' });
+      if (!r.ok) throw last || new Error('gzip HTTP ' + r.status);
+      var bytes = new Uint8Array(await r.arrayBuffer());
+      if (bytes[0] === 31 && bytes[1] === 139) {
+        if (!window.pako) throw new Error('pako missing');
+        return { url: url, text: window.pako.inflate(bytes, { to: 'string' }) };
+      }
+      return { url: url, text: await r.text() };
+    } catch (e2) {
+      throw last || e2;
     }
-    return {url:url,text:await r.text()};
   }
+
   function tryParse(text) {
     text = stripBOM(String(text || '')).trim();
     if (!text) throw new Error('empty');
@@ -102,129 +122,29 @@
     return JSON.parse(stripBOM(pako.inflate(bytes, { to: 'string' })));
   }
 
-  function loadScriptOnce(src) {
-    return new Promise(function (resolve) {
-      try {
-        if (document.querySelector('script[data-asa-src="' + src + '"]')) return resolve();
-        var s = document.createElement('script');
-        s.src = src + (src.indexOf('?') > -1 ? '&' : '?') + '_t=' + Date.now();
-        s.async = true;
-        s.setAttribute('data-asa-src', src);
-        s.onload = function () { resolve(); };
-        s.onerror = function () { resolve(); };
-        document.head.appendChild(s);
-      } catch (e) { resolve(); }
-    });
+  // --- serial normalize (سری ۳: تایپ سپس سری) ---
+  function normalizeSerial(s) {
+    s = String(s || '').trim();
+    if (!s) return s;
+    var up = s.toUpperCase().replace(/\s+/g, '');
+    var m = up.match(/^(RS-FL3100H)-(\d{3})-(UI|IU|U|UIS)-(\d+)$/);
+    if (m) return m[1] + '-' + m[2] + '-' + m[3] + '-' + m[4];
+    m = up.match(/^(RS-FL3100H)-(UI|IU|U|UIS)-(\d{3})-(\d+)$/);
+    if (m) return m[1] + '-' + m[3] + '-' + m[2] + '-' + m[4];
+    return s;
   }
+  window.ASA_NORMALIZE_SERIAL = normalizeSerial;
 
   function getCusts() {
-    var c = null;
     try {
       if (typeof TRACKING_CUSTOMERS !== 'undefined' && Array.isArray(TRACKING_CUSTOMERS) && TRACKING_CUSTOMERS.length)
-        c = TRACKING_CUSTOMERS;
+        return TRACKING_CUSTOMERS;
     } catch (e) {}
-    if (!c || !c.length) {
-      try { c = window.__ASA_TRACKING_CUSTOMERS; } catch (e) {}
-    }
-    return (c && Array.isArray(c) && c.length) ? c : null;
-  }
-
-  function hasSerial(serial) {
-    var custs = getCusts();
-    if (!custs) return false;
-    serial = String(serial || '').trim();
-    for (var i = 0; i < custs.length; i++) {
-      var ps = custs[i].products || [];
-      for (var j = 0; j < ps.length; j++) {
-        if (String((ps[j] && ps[j].serial) || '').trim() === serial) return true;
-      }
-    }
-    return false;
-  }
-
-  function applyProductsFromHub(data) {
-    if (!data || !Array.isArray(data.items)) return false;
-    window.ASA_PRODUCTS = data;
-    window.__ASA_REMOTE_PRODUCTS = data;
-
-    var custs = getCusts();
-    if (!custs) {
-      console.log('[ASA7] TRACKING not ready yet — defer apply');
-      return false;
-    }
-
     try {
-      if (typeof applyProducts === 'function') applyProducts(data, true);
-      else if (typeof window.applyProducts === 'function') window.applyProducts(data, true);
-    } catch (e) {
-      console.warn('[ASA7] applyProducts', e);
-    }
-
-    // اطمینان از وجود سریال امانی حتی اگر applyProducts جا انداخت
-    try {
-      var amani = null;
-      data.items.forEach(function (it) {
-        if (it && String(it.serial || '').trim() === 'RS-FL3100H-003-UI-0010') amani = it;
-      });
-      if (amani && !hasSerial(amani.serial)) {
-        var name = String(amani.customer || 'فاز 14 سایت 2 کنگان');
-        var target = null;
-        for (var i = 0; i < custs.length; i++) {
-          if (String(custs[i].name || '') === name) { target = custs[i]; break; }
-        }
-        if (!target) {
-          target = { id: 'amani' + Date.now(), name: name, products: [] };
-          custs.push(target);
-        }
-        var row = {
-          serial: amani.serial,
-          customer: name,
-          dest: amani.dest || '',
-          sendDate: amani.sendDate || '1405/09/25',
-          svc: amani.svc || 'ارسال امانی — نصب جهت تست',
-          svcLabel: amani.svcLabel || 'ارسال امانی — نصب جهت تست',
-          status: 'امانی',
-          qty: 1,
-          history: amani.history || []
-        };
-        target.products = target.products || [];
-        target.products.push(row);
-        try { TRACKING_CUSTOMERS = custs; } catch (e) {}
-        try { window.__ASA_TRACKING_CUSTOMERS = custs; } catch (e) {}
-        console.log('[ASA7] forced insert amani serial');
-      }
-    } catch (e) {
-      console.warn('[ASA7] amani insert', e);
-    }
-
-    try { if (typeof window.ASA_APPLY_SUPPORT_LOGIC === 'function') window.ASA_APPLY_SUPPORT_LOGIC(); } catch (e) {}
-    try { if (typeof window.ASA_APPLY_SHIP_PATCH === 'function') window.ASA_APPLY_SHIP_PATCH(); } catch (e) {}
-    try { if (typeof __asaInvalidateTrackingSnapshot === 'function') __asaInvalidateTrackingSnapshot(); } catch (e) {}
-    try { if (typeof renderTracking === 'function') renderTracking(); } catch (e) {}
-    try { if (typeof updateTrackingStats === 'function') updateTrackingStats(); } catch (e) {}
-
-    console.log('[ASA7] products applied from hub', data.items.length, 'amani?', hasSerial('RS-FL3100H-003-UI-0010'));
-    return true;
-  }
-
-  function scheduleProductsApply(data) {
-    pendingProducts = data;
-    function tryApply() {
-      applyAttempts++;
-      var ok = applyProductsFromHub(pendingProducts);
-      if (!ok && applyAttempts < 20) {
-        setTimeout(tryApply, 1000);
-      } else if (ok) {
-        // یک‌بار دیگر بعد از ۳ ثانیه (اگر Stage-A دیرتر TRACKING را عوض کرد)
-        setTimeout(function () {
-          applyProductsFromHub(pendingProducts);
-        }, 3000);
-        setTimeout(function () {
-          applyProductsFromHub(pendingProducts);
-        }, 7000);
-      }
-    }
-    tryApply();
+      if (window.__ASA_TRACKING_CUSTOMERS && window.__ASA_TRACKING_CUSTOMERS.length)
+        return window.__ASA_TRACKING_CUSTOMERS;
+    } catch (e) {}
+    return null;
   }
 
   function applyInventory(data) {
@@ -234,6 +154,7 @@
       window.ITEMS = data.items;
       window.__ASA_EMBEDDED_DATA = data.items;
     }
+    try { window.dispatchEvent(new Event('asa-inventory-updated')); } catch (e) {}
   }
 
   function applyEquipment(data) {
@@ -248,6 +169,63 @@
     try { localStorage.setItem('asa_remote_costs_v1', JSON.stringify(data.data.costs)); } catch (e) {}
   }
 
+  function applyProductsFromHub(data) {
+    if (!data || !Array.isArray(data.items)) return false;
+    // normalize serials in place
+    data.items.forEach(function (it) {
+      if (it && it.serial) it.serial = normalizeSerial(it.serial);
+    });
+    window.ASA_PRODUCTS = data;
+    window.__ASA_REMOTE_PRODUCTS = data;
+
+    var custs = getCusts();
+    if (!custs) {
+      console.log('[ASA10] TRACKING not ready — defer');
+      return false;
+    }
+
+    try {
+      if (typeof applyProducts === 'function') applyProducts(data, true);
+      else if (typeof window.applyProducts === 'function') window.applyProducts(data, true);
+    } catch (e) {
+      console.warn('[ASA10] applyProducts', e);
+    }
+
+    // sync serials already in tracking
+    try {
+      custs.forEach(function (c) {
+        (c.products || []).forEach(function (p) {
+          if (p && p.serial) p.serial = normalizeSerial(p.serial);
+        });
+      });
+    } catch (e) {}
+
+    try { if (typeof window.ASA_APPLY_SUPPORT_LOGIC === 'function') window.ASA_APPLY_SUPPORT_LOGIC(); } catch (e) {}
+    try { if (typeof window.ASA_APPLY_SHIP_PATCH === 'function') window.ASA_APPLY_SHIP_PATCH(); } catch (e) {}
+    try { if (typeof window.ASA_APPLY_SHIP_PATCH_SAFE === 'function') window.ASA_APPLY_SHIP_PATCH_SAFE(); } catch (e) {}
+    try { if (typeof __asaInvalidateTrackingSnapshot === 'function') __asaInvalidateTrackingSnapshot(); } catch (e) {}
+    try { if (typeof renderTracking === 'function') renderTracking(); } catch (e) {}
+    try { if (typeof updateTrackingStats === 'function') updateTrackingStats(); } catch (e) {}
+
+    console.log('[ASA10] products applied', data.items.length, 'from', window.ASA7.source.products || '');
+    return true;
+  }
+
+  function scheduleProductsApply(data) {
+    pendingProducts = data;
+    function tryApply() {
+      applyAttempts++;
+      var ok = applyProductsFromHub(pendingProducts);
+      if (!ok && applyAttempts < 30) {
+        setTimeout(tryApply, 800);
+      } else if (ok) {
+        setTimeout(function () { applyProductsFromHub(pendingProducts); }, 2500);
+        setTimeout(function () { applyProductsFromHub(pendingProducts); }, 6000);
+      }
+    }
+    tryApply();
+  }
+
   function applyData(name, data, cfg, fromUrl) {
     window.ASA7.data[name] = data;
     window.ASA7.loaded[name] = true;
@@ -258,9 +236,10 @@
       if (cfg.apply === 'equipment') applyEquipment(data);
       if (cfg.apply === 'remaining') applyRemaining(data);
     } catch (e) {
-      console.warn('[ASA7] apply', name, e);
+      console.warn('[ASA10] apply', name, e);
     }
     try { window.dispatchEvent(new CustomEvent(cfg.event, { detail: data })); } catch (e) {}
+    try { window.dispatchEvent(new Event('asa-data-updated')); } catch (e) {}
   }
 
   function loadOne(name, cfg, attempt) {
@@ -272,25 +251,47 @@
       applyData(name, data, cfg, res.url);
       return data;
     }).catch(function (err) {
-      if (attempt < 12) {
+      if (attempt < 10) {
         return new Promise(function (resolve) {
-          setTimeout(function () { resolve(loadOne(name, cfg, attempt + 1)); }, Math.min(400 * Math.pow(1.4, attempt), 10000));
+          setTimeout(function () { resolve(loadOne(name, cfg, attempt + 1)); }, Math.min(400 * Math.pow(1.4, attempt), 8000));
         });
       }
-      console.warn('[ASA7] FAIL', name, err);
+      console.warn('[ASA10] FAIL', name, err && err.message);
       window.ASA7.loaded[name] = false;
       return null;
     });
   }
 
+  function clearStaleLS() {
+    try {
+      localStorage.removeItem('trk_customers_v1');
+      // equipment may be rebuilt from JSON
+      // do not wipe theme etc.
+      console.log('[ASA10] cleared trk_customers_v1 for fresh apply');
+    } catch (e) {}
+  }
+
   function loadAll() {
-    return Promise.all(Object.keys(FILES).map(function(n){return loadOne(n,FILES[n]);})).then(function(results){
-      window.ASA7.ready=results.every(Boolean);
-      console.log('[ASA7] data load',window.ASA7.loaded);
+    clearStaleLS();
+    // refresh REPOS if boot locked later
+    if (window.ASA_REPOS_LOCKED && window.ASA_REPOS_LOCKED.length) {
+      REPOS = window.ASA_REPOS_LOCKED.slice();
+    }
+    return Promise.all(Object.keys(FILES).map(function (n) { return loadOne(n, FILES[n]); })).then(function (results) {
+      window.ASA7.ready = results.every(Boolean);
+      console.log('[ASA10] load done', window.ASA7.loaded, window.ASA7.source);
+      setTimeout(function () {
+        try { if (typeof renderTracking === 'function') renderTracking(); } catch (e) {}
+        try { if (typeof updateTrackingStats === 'function') updateTrackingStats(); } catch (e) {}
+        try { window.dispatchEvent(new Event('asa-strong-sync-done')); } catch (e) {}
+      }, 1200);
     });
   }
+
   window.ASA_RELOAD_FROM_HUB = function () {
     applyAttempts = 0;
+    clearStaleLS();
+    if (window.ASA_REPOS_LOCKED && window.ASA_REPOS_LOCKED.length) REPOS = window.ASA_REPOS_LOCKED.slice();
     return Promise.all(Object.keys(FILES).map(function (n) { return loadOne(n, FILES[n]); }));
   };
 
