@@ -1,1 +1,0 @@
-/* stub */(function(){window.__ASA_CONFIG_LOADER_V2__=1;})();
