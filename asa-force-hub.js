@@ -1,7 +1,29 @@
-/* ASA Force Hub Apply — مستقل از لودر؛ JSON هاب را حتماً اعمال می‌کند */
+/* ASA Force Hub v5 — همگام‌سازی اجباری products.json → TRACKING با نرمال‌سازی سریال
+ * ریشه مشکل: سریال در رهگیری (مثلاً 003-UI) با سریال JSON (U-003) یکی نبود و merge نمی‌شد.
+ */
 (function () {
-  if (window.__ASA_FORCE_HUB__) return;
+  'use strict';
+  if (window.__ASA_FORCE_HUB_V5__) return;
+  window.__ASA_FORCE_HUB_V5__ = 1;
   window.__ASA_FORCE_HUB__ = 1;
+
+  function normSerial(s) {
+    s = String(s || '').trim();
+    if (!s) return '';
+    var up = s.toUpperCase().replace(/\s+/g, '');
+    var m = up.match(/^(RS-FL3100H)-(\d{3})-(UI|IU|U|UIS)-(\d+)$/);
+    if (m) return m[1] + '-' + m[2] + '-' + m[3] + '-' + m[4];
+    m = up.match(/^(RS-FL3100H)-(UI|IU|U|UIS)-(\d{3})-(\d+)$/);
+    if (m) return m[1] + '-' + m[3] + '-' + m[2] + '-' + m[4];
+    return up;
+  }
+
+  function serialKey(s) {
+    var n = normSerial(s);
+    var m = n.match(/^RS-FL3100H-(\d{3})-(UI|IU|U|UIS)-(\d+)$/i);
+    if (m) return m[1] + '|' + m[3];
+    return n;
+  }
 
   function getCusts() {
     try {
@@ -15,165 +37,155 @@
     return null;
   }
 
-  function applyHubProducts(data) {
-    if (!data || !Array.isArray(data.items)) return false;
-    window.ASA_PRODUCTS = data;
-    window.__ASA_REMOTE_PRODUCTS = data;
-
-    try {
-      if (typeof applyProducts === 'function') applyProducts(data, true);
-    } catch (e) {
-      console.warn('[FORCE HUB] applyProducts', e);
+  function ensureCust(custs, name) {
+    name = String(name || 'متفرقه').trim() || 'متفرقه';
+    for (var i = 0; i < custs.length; i++) {
+      if (String(custs[i].name || '') === name) return custs[i];
     }
+    var c = { id: 'fh-' + Date.now() + Math.floor(Math.random() * 9999), name: name, products: [] };
+    custs.push(c);
+    return c;
+  }
 
+  function indexByKey(custs) {
+    var map = {};
+    custs.forEach(function (c) {
+      (c.products || []).forEach(function (p) {
+        if (!p) return;
+        var k = serialKey(p.serial);
+        if (!k) return;
+        map[k] = { row: p, cust: c };
+      });
+    });
+    return map;
+  }
+
+  function removeRow(custs, row) {
+    custs.forEach(function (c) {
+      if (!c.products) return;
+      var i = c.products.indexOf(row);
+      if (i >= 0) c.products.splice(i, 1);
+    });
+  }
+
+  function applyFromProducts(data) {
+    if (!data || !Array.isArray(data.items) || !data.items.length) return false;
     var custs = getCusts();
-    if (!custs) {
-      console.warn('[FORCE HUB] TRACKING not ready');
-      return false;
-    }
+    if (!custs) return false;
 
-    var serial = 'RS-FL3100H-U-003-0010';
-    var serialAlts = ['RS-FL3100H-U-003-0010','RS-FL3100H-003-UI-0010','RS-FL3100H-003-U-0010','RS-FL3100H-UI-003-0010'];
-    var amani = null;
-    data.items.forEach(function (it) {
-      if (it && String(it.serial || '') === serial) amani = it;
+    custs.forEach(function (c) {
+      (c.products || []).forEach(function (p) {
+        if (p && p.serial) p.serial = normSerial(p.serial);
+      });
     });
 
-    if (amani) {
-      var found = null, from = null;
-      custs.forEach(function (c) {
-        (c.products || []).forEach(function (p) {
-          if (String(p.serial || '') === serial) {
-            found = p;
-            from = c;
-          }
-        });
-      });
-      var row = found || { serial: serial, qty: 1 };
-      row.customer = amani.customer || 'فاز 14 سایت 2 کنگان';
-      row.dest = amani.dest || '';
-      row.sendDate = amani.sendDate || '1405/09/25';
-      row.svc = amani.svc || 'ارسال امانی — نصب جهت تست';
-      row.svcLabel = amani.svcLabel || 'ارسال امانی — نصب جهت تست';
-      row.status = 'امانی';
-      row.supportReceived = false;
+    var map = indexByKey(custs);
+    var fields = ['serial','sendDate','returnDate','enterDate','svcLabel','svc','dest','customer','model','partNo','status','expert','phone','requestNo','address','note','qty','packBatch','packLabel','sold','history','supportReceived','atCompanyForSupport','series','type','initSerial','initDate'];
+    var n = 0;
 
-      if (!found) {
-        var name = row.customer;
-        var target = null;
-        for (var i = 0; i < custs.length; i++) {
-          if (String(custs[i].name || '') === name) {
-            target = custs[i];
-            break;
-          }
-        }
-        if (!target) {
-          target = { id: 'force-amani', name: name, products: [] };
-          custs.push(target);
-        }
-        target.products = target.products || [];
-        target.products.push(row);
-      } else if (from && String(from.name || '') !== row.customer) {
-        from.products = (from.products || []).filter(function (p) {
-          return String(p.serial || '') !== serial;
-        });
-        var t2 = null;
-        for (var j = 0; j < custs.length; j++) {
-          if (String(custs[j].name || '') === row.customer) {
-            t2 = custs[j];
-            break;
-          }
-        }
-        if (!t2) {
-          t2 = { id: 'force-amani2', name: row.customer, products: [] };
-          custs.push(t2);
-        }
-        t2.products.push(row);
+    data.items.forEach(function (it) {
+      if (!it || !it.serial) return;
+      var serial = normSerial(it.serial);
+      var key = serialKey(serial);
+      var hit = map[key];
+      var row = hit ? hit.row : { serial: serial, qty: 1, history: [] };
+      fields.forEach(function (f) {
+        if (it[f] != null && it[f] !== '') row[f] = it[f];
+      });
+      row.serial = serial;
+
+      var custName = String(it.customer || it.dest || 'متفرقه').trim() || 'متفرقه';
+      if (/آماده\s*ارسال/.test(custName) && (/امانی|ارسال/.test(String(it.svc || it.svcLabel || it.status || '')))) {
+        custName = String(it.customer || 'متفرقه');
       }
-    }
 
-    // همگام‌سازی فیلدهای همه آیتم‌های موجود از هاب
-    try {
-      var map = {};
-      data.items.forEach(function (it) {
-        if (it && it.serial) map[String(it.serial).trim()] = it;
+      if (hit) removeRow(custs, row);
+      else if (hit) removeRow(custs, row);
+
+      var target = ensureCust(custs, custName);
+      target.products = target.products || [];
+      target.products = target.products.filter(function (p) {
+        return serialKey(p && p.serial) !== key;
       });
-      custs.forEach(function (c) {
-        (c.products || []).forEach(function (p) {
-          if (!p || !p.serial) return;
-          var it = map[String(p.serial).trim()];
-          if (!it) return;
-          ['sendDate', 'svcLabel', 'svc', 'dest', 'status', 'requestNo', 'partNo', 'supportReceived', 'history', 'note'].forEach(function (f) {
-            if (it[f] !== undefined && it[f] !== null && it[f] !== '') p[f] = it[f];
-          });
-          if (!it.sendDate && !it.send_date) {
-            try { delete p.sendDate; } catch (e) { p.sendDate = ''; }
-          }
+      target.products.push(row);
+      map[key] = { row: row, cust: target };
+      n++;
+    });
+
+    var amaniKey = serialKey('RS-FL3100H-U-003-0010');
+    custs.forEach(function (c) {
+      if (!c.products) return;
+      if (/آماده\s*ارسال/.test(String(c.name || ''))) {
+        c.products = c.products.filter(function (p) {
+          return serialKey(p && p.serial) !== amaniKey;
         });
-      });
-    } catch (e) {}
+      }
+    });
 
     try { TRACKING_CUSTOMERS = custs; } catch (e) {}
     try { window.__ASA_TRACKING_CUSTOMERS = custs; } catch (e) {}
-    try {
-      if (typeof __asaInvalidateTrackingSnapshot === 'function') __asaInvalidateTrackingSnapshot();
-    } catch (e) {}
-    try {
-      if (typeof renderTracking === 'function') renderTracking();
-    } catch (e) {}
-    try {
-      if (typeof updateTrackingStats === 'function') updateTrackingStats();
-    } catch (e) {}
+    window.ASA_PRODUCTS = data;
+    window.__ASA_REMOTE_PRODUCTS = data;
 
-    console.log('[FORCE HUB] products applied', data.items.length, data.version || '');
+    try { if (typeof window.ASA_APPLY_SUPPORT_LOGIC === 'function') window.ASA_APPLY_SUPPORT_LOGIC(); } catch (e) {}
+    try { if (typeof window.ASA_APPLY_SHIP_PATCH_SAFE === 'function') window.ASA_APPLY_SHIP_PATCH_SAFE(); } catch (e) {}
+    try { if (typeof window.ASA_APPLY_SHIP_PATCH === 'function') window.ASA_APPLY_SHIP_PATCH(); } catch (e) {}
+    try { if (typeof __asaInvalidateTrackingSnapshot === 'function') __asaInvalidateTrackingSnapshot(); } catch (e) {}
+    try { if (typeof renderTracking === 'function') renderTracking(); } catch (e) {}
+    try { if (typeof updateTrackingStats === 'function') updateTrackingStats(); } catch (e) {}
+    try { window.dispatchEvent(new Event('asa-data-updated')); } catch (e) {}
+    try { window.dispatchEvent(new Event('asa-products-updated')); } catch (e) {}
+
+    console.log('[FORCE HUB v5] synced', n, 'products into tracking by serialKey');
     return true;
   }
 
-  function applyHubInventory(data) {
-    if (!data || !data.items) return;
-    window.ITEMS = data.items;
-    window.ASA_INVENTORY = data;
-    window.__ASA_EMBEDDED_DATA = data.items;
-    try {
-      if (typeof renderTable === 'function') renderTable();
-    } catch (e) {}
-    console.log('[FORCE HUB] inventory applied', data.items.length);
+  function getProductsData() {
+    if (window.ASA_PRODUCTS && Array.isArray(window.ASA_PRODUCTS.items)) return window.ASA_PRODUCTS;
+    if (window.__ASA_REMOTE_PRODUCTS && Array.isArray(window.__ASA_REMOTE_PRODUCTS.items)) return window.__ASA_REMOTE_PRODUCTS;
+    if (window.ASA7 && window.ASA7.data && window.ASA7.data.products) return window.ASA7.data.products;
+    return null;
   }
 
-  function load() {
-    var bust = '?_force=' + Date.now();
-    fetch('./products.json' + bust, { cache: 'no-store' })
-      .then(function (r) {
-        if (!r.ok) throw new Error(r.status);
-        return r.json();
-      })
-      .then(function (data) {
-        if (!applyHubProducts(data)) setTimeout(function () { applyHubProducts(data); }, 2000);
-        setTimeout(function () { applyHubProducts(data); }, 5000);
-      })
-      .catch(function (e) {
-        console.warn('[FORCE HUB] products', e);
-      });
-
-    fetch('./inventory.json' + bust, { cache: 'no-store' })
-      .then(function (r) {
-        if (!r.ok) throw new Error(r.status);
-        return r.json();
-      })
-      .then(applyHubInventory)
-      .catch(function (e) {
-        console.warn('[FORCE HUB] inventory', e);
-      });
+  var attempts = 0;
+  function run() {
+    attempts++;
+    var data = getProductsData();
+    var custs = getCusts();
+    if (!data || !custs) {
+      if (attempts < 40) setTimeout(run, 500);
+      return;
+    }
+    try { applyFromProducts(data); }
+    catch (e) {
+      console.warn('[FORCE HUB v5]', e);
+      if (attempts < 40) setTimeout(run, 800);
+    }
   }
+
+  window.addEventListener('asa-products-updated', function () {
+    attempts = 0;
+    setTimeout(run, 200);
+    setTimeout(run, 1500);
+  });
+  window.addEventListener('asa-data-updated', function () { setTimeout(run, 400); });
+  window.addEventListener('asa-bootstrap-done', function () { setTimeout(run, 600); });
+  window.addEventListener('asa-strong-sync-done', function () { setTimeout(run, 300); });
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
-      setTimeout(load, 2500);
+      setTimeout(run, 800);
+      setTimeout(run, 2500);
+      setTimeout(run, 6000);
     });
   } else {
-    setTimeout(load, 2500);
+    setTimeout(run, 800);
+    setTimeout(run, 2500);
+    setTimeout(run, 6000);
   }
-  setTimeout(load, 8000);
 
-  window.ASA_FORCE_HUB_NOW = load;
+  window.ASA_FORCE_SYNC_PRODUCTS = function () {
+    attempts = 0;
+    return applyFromProducts(getProductsData());
+  };
 })();
