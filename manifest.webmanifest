@@ -1,0 +1,27 @@
+{
+  "name": "آسا اترس — انبار و محصولات",
+  "short_name": "آسا اترس",
+  "description": "سیستم مدیریت انبار، محصولات و تجهیزات — نسخه آفلاین",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fffcf7",
+  "theme_color": "#c47820",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
