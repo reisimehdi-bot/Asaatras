@@ -23297,10 +23297,26 @@ loadData();
           if(incoming[field]!==undefined)target[field]=incoming[field];
         });
       }
+      var KEYWORD_SOURCE_FIELDS=['title','faName','family','commercial','group','maker','spec','desc'];
+      function refreshKeywordsWhenNeeded(target,incoming,before){
+        if(!incoming||typeof incoming!=='object')return;
+        // An explicitly supplied keywords field is authoritative, including an intentional empty value.
+        if(Object.prototype.hasOwnProperty.call(incoming,'keywords')&&incoming.keywords!==undefined)return;
+        var changed=KEYWORD_SOURCE_FIELDS.some(function(field){
+          return Object.prototype.hasOwnProperty.call(incoming,field)&&incoming[field]!==undefined&&incoming[field]!==before[field];
+        });
+        if(changed){
+          target.keywords=[target.code].concat(KEYWORD_SOURCE_FIELDS.map(function(field){return target[field];}))
+            .filter(function(value){return value!==undefined&&value!==null&&String(value).trim()!=='';})
+            .map(function(value){return String(value).trim();}).join(' | ');
+        }
+      }
       stock.items.forEach(function(stockRow){
         var recordKey=key(stockRow.code),detailRow=detailBy.get(recordKey),target=mergedBy.get(recordKey);
         if(!target){target={code:stockRow.code};merged.push(target);mergedBy.set(recordKey,target);}
+        var keywordBefore={};KEYWORD_SOURCE_FIELDS.forEach(function(field){keywordBefore[field]=target[field];});
         mergeFields(target,detailRow);
+        refreshKeywordsWhenNeeded(target,detailRow,keywordBefore);
         mergeFields(target,stockRow);
         delete target.stockValue;
       });
