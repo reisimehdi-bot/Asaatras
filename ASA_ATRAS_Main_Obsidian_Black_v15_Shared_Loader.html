@@ -24747,15 +24747,13 @@ loadData();
     {m:8,d:13, title:'روز دانش‌آموز', joy:true, holiday:false, msg:'۱۳ آبان — روز دانش‌آموز.'},
     {m:8,d:24, title:'هفته کتاب و کتاب‌خوانی', joy:true, holiday:false, msg:'زمان خوبی برای کتاب و دانایی است.'},
     {m:9,d:16, title:'روز دانشجو', joy:true, holiday:false, msg:'۱۶ آذر — روز دانشجو گرامی باد.'},
-    {m:9,d:30, title:'شب یلدا (اواخر آذر)', joy:true, holiday:false, msg:'یلدا معمولاً ۳۰ آذر است (گاهی جابه‌جا می‌شود).'},
-    {m:10,d:7, title:'شب یلدا (تقریبی دی)', joy:true, holiday:false, msg:'در برخی سال‌ها یلدا در اوایل دی است.'},
+    {m:9,d:30, title:'شب یلدا', joy:true, holiday:false, msg:'شب یلدا در تقویم شمسی: ۳۰ آذر.'},
     {m:11,d:12, title:'بازگشت امام خمینی به ایران', joy:false, holiday:false, msg:'۱۲ بهمن.'},
     {m:11,d:22, title:'پیروزی انقلاب اسلامی', joy:true, holiday:true, msg:'۲۲ بهمن — سالگرد پیروزی انقلاب اسلامی.'},
     {m:12,d:15, title:'روز درختکاری (اواخر سال)', joy:true, holiday:false, msg:'مناسبت سبز پایان سال.'},
     {m:5,d:14, title:'روز ملی ادبیات کودک و نوجوان', joy:true, holiday:false, msg:'روز گرامی‌داشت ادبیات کودک و نوجوان.'},
     {m:8,d:24, title:'هفته کتاب و کتاب‌خوانی', joy:true, holiday:false, msg:'زمان خوبی برای کتاب و دانایی است.'},
     {m:9,d:16, title:'روز دانشجو', joy:true, holiday:false, msg:'۱۶ آذر — روز دانشجو گرامی باد.'},
-    {m:10,d:7, title:'شب یلدا (تقریبی)', joy:true, holiday:false, msg:'بلندترین شب سال؛ یلدا مبارک (تاریخ دقیق سالانه کمی جابه‌جا می‌شود).'}
   ];
 
   /* مناسبت‌های ثابت میلادی: m/d */
@@ -34894,6 +34892,94 @@ html body.theme-obsidianjade .filter-chip.on{
   setTimeout(run,250); setTimeout(run,1200); setTimeout(run,3000);
 })();
 </script>
+
+
+<style id="asa-windows-15inch-desktop-polish-v1">
+/* Windows desktop priority: 15/15.6-inch screens (1366×768 and 1920×1080).
+   Keep the existing mobile/tablet layout and all data columns intact. */
+@media (min-width:1101px){
+  html,body{
+    min-width:1100px!important;
+    font-family:'Vazirmatn','Segoe UI',Tahoma,sans-serif!important;
+    text-rendering:optimizeLegibility;
+  }
+  .header{
+    min-height:70px!important;
+    height:clamp(70px,9vh,80px)!important;
+    padding-inline:18px!important;
+    gap:12px!important;
+  }
+  .header-center.header-tabs{
+    flex:1 1 auto!important;
+    width:auto!important;
+    max-width:min(1500px,calc(100vw - 420px))!important;
+    margin-inline:12px!important;
+    gap:7px!important;
+    justify-content:center!important;
+  }
+  .header-center.header-tabs>.hdr-tab{
+    min-height:38px!important;
+    padding:8px 16px!important;
+    font-size:12.5px!important;
+    white-space:nowrap!important;
+  }
+  #customerPanel,#equipPanel,#trackingPanel{
+    width:calc(100% - 24px)!important;
+    max-width:1680px!important;
+    margin-inline:auto!important;
+    box-sizing:border-box!important;
+  }
+  #customerPanel .cost-table-wrap,
+  #equipPanel .eq-table-wrap,
+  #trackingPanel #trkCustomerList{
+    max-width:100%!important;
+    overflow-x:auto!important;
+    scrollbar-gutter:stable;
+  }
+  .table-wrap{
+    margin:7px 12px 12px!important;
+    border-radius:11px!important;
+  }
+  .table-scroll{
+    max-height:calc(100dvh - 218px)!important;
+    scrollbar-gutter:stable;
+    overscroll-behavior:contain;
+  }
+  .table-scroll thead th{
+    position:sticky!important;
+    top:0!important;
+    z-index:45!important;
+  }
+  #tableBody tr{content-visibility:auto;contain-intrinsic-size:auto 33px;}
+  #tableBody td,#tableBody .cell-box{vertical-align:middle!important;}
+  #tableBody .cell-box{min-height:30px!important;line-height:1.32!important;}
+  button,input,select,textarea{font-family:inherit;}
+  button{-webkit-font-smoothing:antialiased;}
+  .asa-offline-status{
+    max-width:min(560px,42vw)!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+  }
+  ::-webkit-scrollbar{width:9px;height:9px;}
+  ::-webkit-scrollbar-thumb{background:rgba(116,94,69,.48);border:2px solid transparent;background-clip:padding-box;border-radius:20px;}
+  ::-webkit-scrollbar-thumb:hover{background:rgba(116,94,69,.72);border:2px solid transparent;background-clip:padding-box;}
+  ::-webkit-scrollbar-track{background:rgba(120,100,75,.08);}
+}
+/* Compact vertical rhythm for standard 15-inch HD laptops at 1366×768. */
+@media (min-width:1101px) and (max-width:1499px) and (max-height:850px){
+  .header{min-height:66px!important;height:66px!important;}
+  .header-center.header-tabs>.hdr-tab{min-height:34px!important;padding:6px 12px!important;font-size:11.5px!important;}
+  .table-scroll{max-height:calc(100dvh - 196px)!important;}
+  .search-section{padding-top:7px!important;padding-bottom:3px!important;gap:8px!important;}
+  .table-wrap{margin-top:5px!important;margin-bottom:8px!important;}
+  #tableBody .cell-box{min-height:28px!important;line-height:1.25!important;}
+}
+/* Spacious Full-HD / larger desktop monitors. */
+@media (min-width:1500px){
+  .table-scroll{max-height:calc(100dvh - 226px)!important;}
+  #customerPanel,#equipPanel,#trackingPanel{max-width:1760px!important;}
+}
+</style>
 
 </body>
 </html>
