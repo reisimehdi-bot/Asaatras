@@ -21948,14 +21948,16 @@ function loadData(){
        تغییرات موجودی محلی نسخه‌های قبلی ابتدا پشتیبان‌گیری می‌شوند تا داده از بین نرود؛
        سپس مبنای اولیه از منیجر بارگذاری می‌شود. تغییرات جدید کاربر از این پس عادی ذخیره می‌شوند. */
     try {
-      const ASA_MANAGER_MASTER_REV = 'ASA-ATRAS-MANAGER-694-2026-12-26-R1';
-      const revKey = 'asa-inventory-master-revision';
-      if (localStorage.getItem(revKey) !== ASA_MANAGER_MASTER_REV) {
+      // One-time migration only. The actual remote data version is tracked separately
+      // after a valid GitHub JSON pair has been downloaded.
+      const ASA_MANAGER_MIGRATION_REV = 'ASA-ATRAS-MANAGER-694-LOCAL-MIGRATION-R2';
+      const migrationKey = 'asa-inventory-master-migration-revision';
+      if (localStorage.getItem(migrationKey) !== ASA_MANAGER_MIGRATION_REV) {
         const oldOverrides = localStorage.getItem('asa-stock-overrides');
-        const backupKey = 'asa-stock-overrides-backup-before-manager-694-r1';
+        const backupKey = 'asa-stock-overrides-backup-before-manager-694-migration-r2';
         if (oldOverrides && !localStorage.getItem(backupKey)) localStorage.setItem(backupKey, oldOverrides);
         localStorage.removeItem('asa-stock-overrides');
-        localStorage.setItem(revKey, ASA_MANAGER_MASTER_REV);
+        localStorage.setItem(migrationKey, ASA_MANAGER_MIGRATION_REV);
       }
     } catch(e) {}
     applyStockOverridesToItems();
@@ -23206,6 +23208,28 @@ loadData();
   function validDataset(o,name){return !!(o&&typeof o==='object'&&o.dataset===name&&Array.isArray(o.items)&&Number(o.totalItems)===o.items.length&&o.items.length>0&&o.keyField==='code');}
   function uniqueMap(items,label){var map=new Map();items.forEach(function(row){var k=key(row&&row.code);if(!k||map.has(k))throw new Error(label+': کد خالی یا تکراری');map.set(k,row);});return map;}
   async function fetchOne(name){return window.ASA_ATRAS_SYNC_CORE_V13.fetchJSON(name);}
+  function prepareStockOverridesForVersion(version){
+    var revisionKey='asa-inventory-master-revision';
+    var overrideKey='asa-stock-overrides';
+    var nextVersion=String(version||'').trim();
+    if(!nextVersion)throw new Error('نسخه JSON برای همگام‌سازی موجودی خالی است.');
+    try{
+      var previousVersion=localStorage.getItem(revisionKey)||'';
+      if(previousVersion!==nextVersion){
+        var oldOverrides=localStorage.getItem(overrideKey);
+        if(oldOverrides&&oldOverrides!=='{}'){
+          var safePrevious=previousVersion.replace(/[^a-zA-Z0-9._-]/g,'_')||'legacy';
+          var safeNext=nextVersion.replace(/[^a-zA-Z0-9._-]/g,'_');
+          var backupKey='asa-stock-overrides-backup-'+safePrevious+'-before-'+safeNext;
+          if(!localStorage.getItem(backupKey))localStorage.setItem(backupKey,oldOverrides);
+        }
+        // A new published JSON version is the new inventory master. Old local
+        // deductions must not silently overwrite its quantities.
+        localStorage.removeItem(overrideKey);
+        localStorage.setItem(revisionKey,nextVersion);
+      }
+    }catch(err){throw new Error('ذخیره نسخه مرجع موجودی یا پشتیبان تغییرات محلی ممکن نشد: '+String(err&&err.message||err));}
+  }
   function assertBom(section,dataset,known,expectedExportedAt,expectedVersion){
     if(!section||section.dataset!==dataset||!Array.isArray(section.items)||Number(section.totalItems)!==section.items.length||section.keyField!=='code'||section.exportedAt!==expectedExportedAt||section.version!==expectedVersion)throw new Error('ساختار '+dataset+' در JSON دوم معتبر نیست.');
     var by=uniqueMap(section.items,dataset);
@@ -23226,9 +23250,11 @@ loadData();
     })});
     return result;
   }
-  function projectBomSummary(rows,flame,torch){
+  function projectBomSummary(rows,flame,torch,remoteKeys){
     var by=new Map(rows.map(function(row){return [key(row.code),row];}));
-    rows.forEach(function(row){BOM_SUMMARY_FIELDS.forEach(function(f){delete row[f];});});
+    // Rebuild generated BOM fields only for records owned by the current remote pair.
+    // Locally-added rows are left untouched.
+    rows.forEach(function(row){if(!remoteKeys||remoteKeys.has(key(row.code)))BOM_SUMMARY_FIELDS.forEach(function(f){delete row[f];});});
     var flameBy=new Map(flame.items.map(function(row){return [key(row.code),row];}));
     function project(section,kind){section.items.forEach(function(part){var target=by.get(key(part.code));if(!target)return;
       if(part.qty!==undefined&&part.qty!==null&&String(part.qty).trim()!=='')target[kind==='flame'?'boardQty':'torchQty']=part.qty;
@@ -23237,7 +23263,12 @@ loadData();
     });}
     project(flame,'flame');project(torch,'torch');
   }
+  function setSyncStatus(status){
+    window.__ASA_SPLIT_JSON_STATUS=status;
+    try{window.dispatchEvent(new CustomEvent('asa-inventory-sync-status',{detail:status}));}catch(e){}
+  }
   async function run(){
+    setSyncStatus({source:'loading',state:'loading',message:'در حال دریافت دو JSON از GitHub'});
     try{
       // Both documents are fetched and validated as one versioned pair.
       var result=await Promise.all(files.map(fetchOne)),stock=result[0],details=result[1];
@@ -23253,21 +23284,45 @@ loadData();
       });
       details.items.forEach(function(row){if(['stock','price','stockValue'].some(function(f){return Object.prototype.hasOwnProperty.call(row,f);}))throw new Error('JSON دوم مالک موجودی/قیمت نیست.');BOM_SUMMARY_FIELDS.forEach(function(f){if(Object.prototype.hasOwnProperty.call(row,f))throw new Error('فیلد BOM مشتق‌شده در مشخصات تکرار شده: '+f);});});
       var flameBy=assertBom(details.bom.flame,'bom-flame',stockBy,details.exportedAt,details.version),torchBy=assertBom(details.bom.torch,'bom-torch',stockBy,details.exportedAt,details.version);
-      var current=Array.isArray(ITEMS)?ITEMS:[],currentBy=new Map(current.map(function(x){return [key(x.code),x];}));
-      var merged=stock.items.map(function(s){var d=detailBy.get(key(s.code)),old=currentBy.get(key(s.code))||{},row=Object.assign({},old,d,s);delete row.stockValue;return row;});
+      // Keep local-only records and unknown local fields. Update existing records
+      // one field at a time; never replace the whole state with incoming JSON.
+      prepareStockOverridesForVersion(stock.version);
+      var current=Array.isArray(ITEMS)?ITEMS:[];
+      var merged=current.map(function(row){return Object.assign({},row);});
+      var mergedBy=new Map(merged.map(function(row){return [key(row.code),row];}));
+      function mergeFields(target,incoming){
+        if(!incoming||typeof incoming!=='object')return;
+        Object.keys(incoming).forEach(function(field){
+          if(field==='code'||field==='stockValue')return;
+          if(incoming[field]!==undefined)target[field]=incoming[field];
+        });
+      }
+      stock.items.forEach(function(stockRow){
+        var recordKey=key(stockRow.code),detailRow=detailBy.get(recordKey),target=mergedBy.get(recordKey);
+        if(!target){target={code:stockRow.code};merged.push(target);mergedBy.set(recordKey,target);}
+        mergeFields(target,detailRow);
+        mergeFields(target,stockRow);
+        delete target.stockValue;
+      });
       if(!merged.length)throw new Error('خروجی ادغام خالی است.');
-      var flame=buildBomForRuntime(details.bom.flame,new Map(merged.map(function(x){return [key(x.code),x];}))),torch=buildBomForRuntime(details.bom.torch,new Map(merged.map(function(x){return [key(x.code),x];})));
-      projectBomSummary(merged,flame,torch);
+      var mergedInventoryBy=new Map(merged.map(function(x){return [key(x.code),x];}));
+      var flame=buildBomForRuntime(details.bom.flame,mergedInventoryBy),torch=buildBomForRuntime(details.bom.torch,mergedInventoryBy);
+      projectBomSummary(merged,flame,torch,stockBy);
       window.__ASA_EMBEDDED_DATA=merged;window.__ASA_SPLIT_JSON_LOADED=true;
-      window.__ASA_SPLIT_JSON_STATUS={source:'github-two-json',count:merged.length,flame:flameBy.size,torch:torchBy.size,version:stock.version};
+      setSyncStatus({source:'github-two-json',state:'loaded',count:stock.items.length,localCount:Math.max(0,merged.length-stock.items.length),flame:flameBy.size,torch:torchBy.size,version:stock.version,exportedAt:stock.exportedAt});
       // Cost tab receives BOM rows enriched with the one authoritative inventory price.
       window.__ASA_MANAGER_BOM_DATA={bomFlame:flame,bomTorch:torch,priceSource:'inventory-stock-pricing.json'};
       EMBEDDED_DATA=merged;ITEMS=merged;applyStockOverridesToItems();sortItems();buildTree();renderTable(SORTED_ITEMS,false);
       try{if(typeof window.__ASA_PUSH_MANAGER_BOM_DATA==='function')window.__ASA_PUSH_MANAGER_BOM_DATA();}catch(e){}
       console.info('[ASA Two JSON] loaded',window.__ASA_SPLIT_JSON_STATUS);
-    }catch(err){window.__ASA_SPLIT_JSON_STATUS={source:'embedded-offline-fallback',error:String(err&&err.message||err)};console.info('[ASA Two JSON] using embedded offline data:',window.__ASA_SPLIT_JSON_STATUS.error);}
+    }catch(err){
+      var message=String(err&&err.message||err);
+      setSyncStatus({source:'embedded-offline-fallback',state:'fallback',error:message});
+      console.error('[ASA Two JSON] GitHub JSON load failed; embedded data preserved:',message);
+    }
   }
   if(typeof fetch==='function')run();
+  else setSyncStatus({source:'embedded-offline-fallback',state:'fallback',error:'مرورگر قابلیت fetch ندارد.'});
 })();
 </script>
 
@@ -34598,6 +34653,10 @@ thead th.th-stock-value,#tableBody td.col-stock-value{
 .asa-offline-status[data-state="offline"] .asa-status-dot{background:#d1a24a;}
 .asa-offline-status[data-state="storage-error"]{border-color:#b45b5b;color:#ffdede;}
 .asa-offline-status[data-state="storage-error"] .asa-status-dot{background:#ef4444;}
+.asa-json-sync-detail{font-weight:900;margin-inline-start:3px;color:#d9c9a7;}
+.asa-offline-status[data-sync-state="loaded"] .asa-json-sync-detail{color:#55d69a;}
+.asa-offline-status[data-sync-state="fallback"] .asa-json-sync-detail{color:#ff9b84;}
+.asa-offline-status[data-sync-state="loading"] .asa-json-sync-detail{color:#f2c56f;}
 @media(max-width:700px){.asa-offline-status{font-size:9px;padding:4px 6px;margin-inline-start:4px}.asa-offline-status .asa-status-detail{display:none;}}
 </style>
 
@@ -34610,11 +34669,27 @@ thead th.th-stock-value,#tableBody td.col-stock-value{
   function update(){
     var storage=storageReady(),online=(typeof navigator==="undefined"||navigator.onLine!==false);
     var state=!storage?"storage-error":(online?"online":"offline");
+    var sync=window.__ASA_SPLIT_JSON_STATUS||null;
+    var syncLabel=" · دریافت JSON در انتظار";
+    var syncState="waiting";
+    var syncTitle="";
+    if(sync&&sync.source==="github-two-json"){
+      syncLabel=" · JSON مخزن تأیید شد: "+String(sync.count||0)+" کالا";
+      syncState="loaded";
+      syncTitle=" نسخه: "+String(sync.version||"")+" | BOM آشکارساز: "+String(sync.flame||0)+" | BOM تورچ: "+String(sync.torch||0);
+    }else if(sync&&sync.source==="loading"){
+      syncLabel=" · در حال دریافت JSON از GitHub";syncState="loading";
+    }else if(sync&&sync.source==="embedded-offline-fallback"){
+      syncLabel=" · JSON دریافت نشد؛ داده داخلی فعال است";syncState="fallback";
+      syncTitle=" خطا: "+String(sync.error||"خطای نامشخص");
+    }
     el.setAttribute("data-state",state);
-    el.innerHTML="<span class=\"asa-status-dot\" aria-hidden=\"true\"></span><span class=\"asa-status-main\">"+(!storage?"ذخیره محلی غیرفعال":(online?"آنلاین":"آفلاین"))+"</span><span class=\"asa-status-detail\">"+(storage?" · ذخیره محلی فعال":"")+"</span>";
-    el.title=!storage?"مرورگر اجازه ذخیره محلی نمی‌دهد؛ تغییرات آفلاین ممکن است ماندگار نشوند.":(online?"اتصال شبکه برقرار است؛ داده‌های انبار همچنان از فایل داخلی و ذخیره محلی استفاده می‌کنند.":"بدون اتصال شبکه؛ داده‌های داخلی و ذخیره محلی فعال‌اند.");
+    el.setAttribute("data-sync-state",syncState);
+    el.innerHTML="<span class=\"asa-status-dot\" aria-hidden=\"true\"></span><span class=\"asa-status-main\">"+(!storage?"ذخیره محلی غیرفعال":(online?"آنلاین":"آفلاین"))+"</span><span class=\"asa-status-detail\">"+(storage?" · ذخیره محلی فعال":"")+"</span><span class=\"asa-json-sync-detail\">"+syncLabel+"</span>";
+    el.title=(!storage?"مرورگر اجازه ذخیره محلی نمی‌دهد؛ تغییرات آفلاین ممکن است ماندگار نشوند.":(online?"اتصال شبکه برقرار است.":"بدون اتصال شبکه."))+syncTitle;
   }
   window.addEventListener("online",update);window.addEventListener("offline",update);
+  window.addEventListener("asa-inventory-sync-status",update);
   update();
 })();
 </script>
