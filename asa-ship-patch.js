@@ -1,1 +1,0 @@
-/* disabled */(function(){window.__ASA_SHIP_PATCH_V3__=1;window.ASA_APPLY_SHIP_PATCH=function(){try{if(window.ASA_APPLY_SHIP_PATCH_SAFE)window.ASA_APPLY_SHIP_PATCH_SAFE()}catch(e){}};})();
