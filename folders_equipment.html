@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فولدرهای تجهیزات - قابل ویرایش</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Tahoma, 'Segoe UI', Arial, sans-serif;
+    background: #f0f2f5;
+    padding: 20px;
+    direction: rtl;
+  }
+  h1 {
+    text-align: center;
+    color: #1a365d;
+    margin-bottom: 10px;
+    font-size: 22px;
+  }
+  .info {
+    text-align: center;
+    color: #555;
+    margin-bottom: 20px;
+    font-size: 13px;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    overflow: hidden;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th {
+    background: #2F5496;
+    color: white;
+    padding: 12px 10px;
+    font-size: 13px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 13px;
+    vertical-align: middle;
+  }
+  tr:hover td { background: #f8f9fa; }
+  .level1 { background: #D6EAF8; }
+  .level2 { background: #D5F5E3; }
+  .level3 { background: #FCF3CF; }
+  [contenteditable="true"] {
+    outline: none;
+    min-height: 20px;
+    padding: 4px 6px;
+    border-radius: 4px;
+    transition: background 0.15s;
+  }
+  [contenteditable="true"]:focus {
+    background: #fff3cd !important;
+    box-shadow: inset 0 0 0 2px #ffc107;
+  }
+  .path {
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    direction: ltr;
+    text-align: left;
+    color: #444;
+  }
+  .row-num {
+    text-align: center;
+    width: 50px;
+    color: #666;
+    font-weight: bold;
+  }
+  .toolbar {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+  }
+  button {
+    background: #2F5496;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: Tahoma, Arial;
+    font-size: 13px;
+  }
+  button:hover { background: #1a365d; }
+  button.green { background: #27ae60; }
+  button.green:hover { background: #1e8449; }
+  .tree-section {
+    margin-top: 30px;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .tree-section h2 {
+    text-align: center;
+    color: #1a365d;
+    margin-bottom: 15px;
+    font-size: 18px;
+  }
+  .tree {
+    background: white;
+    border-radius: 10px;
+    padding: 20px 30px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    font-size: 14px;
+    line-height: 1.9;
+  }
+  .tree ul { list-style: none; padding-right: 20px; }
+  .tree > ul { padding-right: 0; }
+  .tree li::before { content: "📁 "; }
+  .note {
+    text-align: center;
+    margin-top: 15px;
+    color: #777;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+
+<h1>📁 ساختار فولدرهای تجهیزات</h1>
+<p class="info">سلول‌ها قابل ویرایش هستند — روی هر سلول کلیک کنید و ویرایش کنید. برای کپی، سلول را انتخاب و Ctrl+C بزنید.</p>
+
+<div class="toolbar">
+  <button onclick="copyTable()">📋 کپی کل جدول</button>
+  <button class="green" onclick="downloadHTML()">💾 ذخیره HTML</button>
+  <button onclick="window.print()">🖨️ چاپ</button>
+</div>
+
+<div class="container">
+<table id="folderTable">
+  <thead>
+    <tr>
+      <th>ردیف</th>
+      <th>سطح ۱ (فولدر اصلی)</th>
+      <th>سطح ۲ (زیرفولدر)</th>
+      <th>سطح ۳ (زیرزیرفولدر)</th>
+      <th>مسیر کامل</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="row-num">1</td><td class="level1" contenteditable="true">اشپزخانه</td><td contenteditable="true"></td><td contenteditable="true"></td><td class="path" contenteditable="true">images/equipment/اشپزخانه</td></tr>
+    <tr><td class="row-num">2</td><td class="level1" contenteditable="true">انبار</td><td class="level2" contenteditable="true">الکترونیک</td><td class="level3" contenteditable="true">آی سی</td><td class="path" contenteditable="true">images/equipment/انبار/الکترونیک/آی سی</td></tr>
+    <tr><td class="row-num">3</td><td class="level1" contenteditable="true">انبار</td><td class="level2" contenteditable="true">الکترونیک</td><td class="level3" contenteditable="true">خازن</td><td class="path" contenteditable="true">images/equipment/انبار/الکترونیک/خازن</td></tr>
+    <tr><td class="row-num">4</td><td class="level1" contenteditable="true">انبار</td><td class="level2" contenteditable="true">الکترونیک</td><td class="level3" contenteditable="true">مقاومت</td><td class="path" contenteditable="true">images/equipment/انبار/الکترونیک/مقاومت</td></tr>
+    <tr><td class="row-num">5</td><td class="level1" contenteditable="true">انبار</td><td class="level2" contenteditable="true">الکترونیک</td><td class="level3" contenteditable="true">دیود</td><td class="path" contenteditable="true">images/equipment/انبار/الکترونیک/دیود</td></tr>
+    <tr><td class="row-num">6</td><td class="level1" contenteditable="true">انبار</td><td class="level2" contenteditable="true">الکترونیک</td><td class="level3" contenteditable="true">ال ای دی</td><td class="path" contenteditable="true">images/equipment/انبار/الکترونیک/ال ای دی</td></tr>
+    <tr><td class="row-num">7</td><td class="level1" contenteditable="true">انبار</td><td class="level2" contenteditable="true">الکترونیک</td><td class="level3" contenteditable="true">سنسور و سورس</td><td class="path" contenteditable="true">images/equipment/انبار/الکترونیک/سنسور و سورس</td></tr>
+    <tr><td class="row-num">8</td><td class="level1" contenteditable="true">انبار</td><td class="level2" contenteditable="true">الکترونیک</td><td class="level3" contenteditable="true">ترانزیستور</td><td class="path" contenteditable="true">images/equipment/انبار/الکترونیک/ترانزیستور</td></tr>
+    <tr><td class="row-num">9</td><td class="level1" contenteditable="true">انبار</td><td class="level2" contenteditable="true">الکترونیک</td><td class="level3" contenteditable="true">کانکتور</td><td class="path" contenteditable="true">images/equipment/انبار/الکترونیک/کانکتور</td></tr>
+    <tr><td class="row-num">10</td><td class="level1" contenteditable="true">انبار</td><td class="level2" contenteditable="true">الکترونیک</td><td class="level3" contenteditable="true">پین</td><td class="path" contenteditable="true">images/equipment/انبار/الکترونیک/پین</td></tr>
+    <tr><td class="row-num">11</td><td class="level1" contenteditable="true">انبار</td><td class="level2" contenteditable="true">الکترونیک</td><td class="level3" contenteditable="true">مصرفی</td><td class="path" contenteditable="true">images/equipment/انبار/الکترونیک/مصرفی</td></tr>
+    <tr><td class="row-num">12</td><td class="level1" contenteditable="true">انبار</td><td class="level2" contenteditable="true">الکترونیک</td><td class="level3" contenteditable="true">سایر</td><td class="path" contenteditable="true">images/equipment/انبار/الکترونیک/سایر</td></tr>
+    <tr><td class="row-num">13</td><td class="level1" contenteditable="true">انبار</td><td class="level2" contenteditable="true">مکانیک</td><td contenteditable="true"></td><td class="path" contenteditable="true">images/equipment/انبار/مکانیک</td></tr>
+    <tr><td class="row-num">14</td><td class="level1" contenteditable="true">انبار</td><td class="level2" contenteditable="true">مصرفی</td><td contenteditable="true"></td><td class="path" contenteditable="true">images/equipment/انبار/مصرفی</td></tr>
+    <tr><td class="row-num">15</td><td class="level1" contenteditable="true">سوله</td><td contenteditable="true"></td><td contenteditable="true"></td><td class="path" contenteditable="true">images/equipment/سوله</td></tr>
+    <tr><td class="row-num">16</td><td class="level1" contenteditable="true">سرپرستی</td><td contenteditable="true"></td><td contenteditable="true"></td><td class="path" contenteditable="true">images/equipment/سرپرستی</td></tr>
+    <tr><td class="row-num">17</td><td class="level1" contenteditable="true">تولید</td><td contenteditable="true"></td><td contenteditable="true"></td><td class="path" contenteditable="true">images/equipment/تولید</td></tr>
+    <tr><td class="row-num">18</td><td class="level1" contenteditable="true">پیک آند پلیس</td><td contenteditable="true"></td><td contenteditable="true"></td><td class="path" contenteditable="true">images/equipment/پیک آند پلیس</td></tr>
+    <tr><td class="row-num">19</td><td class="level1" contenteditable="true">حسابداری</td><td contenteditable="true"></td><td contenteditable="true"></td><td class="path" contenteditable="true">images/equipment/حسابداری</td></tr>
+    <tr><td class="row-num">20</td><td class="level1" contenteditable="true">محوطه</td><td contenteditable="true"></td><td contenteditable="true"></td><td class="path" contenteditable="true">images/equipment/محوطه</td></tr>
+    <tr><td class="row-num">21</td><td class="level1" contenteditable="true">اتاق زنگ</td><td contenteditable="true"></td><td contenteditable="true"></td><td class="path" contenteditable="true">images/equipment/اتاق زنگ</td></tr>
+    <tr><td class="row-num">22</td><td class="level1" contenteditable="true">مکانیک</td><td contenteditable="true"></td><td contenteditable="true"></td><td class="path" contenteditable="true">images/equipment/مکانیک</td></tr>
+    <tr><td class="row-num">23</td><td class="level1" contenteditable="true">سایر</td><td contenteditable="true"></td><td contenteditable="true"></td><td class="path" contenteditable="true">images/equipment/سایر</td></tr>
+    <tr><td class="row-num">24</td><td class="level1" contenteditable="true">ارندی</td><td contenteditable="true"></td><td contenteditable="true"></td><td class="path" contenteditable="true">images/equipment/ارندی</td></tr>
+    <tr><td class="row-num">25</td><td class="level1" contenteditable="true">امانی</td><td contenteditable="true"></td><td contenteditable="true"></td><td class="path" contenteditable="true">images/equipment/امانی</td></tr>
+    <tr><td class="row-num">26</td><td class="level1" contenteditable="true">ضایعات</td><td contenteditable="true"></td><td contenteditable="true"></td><td class="path" contenteditable="true">images/equipment/ضایعات</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="tree-section">
+  <h2>🌳 نمای درختی</h2>
+  <div class="tree">
+    <ul>
+      <li><b>images/equipment/</b>
+        <ul>
+          <li>اشپزخانه</li>
+          <li>انبار
+            <ul>
+              <li>الکترونیک
+                <ul>
+                  <li>آی سی</li>
+                  <li>خازن</li>
+                  <li>مقاومت</li>
+                  <li>دیود</li>
+                  <li>ال ای دی</li>
+                  <li>سنسور و سورس</li>
+                  <li>ترانزیستور</li>
+                  <li>کانکتور</li>
+                  <li>پین</li>
+                  <li>مصرفی</li>
+                  <li>سایر</li>
+                </ul>
+              </li>
+              <li>مکانیک</li>
+              <li>مصرفی</li>
+            </ul>
+          </li>
+          <li>سوله</li>
+          <li>سرپرستی</li>
+          <li>تولید</li>
+          <li>پیک آند پلیس</li>
+          <li>حسابداری</li>
+          <li>محوطه</li>
+          <li>اتاق زنگ</li>
+          <li>مکانیک</li>
+          <li>سایر</li>
+          <li>ارندی</li>
+          <li>امانی</li>
+          <li>ضایعات</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<p class="note">نکته: تغییرات در جدول فقط در مرورگر شما ذخیره می‌شود. برای ذخیره دائم، دکمه «ذخیره HTML» را بزنید یا فایل اکسل را دانلود کنید.</p>
+
+<script>
+function copyTable() {
+  const table = document.getElementById('folderTable');
+  let text = '';
+  const rows = table.querySelectorAll('tr');
+  rows.forEach(row => {
+    const cells = row.querySelectorAll('th, td');
+    const rowText = Array.from(cells).map(c => c.innerText.trim()).join('\t');
+    text += rowText + '\n';
+  });
+  navigator.clipboard.writeText(text).then(() => {
+    alert('جدول کپی شد! می‌توانید در اکسل یا گوگل‌شیت پیست کنید.');
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    alert('جدول کپی شد!');
+  });
+}
+
+function downloadHTML() {
+  const html = document.documentElement.outerHTML;
+  const blob = new Blob([html], {type: 'text/html;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'folders_equipment.html';
+  a.click();
+}
+</script>
+
+</body>
+</html>
