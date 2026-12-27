@@ -1,0 +1,338 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://asaatras.example/schemas/ASA-ATRAS-Data-Contract-v4.schema.json",
+  "title": "ASA ATRAS Inventory two-JSON contract v4",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/stockPricing"
+    },
+    {
+      "$ref": "#/$defs/inventoryDetails"
+    }
+  ],
+  "$defs": {
+    "baseMetadata": {
+      "type": "object",
+      "properties": {
+        "contract": {
+          "const": "ASA-ATRAS"
+        },
+        "dataContractVersion": {
+          "const": "4.0.0"
+        },
+        "schemaVersion": {
+          "const": "2.0.0"
+        },
+        "keyField": {
+          "const": "code"
+        },
+        "exportedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "version": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": "string"
+        },
+        "totalItems": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "contract",
+        "dataContractVersion",
+        "schemaVersion",
+        "keyField",
+        "exportedAt",
+        "version",
+        "updatedAt",
+        "totalItems"
+      ]
+    },
+    "stockItem": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stock": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "price": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "stockValue": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "code",
+        "stockValue"
+      ],
+      "additionalProperties": false
+    },
+    "stockPricing": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseMetadata"
+        }
+      ],
+      "type": "object",
+      "properties": {
+        "dataset": {
+          "const": "inventory-stock-pricing"
+        },
+        "priceUnit": {
+          "const": "IRR"
+        },
+        "stockValueUnit": {
+          "const": "IRR"
+        },
+        "stockValueFormula": {
+          "const": "stock * effectivePrice"
+        },
+        "missingPricePolicy": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/stockItem"
+          }
+        }
+      },
+      "required": [
+        "dataset",
+        "priceUnit",
+        "stockValueUnit",
+        "stockValueFormula",
+        "missingPricePolicy",
+        "fields",
+        "items"
+      ]
+    },
+    "bomItem": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "qty": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "layerQty": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "position": {
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "designator": {
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "flag": {
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "additionalProperties": false
+    },
+    "bomSection": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseMetadata"
+        }
+      ],
+      "properties": {
+        "dataset": {
+          "enum": [
+            "bom-flame",
+            "bom-torch"
+          ]
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bomItem"
+          }
+        }
+      },
+      "required": [
+        "dataset",
+        "fields",
+        "items"
+      ],
+      "not": {
+        "required": [
+          "price"
+        ]
+      }
+    },
+    "detailsItem": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "additionalProperties": true,
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "stock"
+            ]
+          },
+          {
+            "required": [
+              "price"
+            ]
+          },
+          {
+            "required": [
+              "stockValue"
+            ]
+          },
+          {
+            "required": [
+              "boardQty"
+            ]
+          },
+          {
+            "required": [
+              "torchQty"
+            ]
+          },
+          {
+            "required": [
+              "layerQty"
+            ]
+          },
+          {
+            "required": [
+              "position"
+            ]
+          },
+          {
+            "required": [
+              "designator"
+            ]
+          },
+          {
+            "required": [
+              "flameFlag"
+            ]
+          },
+          {
+            "required": [
+              "torchFlag"
+            ]
+          }
+        ]
+      }
+    },
+    "inventoryDetails": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseMetadata"
+        }
+      ],
+      "type": "object",
+      "properties": {
+        "dataset": {
+          "const": "inventory-details"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/detailsItem"
+          }
+        },
+        "bom": {
+          "type": "object",
+          "properties": {
+            "flame": {
+              "$ref": "#/$defs/bomSection"
+            },
+            "torch": {
+              "$ref": "#/$defs/bomSection"
+            }
+          },
+          "required": [
+            "flame",
+            "torch"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "dataset",
+        "fields",
+        "items",
+        "bom"
+      ]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+[
+  {
+    "test": "main-offline-fallback-no-partial-apply",
+    "result": "PASS",
+    "state": {
+      "count": 694,
+      "loaded": false,
+      "status": {
+        "source": "embedded-offline-fallback",
+        "error": "HTTP 404 برای inventory-stock-pricing.json"
+      }
+    }
+  },
+  {
+    "test": "inventory-manager-reject-mismatched-pair-no-mutation",
+    "result": "PASS",
+    "before": {
+      "count": 694,
+      "code": "2000-ICS-0001",
+      "stock": 237,
+      "price": 204000,
+      "bom": 169
+    },
+    "after": {
+      "count": 694,
+      "code": "2000-ICS-0001",
+      "stock": 237,
+      "price": 204000,
+      "bom": 169,
+      "error": "دریافت از GitHub انجام نشد؛ داده محلی حفظ شد.\nدو JSON هم‌نسخه و هم‌نوبت نیستند."
+    }
+  }
+]
