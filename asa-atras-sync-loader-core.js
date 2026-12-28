@@ -89,11 +89,16 @@
     function ds(o,name){return !!(o&&typeof o==='object'&&o.contract==='ASA-ATRAS'&&o.dataset===name&&o.keyField==='code'&&Array.isArray(o.items)&&Number(o.totalItems)===o.items.length&&o.items.length>0);}
     if(!ds(stock,'inventory-stock-pricing')||!ds(details,'inventory-details'))throw fail('ساختار/نام dataset دو JSON معتبر نیست.');
     if(Number(String(stock.dataContractVersion||'0').split('.')[0])<4||Number(String(details.dataContractVersion||'0').split('.')[0])<4)throw fail('قرارداد داده نسخه ۴ یا بالاتر لازم است.');
-    if(!stock.exportedAt||stock.exportedAt!==details.exportedAt||stock.version!==details.version)throw fail('دو JSON هم‌نسخه و هم‌نوبت نیستند.');
+    if(!stock.exportedAt||!stock.version||!details.exportedAt||!details.version)throw fail('نسخه یا زمان خروجی یکی از JSONها خالی است.');
     var sm=uniqueMap(stock.items,'موجودی/قیمت'),dm=uniqueMap(details.items,'مشخصات');
     if(sm.size!==dm.size)throw fail('تعداد کدهای دو JSON برابر نیست.');
     sm.forEach(function(_,k){if(!dm.has(k))throw fail('کد در JSON دوم یافت نشد: '+k);});
-    stock.items.forEach(function(row){['stock','price'].forEach(function(f){var v=row[f];if(v!==undefined&&v!==null&&v!==''&&(!Number.isFinite(Number(v))||Number(v)<0))throw fail('مقدار نامعتبر '+f+' برای '+row.code);});if(Object.prototype.hasOwnProperty.call(row,'stockValue')){var st=Number(row.stock),pr=row.price==null||row.price===''?0:Number(row.price),expected=Number.isFinite(st)&&st>=0&&Number.isFinite(pr)&&pr>=0?st*pr:null;if(expected===null?row.stockValue!==null:(!Number.isFinite(Number(row.stockValue))||Math.abs(Number(row.stockValue)-expected)>1e-6))throw fail('stockValue ناسازگار برای '+row.code);}});
+    stock.items.forEach(function(row){
+      ['stock','price'].forEach(function(f){var v=row[f];if(v!==undefined&&v!==null&&v!==''&&(!Number.isFinite(Number(v))||Number(v)<0))throw fail('مقدار نامعتبر '+f+' برای '+row.code);});
+      var st=row.stock==null||row.stock===''?NaN:Number(row.stock),pr=row.price==null||row.price===''?0:Number(row.price);
+      if(!Number.isFinite(st)||st<0||!Number.isFinite(pr)||pr<0)throw fail('موجودی یا قیمت نامعتبر برای '+row.code);
+      row.stockValue=st*pr;
+    });
     var summaries=['boardQty','layerQty','position','designator','torchQty','flameFlag','torchFlag'];
     details.items.forEach(function(row){['stock','price','stockValue'].concat(summaries).forEach(function(f){if(Object.prototype.hasOwnProperty.call(row,f))throw fail('مالکیت فیلد '+f+' در JSON دوم تکراری است: '+row.code);});});
     if(!details.bom||!details.bom.flame||!details.bom.torch)throw fail('هر دو BOM فلیم و تورچ باید در JSON دوم باشند.');
@@ -116,11 +121,9 @@
     stock.items.forEach(function(row){
       if(!Object.prototype.hasOwnProperty.call(row,'stock'))throw fail('فیلد stock برای '+row.code+' وجود ندارد.');
       ['stock','price'].forEach(function(f){var v=row[f];if(v!==undefined&&v!==null&&v!==''&&(!Number.isFinite(Number(v))||Number(v)<0))throw fail('مقدار نامعتبر '+f+' برای '+row.code);});
-      if(Object.prototype.hasOwnProperty.call(row,'stockValue')){
-        var st=row.stock==null||row.stock===''?NaN:Number(row.stock),pr=row.price==null||row.price===''?0:Number(row.price);
-        var expected=Number.isFinite(st)&&st>=0&&Number.isFinite(pr)&&pr>=0?st*pr:null;
-        if(expected===null?row.stockValue!==null:(!Number.isFinite(Number(row.stockValue))||Math.abs(Number(row.stockValue)-expected)>1e-6))throw fail('stockValue ناسازگار برای '+row.code);
-      }
+      var st=row.stock==null||row.stock===''?NaN:Number(row.stock),pr=row.price==null||row.price===''?0:Number(row.price);
+      if(!Number.isFinite(st)||st<0||!Number.isFinite(pr)||pr<0)throw fail('موجودی یا قیمت نامعتبر برای '+row.code);
+      row.stockValue=st*pr;
     });
     return {stock:stock,stockBy:by};
   }
