@@ -1,0 +1,49 @@
+{
+  "project": "ASA ATRAS",
+  "repository": "reisimehdi-bot/Asaatras",
+  "branch": "main",
+  "destination": "/",
+  "release": "Unified Loader V14.1 — Fast Stock / Daily Full Data",
+  "generatedAt": "2026-12-28T00:04:15.621428+00:00",
+  "replaceOrAddAtRoot": [
+    "ASA_ATRAS_Main_Obsidian_Black.html",
+    "ASA_ATRAS_Inventory_Manager.html",
+    "ASA_ATRAS_Product_Service_Manager.html",
+    "inventory-stock-pricing.json",
+    "inventory-details.json",
+    "asaatras-products-bundle.json",
+    "ASA-ATRAS-Data-Contract-v4.schema.json",
+    "asa-atras-sync-loader-core.js"
+  ],
+  "documentationFiles": [
+    "README.md",
+    "README-راهنمای-استقرار-در-GitHub.md",
+    "README-JSON-structure-fa.md",
+    "CLEAN-AND-DEPLOY-fa.md",
+    "PRESERVE-images.txt",
+    "TEST-REPORT-fa.md",
+    "TEST-REPORT.json",
+    "CHECKSUMS-SHA256.txt",
+    "REPOSITORY-DEPLOYMENT-MANIFEST.json"
+  ],
+  "preserveExisting": [
+    "images/**"
+  ],
+  "notRequiredForCurrentCanonicalData": [
+    "bom-flame.json",
+    "bom-torch.json",
+    "equipment.json",
+    "products.json",
+    "asa-atras-products-complete.json"
+  ],
+  "runtimeExternalDependencies": [],
+  "sharedLoader": "ASA_ATRAS_SYNC_CORE_V14 version 14.0.0; byte-identical across three HTML files and standalone reference JS",
+  "schedule": {
+    "main_stock_check_ms": 300000,
+    "main_full_json_sync_ms": 86400000,
+    "managers": "manual button only"
+  },
+  "repositoryWasPushed": false,
+  "liveGitHubHeadVerified": false,
+  "imagesIncluded": false
+}

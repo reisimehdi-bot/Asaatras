@@ -1,0 +1,93 @@
+{
+  "release": "ASA ATRAS — Complete GitHub Replacement Pack / V14.1",
+  "result": "PASS_WITH_LIMITATIONS",
+  "generatedAt": "2026-12-28T00:04:15.621586+00:00",
+  "sharedCore": {
+    "version": "14.0.0",
+    "sha256": "2b6ba6c7106db047bff033e6aa178e8aacf24bb73c123453f9d6c3f5186c9d0e",
+    "identicalInAllThreeHTML": true
+  },
+  "programs": {
+    "main": {
+      "file": "ASA_ATRAS_Main_Obsidian_Black.html",
+      "inlineJavaScriptBlocks": 58,
+      "externalDependencies": [],
+      "autoStockCheckMs": 300000,
+      "dailyFullSyncMs": 86400000
+    },
+    "inventoryManager": {
+      "file": "ASA_ATRAS_Inventory_Manager.html",
+      "inlineJavaScriptBlocks": 5,
+      "externalDependencies": [],
+      "updateMode": "manual button"
+    },
+    "productServiceManager": {
+      "file": "ASA_ATRAS_Product_Service_Manager.html",
+      "inlineJavaScriptBlocks": 6,
+      "externalDependencies": [],
+      "updateMode": "manual button"
+    }
+  },
+  "data": {
+    "inventoryVersion": "2026.12.26-v16-inventory-694",
+    "inventoryExportedAt": "2026-12-26T01:15:51.842Z",
+    "inventoryItems": 694,
+    "detailsItems": 694,
+    "bomFlameItems": 169,
+    "bomTorchItems": 72,
+    "productBundleExportedAt": "2026-12-25T00:00:00.000Z",
+    "products": 382,
+    "lifecycle": 372,
+    "lifecycleEvents": 22,
+    "trackingCustomers": 25,
+    "assets": 337,
+    "destinations": 34
+  },
+  "validation": {
+    "inventoryPairSameVersionAndExportedAt": true,
+    "inventoryCodesUniqueAndMatching": true,
+    "inventorySchemaV4": "PASS",
+    "productsSeedEqualsManagerEmbeddedSeed": true,
+    "productLifecycleSeedEqualsManagerEmbeddedSeed": true,
+    "assetsSeedEqualsManagerEmbeddedSeed": true,
+    "trackingSeedEqualsManagerEmbeddedSeed": true,
+    "nodeSyntax": "PASS"
+  },
+  "behavioralTests": {
+    "fiveMinuteStockOnly": "PASS (mocked network; only stock changed, local price/title/group preserved)",
+    "dailyFullJsonRefresh": "PASS (mocked network; inventory pair + product bundle loaded)",
+    "manualMainRefresh": "PASS (mocked network; all configured JSON sets loaded)",
+    "realJsonCoreValidation": "PASS (actual packaged JSON snapshots)",
+    "sharedCoreSameAcrossAllPrograms": "PASS"
+  },
+  "hoverTooltips": {
+    "allStaticButtonsAndRoleButtonsReceiveTitleWhenMissing": true,
+    "dynamicButtonsObservedByMutationObserver": true,
+    "specificGitHubButtonTooltips": true,
+    "note": "General buttons use their visible label as tooltip if no authored title exists; this is not a custom tutorial for every button."
+  },
+  "repositoryContents": {
+    "rootReplacementFiles": [
+      "ASA_ATRAS_Main_Obsidian_Black.html",
+      "ASA_ATRAS_Inventory_Manager.html",
+      "ASA_ATRAS_Product_Service_Manager.html",
+      "inventory-stock-pricing.json",
+      "inventory-details.json",
+      "asaatras-products-bundle.json",
+      "ASA-ATRAS-Data-Contract-v4.schema.json",
+      "asa-atras-sync-loader-core.js"
+    ],
+    "preserve": [
+      "images/**"
+    ],
+    "imageFilesBundled": false,
+    "deprecatedSeparateBomJsonFilesNotIncluded": true
+  },
+  "limitations": [
+    "Live GitHub Raw/API fetch was not verified from this environment.",
+    "No live browser/Android end-to-end session was available; scheduler and data paths were tested with VM/mock fetch tests.",
+    "No GitHub commit or push was performed.",
+    "The main app loads and caches the product/equipment bundle and dispatches a data-updated event; merging it into the main app product tables remains subject to their existing tab-specific adapter. The product manager merges via its own adapter.",
+    "The packaged product bundle snapshot is dated 2026-12-25; the packaged inventory pair is dated 2026-12-26. These are the latest compatible local snapshots available in the working files; current GitHub HEAD was not checked."
+  ]
+}
