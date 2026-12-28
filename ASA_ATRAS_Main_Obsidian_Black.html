@@ -23569,7 +23569,7 @@ loadData();
       if(slowChanged)writeValue(PENDING_DAILY_KEY,'1');
       var lastDaily=readTime(LAST_DAILY_KEY),retryAfter=readTime(DAILY_RETRY_KEY);
       var dailyDue=!lastDaily||(now-lastDaily>=DAILY_DATA_SYNC_MS);
-      var shouldDaily=(change.initial||dailyDue||readTime(PENDING_DAILY_KEY)===1)&&now>=retryAfter&&(change.initial||dailyDue);
+      var shouldDaily=(change.initial||dailyDue||readTime(PENDING_DAILY_KEY)===1)&&now>=retryAfter;
       if(shouldDaily){
         try{
           await runDailyDataSync(change);
@@ -23584,6 +23584,21 @@ loadData();
       }
       if(stockChanged){
         var snapshot=await core.fetchStockSnapshot();
+        var appliedStock=window.__ASA_REMOTE_STOCK_DATA_V14;
+        var remoteVersion=snapshot&&snapshot.stock&&snapshot.stock.version;
+        var appliedVersion=appliedStock&&appliedStock.version;
+        if(remoteVersion&&(!appliedVersion||remoteVersion!==appliedVersion)&&now>=retryAfter){
+          try{
+            await runDailyDataSync(change);
+            if(change.latestSha)core.saveRepositoryRevision(change.latestSha);
+            window.__ASA_AUTO_INVENTORY_STATUS_V14={state:'version-change-full-updated',at:new Date().toISOString(),sha:change.latestSha,files:files,version:remoteVersion};
+            return;
+          }catch(versionSyncError){
+            writeValue(PENDING_DAILY_KEY,'1');writeValue(DAILY_RETRY_KEY,String(now+3600000));
+            window.__ASA_DAILY_DATA_SYNC_STATUS_V14={state:'retry-deferred',at:new Date().toISOString(),retryAfter:new Date(now+3600000).toISOString(),error:String(versionSyncError&&versionSyncError.message||versionSyncError)};
+            console.warn('[ASA Daily JSON Sync V14] version-change refresh deferred:',versionSyncError);
+          }
+        }
         applyStockOnly(snapshot.stock,false);
       }
       if(change.latestSha)core.saveRepositoryRevision(change.latestSha);
