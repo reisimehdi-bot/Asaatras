@@ -1,0 +1,21 @@
+{
+  "contract": "ASA-ATRAS",
+  "dataContractVersion": "4.0.0",
+  "schemaVersion": "1.0.0",
+  "dataset": "equipment",
+  "keyField": "code",
+  "exportedAt": "2026-12-30T09:36:26.000Z",
+  "version": "2026.12.30-v18-equipment-stub",
+  "updatedAt": "2026-12-30T09:36:26.000Z",
+  "totalItems": 0,
+  "note_fa": "فایل حداقلی برای جلوگیری از خطای لودر. دادهٔ واقعی تجهیزات را از منیجر تجهیزات صادر و جایگزین کنید. در حالت آفلاین دادهٔ تجهیزات عمدتاً از localStorage (rsfl_equipment_inventory_v2) خوانده می‌شود.",
+  "fields": [
+    "code",
+    "title",
+    "faName",
+    "serial",
+    "location",
+    "status"
+  ],
+  "items": []
+}
