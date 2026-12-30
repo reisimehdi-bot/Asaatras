@@ -1,3 +1,0 @@
-KEEP EXISTING GITHUB FOLDER: images/
-Do not delete, rename, replace, or move this folder or any file inside it.
-The release ZIP intentionally does not contain images.
