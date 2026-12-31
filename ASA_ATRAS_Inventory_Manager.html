@@ -223,9 +223,7 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font:13px/
   function loadFrame(frame, b64){
     try{
       var html = b64ToUtf8(b64);
-      var blob = new Blob([html], {type:'text/html;charset=utf-8'});
-      var url = URL.createObjectURL(blob);
-      frame.src = url;
+      frame.srcdoc = html;
     }catch(e){
       frame.srcdoc = '<p style="padding:20px;font-family:Tahoma">خطا در بارگذاری منیجر: '+e.message+'</p>';
     }

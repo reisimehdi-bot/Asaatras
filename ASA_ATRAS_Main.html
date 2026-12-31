@@ -21979,17 +21979,14 @@ function loadData(){
     if (!src || !src.length) throw new Error('دادهٔ محلی انبار یافت نشد');
     ITEMS = src;
     sortItems();
-    /* همگام‌سازی یک‌باره با مرجع منیجر ۶۹۴ کالایی.
-       تغییرات موجودی محلی نسخه‌های قبلی ابتدا پشتیبان‌گیری می‌شوند تا داده از بین نرود؛
-       سپس مبنای اولیه از منیجر بارگذاری می‌شود. تغییرات جدید کاربر از این پس عادی ذخیره می‌شوند. */
+    /* همگام‌سازی یک‌باره با مرجع منیجر ۶۵۲ کالایی؛ تغییرات موجودی محلی آفلاین حفظ می‌شوند. */
     try {
-      const ASA_MANAGER_MASTER_REV = 'ASA-ATRAS-MANAGER-694-2026-12-26-R1';
+      const ASA_MANAGER_MASTER_REV = 'ASA-ATRAS-MANAGER-652-2026-12-30-V18';
       const revKey = 'asa-inventory-master-revision';
       if (localStorage.getItem(revKey) !== ASA_MANAGER_MASTER_REV) {
         const oldOverrides = localStorage.getItem('asa-stock-overrides');
-        const backupKey = 'asa-stock-overrides-backup-before-manager-694-r1';
+        const backupKey = 'asa-stock-overrides-backup-before-manager-652-v18';
         if (oldOverrides && !localStorage.getItem(backupKey)) localStorage.setItem(backupKey, oldOverrides);
-        localStorage.removeItem('asa-stock-overrides');
         localStorage.setItem(revKey, ASA_MANAGER_MASTER_REV);
       }
     } catch(e) {}
